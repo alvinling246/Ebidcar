@@ -1,0 +1,968 @@
+record_id,source_record,source_line_end,brand,model,listing_year,mileage_km,engine_litres,transmission,state,price_rm,mileage_low_km,mileage_high_km,mileage_basis,year_basis,secondary_year,model_basis,review_flags,group_id
+listing-0001,1,2,BMW,528i,2013,147500.0,2.0,automatic,Selangor,87888.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,a18962c49ccaca6b
+listing-0002,2,3,Honda,civic,2017,102500.0,1.8,automatic,Kuala Lumpur,70800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,3b5864277b307624
+listing-0003,3,4,BMW,328i,2012,137500.0,2.0,automatic,Kuala Lumpur,45800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,73200f0a740fb280
+listing-0004,4,5,Toyota,corolla altis,2014,122500.0,2.0,automatic,Kuala Lumpur,49800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d29858eb1597f675
+listing-0005,5,6,Honda,accord,2013,122500.0,2.4,automatic,Kuala Lumpur,45800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2abf990e2ed11f4a
+listing-0006,6,7,BMW,520i,2013,137500.0,2.0,automatic,Penang,62800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2b5b632d64a2f0ad
+listing-0007,7,8,BMW,520i,2016,62500.0,2.0,automatic,Penang,119800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,86de07ba66946af0
+listing-0008,8,9,Toyota,harrier,2018,107500.0,2.0,automatic,Penang,149800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,658c4c4739b28fbe
+listing-0009,9,10,BMW,x1,2017,122500.0,2.0,automatic,Penang,87800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1d339db95764b15c
+listing-0010,10,11,BMW,x4,2019,72500.0,2.0,automatic,Penang,245800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fceaf863c3196e92
+listing-0013,13,20,Honda,hr-v,2015,107500.0,1.8,automatic,Penang,54500.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,45e3c695b5fdc50a
+listing-0014,14,21,Toyota,vellfire,2017,47500.0,2.5,automatic,Selangor,155800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,0ca5eeb0540e1635
+listing-0015,15,22,Toyota,alphard,2016,47500.0,2.5,automatic,Selangor,155800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,ae86a97c1ac491a6
+listing-0016,16,23,Perodua,myvi,2016,102500.0,1.3,automatic,Penang,28000.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4ddf018ab266ea8a
+listing-0017,17,24,Honda,cr-v,2015,62500.0,2.4,automatic,Johor,59999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d87343add9f40333
+listing-0018,18,25,Honda,cr-v,2016,92500.0,2.0,automatic,Penang,69800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c84a469129d6925a
+listing-0019,19,26,Honda,city,2017,62500.0,1.5,automatic,Johor,45999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,da9f68c284ee37e6
+listing-0020,20,27,Honda,city,2015,72500.0,1.5,automatic,Penang,44800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ced26cf4c2f79cf1
+listing-0022,22,35,Toyota,harrier,2016,72500.0,2.0,automatic,Kuala Lumpur,96888.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,046dc4d35bc0242b
+listing-0023,23,36,BMW,328i,2012,117500.0,2.0,automatic,Selangor,58500.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c7ca966028d9fcfb
+listing-0024,24,37,Volvo,xc60,2015,92500.0,2.0,automatic,Selangor,76800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0c8c14802967da82
+listing-0025,25,38,Mercedes-Benz,s400l,2014,87500.0,3.5,automatic,Selangor,99900.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,ea9d107a9b21c495
+listing-0026,26,39,Toyota,alphard,2014,97500.0,3.5,automatic,Johor,105800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f55e69ca3f7aae89
+listing-0027,27,40,Volvo,xc40,2019,82500.0,2.0,automatic,Selangor,131900.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,aea6634eb4f61fc4
+listing-0028,28,41,Honda,hr-v,2015,77500.0,1.8,automatic,Kuala Lumpur,49800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f718f5ecaf0e78f7
+listing-0029,29,42,Mazda,cx-5,2018,92500.0,2.5,automatic,Kuala Lumpur,93800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b909aaf78b43ea21
+listing-0030,30,43,BMW,x1,2016,47500.0,2.0,automatic,Kuala Lumpur,77800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,d1c885426fa115f9
+listing-0031,31,44,Ford,ranger,2016,102500.0,2.2,manual,Kuala Lumpur,55800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4c00c70eb4ae6de2
+listing-0032,32,45,Toyota,alphard,2017,87500.0,2.5,automatic,Selangor,181999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,60993ccc1f4d7258
+listing-0033,33,46,Toyota,alphard,2020,42500.0,2.5,automatic,Selangor,242999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,ff40bb8980ef080c
+listing-0034,34,47,Nissan,x-trail,2018,67500.0,2.0,automatic,Selangor,47800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3fcb97e67eacadf5
+listing-0035,35,48,Toyota,harrier,2020,22500.0,2.0,automatic,Kuala Lumpur,208000.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e66e98c3489ee91e
+listing-0036,36,49,Toyota,harrier,2021,27500.0,2.0,automatic,Kuala Lumpur,213000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,23919613716bf551
+listing-0037,37,50,Toyota,vellfire,2019,17500.0,3.5,automatic,Kuala Lumpur,308000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8d3856c2b8ae4f8b
+listing-0038,38,51,Toyota,vellfire,2021,2500.0,3.5,automatic,Kuala Lumpur,318000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b5b10f8940570a62
+listing-0039,39,52,Toyota,alphard,2021,22500.0,2.5,automatic,Kuala Lumpur,283000.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0040,40,53,Toyota,alphard,2022,12500.0,2.5,automatic,Kuala Lumpur,293000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,74989df75c3ccacc
+listing-0041,41,54,Toyota,alphard,2021,12500.0,2.5,automatic,Kuala Lumpur,298000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0042,42,55,Toyota,alphard,2021,12500.0,2.5,automatic,Kuala Lumpur,283000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0043,43,56,Toyota,alphard,2021,7500.0,2.5,automatic,Kuala Lumpur,283000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0044,44,57,Toyota,alphard,2021,17500.0,2.5,automatic,Kuala Lumpur,295000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0045,45,58,Toyota,vellfire,2019,47500.0,2.5,automatic,Kuala Lumpur,233000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,eaeb2042a176a815
+listing-0046,46,59,Toyota,alphard,2021,12500.0,2.5,automatic,Penang,298000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e14066a9ba3d8e28
+listing-0048,48,67,BMW,528i,2013,92500.0,2.0,automatic,Penang,58000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,66affd98d019d028
+listing-0049,49,68,BMW,x1,2014,118777.0,2.0,automatic,Selangor,49800.0,118777.0,118777.0,exact,first_year_in_description_unverified,,model_column,,7d32a9ac7d029076
+listing-0051,51,76,Mercedes-Benz,c200k,2008,127500.0,1.8,automatic,Selangor,42800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,2013,model_column,dual_year_meaning_unverified,dd70edc921160800
+listing-0052,52,77,Mercedes-Benz,c200,2016,72500.0,2.0,automatic,Kuala Lumpur,125800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b9557736163f4c96
+listing-0053,53,78,Porsche,macan,2019,72500.0,3.0,automatic,Kuala Lumpur,248500.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fc7dce37c291b833
+listing-0054,54,79,Mercedes-Benz,s450l,2019,112500.0,3.0,automatic,Kuala Lumpur,318500.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,c445caa29984bced
+listing-0055,55,80,Ford,mustang,2020,12500.0,5.0,automatic,Kuala Lumpur,278800.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9988b63ec9016b25
+listing-0056,56,81,Land Rover,range rover,2018,82500.0,3.0,automatic,Kuala Lumpur,228500.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,badab1dce95b5929
+listing-0057,57,82,Porsche,cayman,2014,67500.0,2.7,automatic,Kuala Lumpur,228500.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,23d07797e02e7ebe
+listing-0058,58,83,MINI,5 door,2017,77500.0,1.5,automatic,Kuala Lumpur,108500.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,b8eab92cae8a24bf
+listing-0059,59,84,Land Rover,range rover sport,2016,87500.0,3.0,automatic,Kuala Lumpur,258500.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0864679ddbd9e5c1
+listing-0060,60,85,Porsche,macan,2014,87500.0,3.0,automatic,Kuala Lumpur,228500.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,4e320a8700ab3eb6
+listing-0061,61,86,Toyota,harrier,2021,27500.0,2.0,automatic,Kuala Lumpur,177000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bf52f171a91b646e
+listing-0062,62,87,Perodua,myvi,2013,107500.0,1.3,automatic,Selangor,22800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7e4ba583fca089aa
+listing-0063,63,88,Honda,jazz,2014,92500.0,1.5,automatic,Selangor,41800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bb4d0b71f6f6b2c6
+listing-0064,64,89,Honda,civic,2018,102500.0,1.5,automatic,Selangor,86800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,a7be58e57393f2c5
+listing-0065,65,90,Toyota,camry,2016,127500.0,2.5,automatic,Selangor,65800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fe3ad50dd0cc0be7
+listing-0066,66,91,Mazda,cx-3,2016,92500.0,2.0,automatic,Kuala Lumpur,59800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f8c5d06df20fcd28
+listing-0067,67,92,Suzuki,jimny,2015,87500.0,1.3,automatic,Kuala Lumpur,81888.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5b4c694d10440611
+listing-0068,68,93,Mercedes-Benz,e250,2015,112500.0,2.0,automatic,Johor,105000.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e0de013f6de466ec
+listing-0069,69,94,Mercedes-Benz,e200,2014,87500.0,2.0,automatic,Johor,77000.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cf8cd98431fad48f
+listing-0070,70,95,Mercedes-Benz,cla200,2015,97500.0,1.6,automatic,Johor,95000.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7e24682434ad7331
+listing-0071,71,96,Honda,cr-v,2018,77500.0,1.5,automatic,Kuala Lumpur,95800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b3bdd507422165dd
+listing-0072,72,97,BMW,330e,2018,82500.0,2.0,automatic,Kuala Lumpur,79800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fb086ca73cec9da7
+listing-0073,73,98,Porsche,macan,2015,27500.0,3.6,automatic,Selangor,239000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6c5493e4a5981ac7
+listing-0074,74,99,BMW,330e,2017,147500.0,2.0,automatic,Penang,81800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,f4e9d19df369d543
+listing-0075,75,100,Mercedes-Benz,c180,2018,97500.0,1.6,automatic,Penang,139800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,03e92ab3494daa65
+listing-0076,76,101,BMW,x3,2018,92500.0,2.0,automatic,Penang,158800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,5f25326c97b04ca9
+listing-0077,77,102,MINI,countryman,2019,62500.0,2.0,automatic,Penang,159800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,46ba2ba1171eade1
+listing-0078,78,103,BMW,740le,2017,67500.0,2.0,automatic,Penang,178800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,6864bd69aea8da9f
+listing-0079,79,104,Lexus,rx200t,2017,62500.0,2.0,automatic,Penang,199800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c90193e1a07b4b02
+listing-0080,80,105,BMW,330e,2017,67500.0,2.0,automatic,Penang,95500.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ccd6483470b45a4f
+listing-0081,81,106,MINI,clubman,2016,102500.0,2.0,automatic,Selangor,107800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d979df96c63f1ea5
+listing-0082,82,107,Mercedes-Benz,cla180,2014,97500.0,1.6,automatic,Johor,98800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,23e937b9b777933a
+listing-0083,83,108,Mercedes-Benz,e200,2016,72500.0,2.0,automatic,Johor,170000.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a88c7b44a256811e
+listing-0084,84,109,Inokom,santa fe,2015,132500.0,2.2,automatic,Kuala Lumpur,49800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a9379ed543288d43
+listing-0085,85,110,Mazda,6,2013,117500.0,2.5,automatic,Kuala Lumpur,38800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,588024472c75a8c0
+listing-0086,86,111,Mitsubishi,triton,2017,117500.0,2.4,automatic,Kuala Lumpur,75800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,86652f21b36b2d7a
+listing-0087,87,112,Hyundai,grand starex,2017,122500.0,2.5,automatic,Kuala Lumpur,83800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,61e1741e0dff2b51
+listing-0088,88,113,Mercedes-Benz,s400l,2016,132500.0,3.5,automatic,Kuala Lumpur,115800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,61494f23c9f09054
+listing-0089,89,114,Toyota,vellfire,2016,92500.0,2.5,automatic,Johor,183800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,8c1dabf740925727
+listing-0090,90,115,Toyota,alphard,2019,47500.0,2.5,automatic,Johor,239800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,473172a9161fb5c0
+listing-0091,91,116,Mercedes-Benz,cla200,2014,122500.0,1.6,automatic,Selangor,83800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c3c2253ab96e19ce
+listing-0092,92,117,Honda,cr-v,2015,122500.0,2.4,automatic,Penang,65800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e3114d9213207593
+listing-0093,93,118,Mercedes-Benz,g350,2017,22500.0,3.0,automatic,Selangor,438800.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,9991191991a4d8e8
+listing-0094,94,119,Toyota,hilux,2018,72500.0,2.4,automatic,Selangor,85800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5256f2a6adaf7504
+listing-0095,95,120,Lexus,lx570,2016,67500.0,5.7,automatic,Selangor,378800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,2018,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,da26c0626293db10
+listing-0096,96,121,BMW,330e,2019,92500.0,2.0,automatic,Kuala Lumpur,93800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,e40a482a2268ccdd
+listing-0097,97,122,Nissan,x-trail,2015,102500.0,2.5,automatic,Kuala Lumpur,43800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,20a6fc0ef9e6d031
+listing-0098,98,123,Toyota,camry,2017,82500.0,2.0,automatic,Kuala Lumpur,91800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,aad00d8540cf6fd9
+listing-0099,99,124,Kia,cerato,2014,132500.0,1.6,automatic,Kuala Lumpur,27800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ab74a98632d31df6
+listing-0100,100,125,Mazda,6,2013,137500.0,2.0,automatic,Kuala Lumpur,38800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,78566adcc17978ad
+listing-0101,101,126,Honda,city,2015,117500.0,1.5,automatic,Kuala Lumpur,38800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d6f97a86195d1a76
+listing-0102,102,127,BMW,328i,2013,127500.0,2.0,automatic,Selangor,69888.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f2cde25fd149cbca
+listing-0103,103,128,BMW,x6,2014,72500.0,3.0,automatic,Selangor,84888.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1d79f5de47440fc2
+listing-0104,104,129,Honda,accord,2014,127500.0,2.4,automatic,Kuala Lumpur,49800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f71279abc6c8e617
+listing-0105,105,130,Mazda,6,2014,97500.0,2.5,automatic,Kuala Lumpur,45800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d2843b9a5c39fc2d
+listing-0106,106,131,Toyota,harrier,2014,92500.0,2.0,automatic,Selangor,99888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,163985380e61be77
+listing-0107,107,132,Mazda,6,2019,107500.0,2.5,automatic,Kuala Lumpur,110800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,40f4a66322c76e06
+listing-0108,108,133,Volkswagen,tiguan,2022,62500.0,1.4,automatic,Kuala Lumpur,135800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,17d23f968276cbca
+listing-0109,109,134,Mercedes-Benz,cla250,2013,92500.0,2.0,automatic,Kuala Lumpur,91800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,d22a7decebbcd072
+listing-0110,110,135,Mercedes-Benz,c180,2018,67500.0,1.6,automatic,Penang,155800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,46466cb5e4b4b70f
+listing-0111,111,136,BMW,330e,2017,137500.0,2.0,automatic,Penang,78800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,f4e9d19df369d543
+listing-0112,112,137,Mercedes-Benz,e250,2017,102500.0,2.0,automatic,Penang,175800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b7e1851d552f11b4
+listing-0113,113,138,BMW,x1,2019,67500.0,2.0,automatic,Penang,125800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1b268bf050a41688
+listing-0114,114,139,Toyota,alphard,2017,72500.0,2.5,automatic,Johor,196800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,1f6b52e218b3e9ac
+listing-0115,115,140,Toyota,alphard,2015,97500.0,2.5,automatic,Johor,186800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,c780f8a0fd533cc4
+listing-0116,116,141,Maxus,g10,2019,107500.0,2.0,automatic,Selangor,109900.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,2020,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,5c58d9077ea01e7d
+listing-0117,117,142,Toyota,granace,2020,12500.0,2.8,automatic,Kuala Lumpur,298000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,f5b3ee40ea9dfd6a
+listing-0118,118,143,Toyota,land cruiser,2022,7500.0,3.3,automatic,Kuala Lumpur,588000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,model_column,,60104615c139cbc7
+listing-0119,119,144,Toyota,harrier,2020,27500.0,2.0,automatic,Kuala Lumpur,198000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7ae186f592e7f0d9
+listing-0120,120,145,Toyota,vellfire,2021,27500.0,2.5,automatic,Kuala Lumpur,236000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c7dc7401c1375e19
+listing-0121,121,146,Toyota,vellfire,2019,42500.0,3.5,automatic,Kuala Lumpur,308000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c64637bea42e5bd3
+listing-0122,122,147,Mazda,cx-5,2013,127500.0,2.0,automatic,Selangor,41800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3c67cff97564a171
+listing-0123,123,148,BMW,x3,2015,82500.0,2.0,automatic,Selangor,75888.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,067a84e6e33f003f
+listing-0124,124,149,Mercedes-Benz,a180,2016,72500.0,1.6,automatic,Selangor,99888.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,e14096082bfa283f
+listing-0125,125,150,Mitsubishi,triton,2013,142500.0,2.5,automatic,Penang,44800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,8124bc10150b6217
+listing-0126,126,151,Mercedes-Benz,gla200,2019,87500.0,1.6,automatic,Selangor,136800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8396555ec2bf54f3
+listing-0127,127,152,Mercedes-Benz,c180,2018,92500.0,1.6,automatic,Selangor,115900.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f01e1b19c2f7b892
+listing-0128,128,153,Nissan,x-trail,2016,92500.0,2.5,automatic,Selangor,42999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ff4ee51a83ae0d04
+listing-0129,129,154,Kia,rio,2014,77500.0,1.4,automatic,Kuala Lumpur,22999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2015,model_column,dual_year_meaning_unverified,5f407e357337313e
+listing-0130,130,155,BMW,528i,2012,107500.0,2.0,automatic,Penang,65800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cede3ff16a1030f8
+listing-0131,131,156,Toyota,gr supra,2020,17500.0,3.0,automatic,Selangor,329800.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,3a6f89e15cee2151
+listing-0132,132,157,Mercedes-Benz,c43 amg,2018,42500.0,3.0,automatic,Kuala Lumpur,213800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,22c2ff82659ae621
+listing-0133,133,158,BMW,428i,2015,47500.0,2.0,automatic,Kuala Lumpur,135800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7a1ec00fb755a790
+listing-0134,134,159,Inokom,santa fe,2013,97500.0,2.2,automatic,Kuala Lumpur,35800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,00ad471df4bc1cba
+listing-0135,135,160,Mazda,cx-5,2020,107500.0,2.0,automatic,Kuala Lumpur,105800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,56bb7882f9c844c9
+listing-0136,136,161,Mercedes-Benz,a200,2017,77500.0,1.6,automatic,Kuala Lumpur,101800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,53a5dfb47541891c
+listing-0137,137,162,BMW,330e,2019,92500.0,2.0,automatic,Kuala Lumpur,93800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,e40a482a2268ccdd
+listing-0138,138,163,Toyota,innova,2017,97500.0,2.0,automatic,Kuala Lumpur,71800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,294072c5c2218590
+listing-0139,139,164,BMW,330e,2017,112500.0,2.0,automatic,Kuala Lumpur,73800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,22db17acd5e9494f
+listing-0140,140,165,Mercedes-Benz,c350 e,2018,137500.0,2.0,automatic,Kuala Lumpur,110800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,36330df8d47e55df
+listing-0141,141,166,Hyundai,grand starex,2015,127500.0,2.5,automatic,Kuala Lumpur,66800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8f077c176a2dc63b
+listing-0142,142,167,Inokom,santa fe,2013,112500.0,2.2,automatic,Kuala Lumpur,35800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d06402684be39dcb
+listing-0143,143,168,Toyota,camry,2017,112500.0,2.5,automatic,Kuala Lumpur,76800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d095f5b465cbf974
+listing-0144,144,169,BMW,520i,2014,132500.0,2.0,automatic,Selangor,73800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c2d01028ab8e1f21
+listing-0145,145,170,Honda,city,2019,52500.0,1.5,automatic,Kuala Lumpur,56800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,530cb447a238c4ed
+listing-0146,146,171,Honda,civic,2017,92500.0,1.8,automatic,Penang,76800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,48dceb8593b943fa
+listing-0147,147,172,Honda,hr-v,2015,97500.0,1.8,automatic,Selangor,50800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,88ea9761ef584a09
+listing-0148,148,173,Mazda,cx-5,2016,82500.0,2.5,automatic,Selangor,65800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,266d7946f2da185f
+listing-0149,149,174,Honda,cr-v,2016,92500.0,2.0,automatic,Selangor,63800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b995811e4d174ba6
+listing-0150,150,175,Mercedes-Benz,gla200,2019,62500.0,1.6,automatic,Selangor,137999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,afc510308a7bcc23
+listing-0151,151,176,Mercedes-Benz,cla250,2016,82500.0,2.0,automatic,Selangor,122999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,e2883eeef55cddc3
+listing-0152,152,177,Mercedes-Benz,glc200,2018,82500.0,2.0,automatic,Selangor,149999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2019,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,e7c2ecca62691004
+listing-0153,153,178,Mercedes-Benz,c300,2016,72500.0,2.0,automatic,Selangor,169999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,d05153450dc2aefa
+listing-0154,154,179,Audi,q5,2014,112500.0,2.0,automatic,Kuala Lumpur,50800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,23523c8c82ee664b
+listing-0155,155,180,Mercedes-Benz,c300,2016,92500.0,2.0,automatic,Kuala Lumpur,135900.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,3720f2ca0f5f0373
+listing-0156,156,181,Mitsubishi,triton,2017,82500.0,2.4,automatic,Kuala Lumpur,76800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d485d968fe1d1331
+listing-0157,157,182,Peugeot,3008,2016,77500.0,1.6,automatic,Kuala Lumpur,25800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,99e5785b489eae3c
+listing-0158,158,183,MINI,countryman,2014,112500.0,1.6,automatic,Kuala Lumpur,67800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9ef2c0eef84e920b
+listing-0159,159,184,Toyota,rush,2013,107500.0,1.5,automatic,Kuala Lumpur,29800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,325817f88b6e04a9
+listing-0160,160,185,Inokom,elantra,2013,127500.0,1.8,automatic,Kuala Lumpur,25800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,fbe54cb8e0e38eae
+listing-0161,161,186,Audi,a4,2016,82500.0,2.0,automatic,Kuala Lumpur,109800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1a63c05b15d6fd63
+listing-0162,162,187,Toyota,prius c,2013,137500.0,1.5,automatic,Penang,28800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9f23a08c2fafeef1
+listing-0163,163,188,BMW,530i,2017,92500.0,2.0,automatic,Penang,158800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b5d8c1da60de6c35
+listing-0164,164,189,BMW,318i,2016,97500.0,1.5,automatic,Penang,69800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4c7f66edb510b496
+listing-0165,165,190,BMW,x3,2019,82500.0,2.0,automatic,Penang,169800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ab7ab3762168a23b
+listing-0166,166,191,Mercedes-Benz,b200,2013,127500.0,1.6,automatic,Penang,48000.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c26280583cc66d7d
+listing-0167,167,192,Honda,hr-v,2015,112500.0,1.8,automatic,Selangor,54800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,74b706ff5ca6732c
+listing-0168,168,193,Toyota,vios,2017,72500.0,1.5,automatic,Penang,51000.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3957b6f21f6dbae7
+listing-0169,169,194,BMW,528i,2014,97500.0,2.0,automatic,Penang,98000.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5e6d09181cc837d5
+listing-0170,170,195,Audi,a4,2013,97500.0,2.0,automatic,Kuala Lumpur,49800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9b76fd99c3f9cc22
+listing-0171,171,196,Mercedes-Benz,c200 cgi,2013,147500.0,1.8,automatic,Kuala Lumpur,44800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,dd8e3cd291ee9887
+listing-0172,172,197,Mercedes-Benz,e200,2016,87500.0,2.0,automatic,Johor,141800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,970a805ae9dfc87d
+listing-0173,173,198,Mercedes-Benz,c350 e,2017,77500.0,2.0,automatic,Selangor,96800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bd80e5d60828af29
+listing-0174,174,199,Mercedes-Benz,cla180,2016,107500.0,1.6,automatic,Selangor,124800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,0d45b6ce1012cfb2
+listing-0175,175,200,BMW,330e,2018,112500.0,2.0,automatic,Penang,89800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,8bfb78841c3b9af9
+listing-0176,176,201,Mercedes-Benz,cla200,2015,107500.0,1.6,automatic,Penang,103800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7b999bdf8e1f6f1c
+listing-0177,177,202,Mazda,cx-5,2017,102500.0,2.0,automatic,Penang,69800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9d9377031fdd3896
+listing-0178,178,203,BMW,530i,2017,107500.0,2.0,automatic,Penang,158800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d1a4826217ea7a47
+listing-0179,179,204,Honda,accord,2017,142500.0,2.0,automatic,Penang,82800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2e79d971d7f1d97c
+listing-0180,180,205,BMW,x3,2018,147500.0,2.0,automatic,Penang,145800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,5f25326c97b04ca9
+listing-0181,181,206,BMW,330i,2019,72500.0,2.0,automatic,Penang,189800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9d29bbd479658df9
+listing-0182,182,207,BMW,520i,2019,77500.0,2.0,automatic,Penang,189800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ca8c6c003c950da1
+listing-0183,183,208,Mercedes-Benz,c250,2014,107500.0,2.0,automatic,Kuala Lumpur,109888.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f5251db9859b43dd
+listing-0184,184,209,Toyota,gr supra,2020,57500.0,2.0,automatic,Penang,268000.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,c0124a7efddc2ace
+listing-0185,185,210,Toyota,vios,2014,92500.0,1.5,automatic,Penang,36800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,738f224d942f7f68
+listing-0186,186,211,Kia,cerato,2013,107500.0,1.6,automatic,Kuala Lumpur,26800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a09c526537cecfa5
+listing-0187,187,212,Nissan,navara,2018,127500.0,2.5,automatic,Kuala Lumpur,72800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,10ef95d5d4f67bb7
+listing-0188,188,213,Nissan,serena,2015,137500.0,2.0,automatic,Kuala Lumpur,51800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a7f56792c52d233c
+listing-0189,189,214,Nissan,teana,2015,72500.0,2.0,automatic,Selangor,45999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7f872e6b2e81eef5
+listing-0190,190,215,BMW,x6,2020,17500.0,3.0,automatic,Kuala Lumpur,538800.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,147d26672a8bbf9f
+listing-0191,191,216,Toyota,harrier,2021,17500.0,2.0,automatic,Kuala Lumpur,208000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b78852a6eabde6b6
+listing-0192,192,217,Audi,q7,2020,27500.0,3.0,automatic,Kuala Lumpur,438000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bc69c3d7dcbec92b
+listing-0193,193,218,Audi,q7,2020,42500.0,3.0,automatic,Kuala Lumpur,438000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b71d1070d5c65241
+listing-0194,194,219,Honda,accord,2013,117500.0,2.4,automatic,Penang,49800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8939de55141e27e8
+listing-0195,195,220,Land Rover,range rover,2017,47500.0,5.0,automatic,Kuala Lumpur,650000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,54217e804e6a204e
+listing-0196,196,221,Honda,civic,2017,132500.0,1.8,automatic,Selangor,72800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f5c473e03d57d631
+listing-0197,197,222,Volkswagen,passat,2013,77500.0,1.8,automatic,Selangor,25800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a23f48bd3dd91108
+listing-0198,198,223,Toyota,harrier,2014,87500.0,2.0,automatic,Selangor,92999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,47c22347d6014db0
+listing-0199,199,224,BMW,x3,2018,57500.0,2.0,automatic,Penang,159800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,5f25326c97b04ca9
+listing-0200,200,225,BMW,318i,2016,97500.0,1.5,automatic,Penang,69800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f3d72aca95ce9242
+listing-0201,201,226,Mazda,cx-3,2016,87500.0,2.0,automatic,Kuala Lumpur,61800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1448ca386c7d8cb2
+listing-0202,202,227,Volvo,xc90,2016,82500.0,2.0,automatic,Selangor,139900.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cd86a32961d01e03
+listing-0203,203,228,MINI,countryman,2013,97500.0,1.6,automatic,Penang,65800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8869cae5a27df7d8
+listing-0204,204,229,Honda,jazz,2015,87500.0,1.5,automatic,Penang,51800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,826b2d17b81582df
+listing-0205,205,230,Honda,civic,2017,92500.0,1.8,automatic,Penang,75800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e8afbafd5733eb9d
+listing-0206,206,231,Perodua,axia,2018,147500.0,1.0,automatic,Penang,27800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d88a67c18fd43d9e
+listing-0207,207,232,MINI,3 door,2019,42500.0,2.0,automatic,Penang,178800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1ad7d1863b8546e3
+listing-0208,208,233,Honda,hr-v,2016,77500.0,1.8,automatic,Penang,56800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1a5b5d1d6b263bcc
+listing-0209,209,234,Honda,jazz,2014,97500.0,1.5,automatic,Penang,49800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1eacc03946da3817
+listing-0210,210,235,Toyota,corolla altis,2015,92500.0,1.8,automatic,Penang,55800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,581ffb53ecc7c864
+listing-0211,211,236,Proton,iriz,2020,57500.0,1.6,automatic,Penang,35800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,63e0a06da09b2ccc
+listing-0212,212,237,Toyota,vios,2014,132500.0,1.5,automatic,Penang,39800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9026bb34d9743239
+listing-0213,213,238,BMW,x3,2015,142500.0,2.0,automatic,Penang,75800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0268d9bea008e007
+listing-0214,214,239,Honda,accord,2016,107500.0,2.0,automatic,Penang,78800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,449f5d97d64321d7
+listing-0215,215,240,Honda,hr-v,2019,32500.0,1.8,automatic,Penang,83500.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,59af9a90450619ba
+listing-0216,216,241,Toyota,hilux,2017,52500.0,2.4,automatic,Penang,93888.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,43ee2688accec5b7
+listing-0217,217,242,Peugeot,408,2013,102500.0,2.0,automatic,Selangor,10800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9dee2c0679feefac
+listing-0218,218,243,Honda,civic,2014,127500.0,1.5,automatic,Kuala Lumpur,24800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,38dc9c0fe1a98799
+listing-0219,219,244,Nissan,serena,2019,68476.0,2.0,automatic,Selangor,89900.0,68476.0,68476.0,exact,first_year_in_description_unverified,,model_column,,e03cc77139e69c2d
+listing-0220,220,245,Mercedes-Benz,e250,2013,122500.0,2.0,automatic,Selangor,81800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cbe56906b418870d
+listing-0221,221,246,BMW,x1,2014,77500.0,2.0,automatic,Selangor,54800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0173e4555ed39acb
+listing-0222,222,247,Nissan,grand livina,2008,137500.0,1.6,automatic,Selangor,16800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,171c60f589b9f41a
+listing-0223,223,248,Mercedes-Benz,c250 cgi,2010,147500.0,1.8,automatic,Selangor,35900.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,2014,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,6c44beca86fdcd37
+listing-0224,224,249,BMW,320i,2014,112500.0,2.0,automatic,Selangor,62800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,20b89c253553bcff
+listing-0225,225,250,Volvo,s60,2012,122500.0,1.6,automatic,Kuala Lumpur,22900.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9002fccd8b4c1486
+listing-0226,226,251,Mercedes-Benz,a45 amg,2015,97500.0,2.0,automatic,Kuala Lumpur,142800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,0ee74403fd005207
+listing-0227,227,252,Mercedes-Benz,a250,2014,107500.0,2.0,automatic,Kuala Lumpur,78800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,2015,model_column,dual_year_meaning_unverified;possible_repeated_listing,f3559127dd68bb32
+listing-0228,228,253,Mercedes-Benz,c200,2016,92500.0,2.0,automatic,Kuala Lumpur,99800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,95efc44935e062c9
+listing-0229,229,254,Honda,city,2017,102500.0,1.5,automatic,Penang,60800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,01d38f6fa3d06311
+listing-0230,230,255,Ford,ranger,2013,127500.0,3.2,automatic,Selangor,43800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2f4fb8677cf237e5
+listing-0231,231,256,Citroen,c4 picasso,2016,67500.0,1.6,automatic,Selangor,43800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,6e621abd45f16314
+listing-0232,232,257,Toyota,vellfire,2015,87500.0,2.5,automatic,Selangor,166800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4d9724af932eb239
+listing-0233,233,258,Mitsubishi,triton,2017,62500.0,2.5,manual,Selangor,51800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8dcc2c227373de73
+listing-0234,234,259,Volkswagen,golf,2013,77500.0,2.0,automatic,Selangor,81800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,98bd420e67415484
+listing-0235,235,260,Mazda,cx-5,2018,72500.0,2.2,automatic,Penang,89800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7d8393920f8b0f02
+listing-0236,236,261,Subaru,forester,2016,87500.0,2.0,automatic,Selangor,42800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c4edf2a7a650ca3f
+listing-0237,237,262,Subaru,xv,2014,97500.0,2.0,automatic,Penang,36800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9e87bbc2446f4399
+listing-0238,238,263,Honda,cr-v,2018,62500.0,2.0,automatic,Penang,95800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bb843967c759b668
+listing-0239,239,264,Honda,cr-v,2015,132500.0,2.0,automatic,Penang,58800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9b1d6b0770d39ca8
+listing-0240,240,265,Perodua,myvi,2016,97500.0,1.5,automatic,Penang,34800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0907da66561161f7
+listing-0241,241,266,Mercedes-Benz,gla250,2015,82500.0,2.0,automatic,Penang,110800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,deb9d8bfd588fdd5
+listing-0242,242,267,Volvo,v40 cross country,2016,82500.0,2.0,automatic,Kuala Lumpur,61800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,815c2d69ae81fe2e
+listing-0243,243,268,Kia,cerato,2013,102500.0,2.0,automatic,Kuala Lumpur,28800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1566aaa262ef0e14
+listing-0244,244,269,BMW,x5,2014,87500.0,3.0,automatic,Johor,108800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,79f47f89e5a597a1
+listing-0245,245,270,Mercedes-Benz,gla200,2015,82500.0,1.6,automatic,Penang,98500.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9ffc4c1144559082
+listing-0246,246,271,Peugeot,5008,2015,137500.0,1.6,automatic,Kuala Lumpur,27800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,002de3fa748bc49f
+listing-0247,247,272,Nissan,serena,2018,82500.0,2.0,automatic,Kuala Lumpur,81800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,34d578f1d233b2f1
+listing-0248,248,273,BMW,x5,2017,77500.0,2.0,automatic,Kuala Lumpur,92800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,16e387a65ccb5eac
+listing-0249,249,274,Kia,cerato,2017,117500.0,1.6,automatic,Kuala Lumpur,49800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0799314238c9a52e
+listing-0250,250,275,Volkswagen,jetta,2015,77500.0,1.4,automatic,Kuala Lumpur,27888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,b53ad84e69de9161
+listing-0251,251,276,Mercedes-Benz,c350 e,2018,87500.0,2.0,automatic,Penang,109800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,40b3ac4143729cb6
+listing-0252,252,277,Peugeot,3008,2018,97500.0,1.6,automatic,Selangor,63999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,61b133c2deb0fc0d
+listing-0253,253,278,Kia,rio,2017,77500.0,1.4,automatic,Selangor,22999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,027bc83ca5414c5b
+listing-0254,254,279,Subaru,xv,2013,92500.0,2.0,automatic,Kuala Lumpur,28700.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,225c7ffac9edd8e8
+listing-0255,255,280,Mazda,6,2014,92500.0,2.0,automatic,Selangor,41999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,56749b9451fd96d0
+listing-0256,256,281,Mazda,6,2015,97500.0,2.0,automatic,Selangor,62999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ff5e9775da599b10
+listing-0257,257,282,Mitsubishi,asx,2014,97500.0,2.0,automatic,Selangor,35999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,92d5ab6e8ab368e0
+listing-0258,258,283,Mazda,6,2016,87500.0,2.0,automatic,Selangor,59999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,be2c48d62468e026
+listing-0259,259,284,Honda,civic,2015,87500.0,1.8,automatic,Penang,52800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d70270c3a2c2ff8b
+listing-0260,260,285,Perodua,axia,2019,87500.0,1.0,automatic,Selangor,28800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7e8767d56c7130f7
+listing-0261,261,286,Toyota,hilux,2018,87500.0,2.4,automatic,Selangor,90800.0,87500.0,87500.0,exact,first_year_in_description_unverified,,model_column,,72d15cf8d6a641bc
+listing-0262,262,287,Honda,city,2015,87500.0,1.5,automatic,Selangor,45800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e52fb83a65a819bd
+listing-0263,263,288,Proton,saga,2014,97500.0,1.3,automatic,Selangor,15800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f17fc68d30561eea
+listing-0264,264,289,Perodua,alza,2013,142500.0,1.5,automatic,Penang,27000.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d972a1824be7508c
+listing-0265,265,290,Mazda,6,2013,95965.0,2.5,automatic,Selangor,49700.0,95965.0,95965.0,exact,first_year_in_description_unverified,,model_column,,fc77c8c737b462ac
+listing-0266,266,291,Toyota,vellfire,2019,57500.0,2.5,automatic,Johor,218800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,eaeb2042a176a815
+listing-0267,267,292,Land Rover,range rover evoque,2013,67500.0,2.0,automatic,Johor,88000.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c999be88ee1f3477
+listing-0268,268,293,BMW,520i,2013,87500.0,2.0,automatic,Johor,63000.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fdfa93af50378281
+listing-0269,269,294,BMW,530i,2017,102500.0,2.0,automatic,Selangor,139900.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,f2ac23a06fe6d931
+listing-0270,270,295,Subaru,xv,2015,77500.0,2.0,automatic,Kuala Lumpur,37800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,906a97e6b1ab7553
+listing-0271,271,296,Mercedes-Benz,c200 cgi,2012,87500.0,1.8,automatic,Kuala Lumpur,42800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2013,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,910a18c2dab2958a
+listing-0272,272,297,Toyota,vellfire,2019,27500.0,2.5,automatic,Selangor,247888.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a5a4bbd0991b2ff1
+listing-0273,273,298,Toyota,vellfire,2019,32500.0,2.5,automatic,Selangor,238888.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bf6b2505c6d33103
+listing-0274,274,299,Mercedes-Benz,c200,2019,92500.0,1.5,automatic,Selangor,142000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8ed39d13de4bb0e9
+listing-0275,275,300,Honda,civic,2013,102500.0,2.0,automatic,Kuala Lumpur,39800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,283b7721fd75327a
+listing-0276,276,301,Honda,hr-v,2015,102500.0,1.8,automatic,Penang,49800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2ff78a0add312431
+listing-0277,277,302,Volkswagen,jetta,2014,92500.0,1.4,automatic,Penang,26800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f8f01337ee967839
+listing-0278,278,303,Mazda,2,2016,87500.0,1.5,automatic,Penang,46800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,46587a8a644aafeb
+listing-0279,279,304,Mazda,cx-5,2014,97500.0,2.0,automatic,Penang,53800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a59f23fe68542548
+listing-0280,280,305,Perodua,bezza,2017,112500.0,1.3,automatic,Penang,32800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,95bfbed77509a2b1
+listing-0281,281,306,Nissan,sylphy,2014,122500.0,1.8,automatic,Penang,35800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,63492af0329d915e
+listing-0282,282,307,Honda,cr-v,2017,87500.0,1.5,automatic,Penang,98800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7ee8e2d5a0985cce
+listing-0283,283,308,Proton,x70,2019,87500.0,1.8,automatic,Penang,63800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bc73dd20e09bebbf
+listing-0284,284,309,Toyota,granace,2020,17500.0,2.8,automatic,Kuala Lumpur,298000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,1ce5a73d57985e69
+listing-0285,285,310,Mazda,cx-3,2018,52500.0,2.0,automatic,Selangor,82999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,202395424c74cbd3
+listing-0286,286,311,MINI,3 door,2018,37500.0,2.0,automatic,Selangor,149999.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,82ba857a1a67ffe6
+listing-0287,287,312,Honda,jazz,2019,32500.0,1.5,automatic,Selangor,62999.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,119a1ebeba7d1d01
+listing-0288,288,313,Honda,civic,2020,27500.0,1.8,automatic,Selangor,92999.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c07d5a2f9fd28ed2
+listing-0289,289,314,Nissan,almera,2016,97500.0,1.5,automatic,Selangor,29999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3469a4bce036fd35
+listing-0290,290,315,Lexus,is250,2015,82500.0,2.5,automatic,Selangor,139999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,0f29cce9c8c0f584
+listing-0291,291,316,Perodua,alza,2014,92500.0,1.5,automatic,Selangor,33800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,24e71df1d64f8467
+listing-0292,292,317,Proton,preve,2013,132500.0,1.6,automatic,Selangor,18800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d1258db993c35107
+listing-0293,293,318,Honda,accord,2015,117500.0,2.4,automatic,Selangor,57800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8f3f5512bc754d80
+listing-0294,294,319,Honda,city,2017,72500.0,1.5,automatic,Selangor,51800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,158b9d86b16d1d55
+listing-0295,295,320,Proton,saga,2013,117500.0,1.3,automatic,Selangor,14300.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a66be652520c4e46
+listing-0296,296,321,BMW,x1,2019,32500.0,2.0,automatic,Johor,115000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,93bef4508c7ca100
+listing-0297,297,322,BMW,530i,2019,57500.0,2.0,automatic,Johor,190000.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,731c80090bb22018
+listing-0298,298,323,Volkswagen,tiguan,2019,67500.0,1.4,automatic,Johor,89800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bf20d4043ddca3f5
+listing-0299,299,324,Toyota,alphard,2022,27500.0,2.5,automatic,Kuala Lumpur,238500.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bc99192f8b7597c4
+listing-0300,300,325,Kia,cerato,2013,142500.0,1.6,automatic,Kuala Lumpur,25800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,24b4e2f60e23f554
+listing-0301,301,326,Mazda,6,2013,127500.0,2.5,automatic,Kuala Lumpur,42800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,63ba587277cf5aa3
+listing-0302,302,327,Volkswagen,beetle,2013,127500.0,1.2,automatic,Kuala Lumpur,45800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,73fb040a99ac9e95
+listing-0303,303,328,Volkswagen,beetle,2013,127500.0,1.2,automatic,Kuala Lumpur,44800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,73fb040a99ac9e95
+listing-0304,304,329,Mercedes-Benz,c200,2017,57500.0,2.0,automatic,Selangor,133000.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,412bb6f24483aa82
+listing-0305,305,330,Haval,h2,2019,52500.0,1.5,automatic,Selangor,45800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,62f9e3d5a1776048
+listing-0306,306,331,Land Rover,range rover sport,2017,42500.0,5.0,automatic,Kuala Lumpur,499999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9555e47e530192d6
+listing-0307,307,332,Mercedes-Benz,gla200,2015,82500.0,1.6,automatic,Kuala Lumpur,79800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4f4c6d146c4cc167
+listing-0308,308,333,Lexus,rx200t,2017,67500.0,2.0,automatic,Selangor,219999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,0d28577a150ff0f6
+listing-0309,309,334,Ford,mustang,2021,37500.0,2.3,automatic,Kuala Lumpur,278000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a0ddc7b0e59bb418
+listing-0310,310,335,Toyota,vellfire,2015,137500.0,2.5,automatic,Selangor,155800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dec5f1c770fdbd10
+listing-0311,311,336,Toyota,camry,2017,87500.0,2.5,automatic,Kuala Lumpur,79800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f0d45c6917c2c7b4
+listing-0312,312,337,Volkswagen,tiguan,2020,67500.0,1.4,automatic,Kuala Lumpur,85800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2d35eae15fa39fce
+listing-0313,313,338,Kia,cerato,2013,127500.0,2.0,automatic,Kuala Lumpur,28800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,26c7fba2d2a322b7
+listing-0314,314,339,Mercedes-Benz,a250,2014,107500.0,2.0,automatic,Kuala Lumpur,83800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,f3559127dd68bb32
+listing-0315,315,340,Toyota,granace,2021,12500.0,2.8,automatic,Kuala Lumpur,308000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a412f760c98e5915
+listing-0316,316,341,Toyota,noah,2022,7500.0,2.0,automatic,Kuala Lumpur,178000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description;possible_repeated_listing,0bb414406f35efc8
+listing-0317,317,342,Toyota,granace,2021,7500.0,2.8,automatic,Kuala Lumpur,308000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,e83ed46dd46f45be
+listing-0318,318,343,Toyota,noah,2022,2500.0,2.0,automatic,Kuala Lumpur,188000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description;possible_repeated_listing,0bb414406f35efc8
+listing-0319,319,344,Lexus,rx300,2021,17500.0,2.0,automatic,Kuala Lumpur,298000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,c7d30ccfb8f95ed3
+listing-0320,320,345,Toyota,noah,2022,2500.0,2.0,automatic,Kuala Lumpur,178000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description;possible_repeated_listing,0bb414406f35efc8
+listing-0321,321,346,Toyota,alphard,2021,12500.0,2.5,automatic,Kuala Lumpur,285000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0322,322,347,Perodua,myvi,2014,77500.0,1.3,manual,Kuala Lumpur,16800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f8d0c5b60a591fe9
+listing-0323,323,348,Mercedes-Benz,a250,2013,87500.0,2.0,automatic,Selangor,73888.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,41d4aa7dfe57fc81
+listing-0324,324,349,Mazda,2,2015,107500.0,1.5,automatic,Penang,41800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3ab0b2aaafd9cc1e
+listing-0325,325,350,Proton,perdana,2015,97500.0,2.0,automatic,Penang,37800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,952c4e979639e9a4
+listing-0327,327,352,Volkswagen,jetta,2013,122500.0,1.4,automatic,Penang,22800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,864c9142b76ccf03
+listing-0328,328,353,MINI,clubman,2017,42500.0,2.0,automatic,Selangor,188888.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,53490a819f2250e5
+listing-0329,329,354,Mazda,cx-8,2021,72500.0,2.5,automatic,Kuala Lumpur,135800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,ff88557b9bb3a5ee
+listing-0330,330,355,Mercedes-Benz,c350 e,2016,97500.0,2.0,automatic,Kuala Lumpur,99999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b5c7c7939a9406d1
+listing-0331,331,356,Audi,q3,2016,77500.0,1.4,automatic,Selangor,69588.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,bb12d60135b341b5
+listing-0332,332,357,Mercedes-Benz,a45 amg,2015,82500.0,2.0,automatic,Selangor,163800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f0379b84ed98e9db
+listing-0333,333,358,Renault,koleos,2016,62500.0,2.5,automatic,Selangor,58888.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,aaba19bbaf02388f
+listing-0334,334,359,Proton,saga,2014,107500.0,1.3,automatic,Selangor,15800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0e6678ed434e8880
+listing-0335,335,360,Proton,saga,2019,72500.0,1.3,automatic,Selangor,27800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5adfe30f5dac23c3
+listing-0336,336,361,Honda,city,2016,87500.0,1.5,automatic,Selangor,45800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ed4d67d56e508908
+listing-0337,337,362,Perodua,myvi,2018,67500.0,1.3,automatic,Selangor,37800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,565b174fd35fcb36
+listing-0338,338,363,Honda,accord,2013,132500.0,2.0,automatic,Penang,44800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,d09e98c5646b9425
+listing-0339,339,364,Toyota,vios,2013,117500.0,1.5,automatic,Selangor,31999.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,02b06213ceae739b
+listing-0340,340,365,Land Rover,range rover sport,2014,87500.0,3.0,automatic,Selangor,199999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,12ef714ab2c145cf
+listing-0341,341,366,Kia,sportage,2014,122500.0,2.0,automatic,Selangor,37999.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a238d281e6312cf9
+listing-0342,342,367,Kia,optima k5,2013,97500.0,2.0,automatic,Selangor,36999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2b42099b79c61373
+listing-0343,343,368,Hyundai,tucson,2014,92500.0,2.0,automatic,Selangor,35999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,784022bd8bef54ce
+listing-0344,344,369,Volkswagen,golf,2013,102500.0,2.0,automatic,Selangor,85888.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,4686bf3e286c8a74
+listing-0345,345,370,BMW,320i,2015,82500.0,2.0,automatic,Johor,79800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fd1d982c0a2d6780
+listing-0346,346,371,Honda,civic,2019,72500.0,1.8,automatic,Johor,89800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,18c20fbe6c4c9221
+listing-0347,347,372,Honda,civic,2016,67500.0,1.5,automatic,Johor,86800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f8d10c3532946355
+listing-0348,348,373,Mercedes-Benz,a200,2014,97500.0,1.6,automatic,Johor,75800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,40266f7c127b3e85
+listing-0349,349,374,Proton,perdana,2017,72500.0,2.4,automatic,Kuala Lumpur,44800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,748b57819b80ddc0
+listing-0350,350,375,Mitsubishi,triton,2020,92500.0,2.4,automatic,Kuala Lumpur,91800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,017d7b0b5ac91a72
+listing-0351,351,376,Honda,accord,2016,82500.0,2.0,automatic,Kuala Lumpur,56800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f0d19ede7e72632a
+listing-0352,352,377,Volkswagen,passat,2017,57500.0,1.8,automatic,Kuala Lumpur,53800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,969c798e703b6227
+listing-0353,353,378,Mercedes-Benz,c200,2019,57500.0,1.5,automatic,Kuala Lumpur,151800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,201e2ab5907708a6
+listing-0354,354,379,Honda,city,2014,142500.0,1.5,automatic,Kuala Lumpur,35800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1ebafc182eb2d934
+listing-0355,355,380,Peugeot,208,2014,97500.0,1.6,automatic,Penang,19800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7579fb66419a428c
+listing-0356,356,381,BMW,x1,2017,122500.0,2.0,automatic,Penang,88800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2068f1593c8f207c
+listing-0357,357,382,Mercedes-Benz,glc200,2017,87500.0,2.0,automatic,Penang,159800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,fdfbe1895c5eb093
+listing-0358,358,383,Honda,jazz,2018,87500.0,1.5,automatic,Penang,59800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a7b6b493e33f6fb0
+listing-0359,359,384,MINI,countryman,2017,87500.0,2.0,automatic,Penang,136800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,edbeff5b41530564
+listing-0360,360,385,Audi,q5,2014,87500.0,2.0,automatic,Selangor,45800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,694bc5692abb8c0a
+listing-0361,361,386,Toyota,harrier,2015,82500.0,2.0,automatic,Kuala Lumpur,94800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,0a24879c13ddf0e4
+listing-0362,362,387,Mitsubishi,asx,2014,92500.0,2.0,automatic,Selangor,33999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3a4b696e6535c3a7
+listing-0363,363,388,Mercedes-Benz,e300,2015,132500.0,2.1,automatic,Johor,65800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,49c9ea0e8fb71bfc
+listing-0364,364,389,Hyundai,sonata,2013,107500.0,2.0,automatic,Selangor,27999.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ed7a5ad0d70352c1
+listing-0365,365,390,Proton,x70,2020,72500.0,1.8,automatic,Selangor,72800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,ea15f0d8bb9a9c7a
+listing-0366,366,391,Isuzu,d-max,2016,77500.0,2.5,manual,Selangor,53800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,b2f9b4b3ff31632c
+listing-0367,367,392,Toyota,granace,2020,32500.0,2.8,automatic,Kuala Lumpur,298000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,12b6d324f0829bca
+listing-0368,368,393,Audi,q7,2020,37500.0,3.0,automatic,Kuala Lumpur,438000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e434c3221dbe626a
+listing-0369,369,394,Mazda,3,2016,107500.0,2.0,automatic,Penang,49900.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,231a5193f1782a2e
+listing-0370,370,395,Honda,hr-v,2015,107500.0,1.8,automatic,Penang,54800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,c95a2fae30332811
+listing-0371,371,396,Mercedes-Benz,cla200,2015,107500.0,1.6,automatic,Penang,101800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5020118d02fc1825
+listing-0372,372,397,Toyota,vios,2014,92500.0,1.5,automatic,Penang,43800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d37153a9eaaec3ac
+listing-0374,374,399,Honda,city,2014,77500.0,1.5,automatic,Penang,39800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,17636df1e7770996
+listing-0375,375,400,Mazda,cx-5,2016,132500.0,2.0,automatic,Selangor,63999.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e067c2ccf9b8a2c2
+listing-0376,376,401,Toyota,harrier,2014,82500.0,2.0,automatic,Selangor,104999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,18e211d1a37d8bb9
+listing-0377,377,402,BMW,330e,2018,102500.0,2.0,automatic,Penang,89800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,8bfb78841c3b9af9
+listing-0378,378,403,Honda,jazz,2017,107500.0,1.5,automatic,Penang,56800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9d97a33957390ba8
+listing-0379,379,404,Lexus,rx300,2018,107500.0,2.0,automatic,Penang,218000.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a436e7498ea1d2c0
+listing-0380,380,405,Honda,jazz,2015,87500.0,1.5,automatic,Selangor,49999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,935c5b080fb76ffe
+listing-0381,381,406,Toyota,vios,2014,92500.0,1.5,automatic,Selangor,37999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,149c1dd183ab897e
+listing-0382,382,407,Nissan,x-trail,2015,77500.0,2.0,automatic,Selangor,44800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,712a8abac1f05b2a
+listing-0383,383,408,Mercedes-Benz,e250,2017,52500.0,2.0,automatic,Penang,185000.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d2208c04b9d6ff47
+listing-0384,384,409,Toyota,alphard,2014,142500.0,2.4,automatic,Penang,109800.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,b0437d8043d3ce12
+listing-0385,385,410,Honda,civic,2013,97500.0,2.0,automatic,Penang,39800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7468ac6387c19312
+listing-0386,386,411,BMW,x5,2015,87500.0,3.0,automatic,Johor,125800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,80f8ffa85c15c1f8
+listing-0387,387,412,Peugeot,3008,2018,72500.0,1.6,automatic,Kuala Lumpur,62800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,93c527c1851c7552
+listing-0388,388,413,BMW,320i,2014,122500.0,2.0,automatic,Penang,64800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5150328fd7e60bd3
+listing-0389,389,414,Mazda,cx-3,2016,42500.0,2.0,automatic,Johor,59999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b53cf6bf8d84fc7b
+listing-0390,390,415,BMW,330e,2017,67500.0,2.0,automatic,Johor,79999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1ebf72c229e0b692
+listing-0391,391,416,Nissan,navara,2012,107500.0,2.5,automatic,Kuala Lumpur,33800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,2013,model_column,dual_year_meaning_unverified,cbffd4e41bf65992
+listing-0392,392,417,BMW,x6,2017,117500.0,3.0,automatic,Kuala Lumpur,178000.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5f959c0ac017aa69
+listing-0393,393,418,BMW,530e,2019,42500.0,2.0,automatic,Johor,162000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f8328cd2973be5d0
+listing-0394,394,419,Mitsubishi,triton,2016,72500.0,2.4,automatic,Kuala Lumpur,65800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ca1aa817a06187bc
+listing-0395,395,420,BMW,328i,2015,122500.0,2.0,automatic,Kuala Lumpur,79800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d2b896afeb0a7d27
+listing-0396,396,421,Honda,city,2018,112500.0,1.5,automatic,Kuala Lumpur,58800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ffd6b37ca77ff8ba
+listing-0397,397,422,Mitsubishi,triton,2018,107500.0,2.4,automatic,Penang,77000.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,86620cd98e77c87f
+listing-0398,398,423,Honda,city,2019,52500.0,1.5,automatic,Kuala Lumpur,59800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,530cb447a238c4ed
+listing-0399,399,424,Porsche,cayenne,2019,12500.0,2.9,automatic,Kuala Lumpur,638800.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,2021,description_recovery,model_recovered_from_description;dual_year_meaning_unverified;possible_repeated_listing,5d7ba7274b47a50e
+listing-0400,400,425,Honda,city,2014,97500.0,1.5,automatic,Selangor,39800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,604e4671e5e0f33c
+listing-0401,401,426,Mazda,cx-5,2014,92500.0,2.0,automatic,Selangor,47800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,48aba7c27e535f3d
+listing-0402,402,427,Mazda,6,2013,92500.0,2.0,automatic,Melaka,48800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,322b73ce011f8335
+listing-0403,403,428,Porsche,macan,2015,92500.0,3.0,automatic,Selangor,189900.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8cac9f4a06485288
+listing-0404,404,429,Mercedes-Benz,c180,2016,47500.0,1.6,automatic,Penang,105000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3cdc99f9ab020436
+listing-0405,405,430,Toyota,harrier,2015,66000.0,2.0,automatic,Selangor,100000.0,66000.0,66000.0,exact,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,722e22b0783ede6f
+listing-0406,406,431,Lexus,es250,2014,82500.0,2.5,automatic,Selangor,85800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d4c73d16d4a4b7bd
+listing-0407,407,432,Nissan,navara,2015,72500.0,2.5,manual,Selangor,45800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,448246b61ed9b265
+listing-0408,408,433,Nissan,navara,2018,67500.0,2.5,manual,Selangor,54800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,35583e5cc469c711
+listing-0409,409,434,Toyota,vellfire,2014,77500.0,3.5,automatic,Penang,112000.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7c5e736745dcb50c
+listing-0410,410,435,Lexus,rx350,2013,132500.0,3.5,automatic,Selangor,79900.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6216628929efcf5a
+listing-0411,411,436,Mazda,cx-5,2014,147500.0,2.0,automatic,Selangor,39900.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,model_column,,73c5f1d166175bbd
+listing-0412,412,437,Nissan,serena,2019,112500.0,2.0,automatic,Kuala Lumpur,90800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fdf4676fb52ee8c1
+listing-0413,413,438,Audi,a3,2015,57500.0,1.4,automatic,Johor,55999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d6502f716af27de9
+listing-0414,414,439,Toyota,alphard,2020,67500.0,2.5,automatic,Kuala Lumpur,235000.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3f65e41752da0c78
+listing-0415,415,440,Mazda,6,2015,102500.0,2.5,automatic,Kuala Lumpur,75800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8674cab27a27d50e
+listing-0416,416,441,Mazda,6,2017,62500.0,2.5,automatic,Johor,89999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3fe331c8b983cd13
+listing-0417,417,442,Toyota,sienta,2016,72500.0,1.5,automatic,Selangor,53800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,386822f0eb49b608
+listing-0418,418,443,Honda,city,2013,92500.0,1.5,automatic,Selangor,25999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,25c4ce13807e73b0
+listing-0419,419,444,Audi,a3,2014,147500.0,1.4,automatic,Selangor,43800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,model_column,,269701984933d4d9
+listing-0420,420,445,Land Rover,range rover,2015,97500.0,5.0,automatic,Kuala Lumpur,268686.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,2017,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,e09aac23d6074b42
+listing-0421,421,446,Ford,ranger,2014,102500.0,2.2,manual,Selangor,42800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c34bb5e8663dca90
+listing-0422,422,447,Ford,ranger,2015,87500.0,2.2,manual,Selangor,49800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9042d5e6b487055e
+listing-0423,423,448,Peugeot,3008,2015,72500.0,1.6,automatic,Selangor,26800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4718a9e69a2dd9cd
+listing-0424,424,449,Toyota,harrier,2015,77500.0,2.0,automatic,Selangor,91888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,17e7b5da6c49eac2
+listing-0425,425,450,Nissan,navara,2016,87500.0,2.5,manual,Selangor,46800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f3f58722c6f8d5e4
+listing-0426,426,451,Honda,accord,2014,112500.0,2.0,automatic,Penang,53800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0751c158115ad71d
+listing-0427,427,452,Mercedes-Benz,e200,2014,82500.0,2.0,automatic,Penang,86800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b258dfe0a1f952f1
+listing-0428,428,453,Audi,a6,2013,132500.0,2.0,automatic,Selangor,41888.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b1afcda36d2bd166
+listing-0429,429,454,BMW,320i,2013,92500.0,2.0,automatic,Selangor,50888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,cd8da108c859691e
+listing-0430,430,455,Mercedes-Benz,glc43 amg,2018,97500.0,3.0,automatic,Selangor,187999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a7a6aa1903eebfd1
+listing-0431,431,456,Nissan,serena,2015,107500.0,2.0,automatic,Selangor,56800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,275e5edb644856c4
+listing-0432,432,457,Honda,hr-v,2016,82500.0,1.8,automatic,Kuala Lumpur,46800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5f2d93c92576ee3d
+listing-0433,433,458,Mercedes-Benz,a200,2018,97500.0,1.3,automatic,Selangor,136800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1f00b1046370fc42
+listing-0434,434,459,Audi,a7,2018,42500.0,3.0,automatic,Perak,329800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,00a35904bd1304e3
+listing-0435,435,460,Toyota,vellfire,2013,97500.0,3.5,automatic,Selangor,86888.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cf0258074c8a1169
+listing-0436,436,461,Kia,sportage,2018,47500.0,2.0,automatic,Penang,68800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d07c9df00bccc3c5
+listing-0437,437,462,Perodua,axia,2017,92500.0,1.0,automatic,Penang,32800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,af6c63af41afa688
+listing-0438,438,463,Honda,city,2019,77500.0,1.5,automatic,Penang,62800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,285ae101104cff42
+listing-0439,439,464,Perodua,myvi,2020,72500.0,1.5,automatic,Penang,48800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f9a7a037a1b165d4
+listing-0440,440,465,BMW,x1,2016,87500.0,2.0,automatic,Penang,82800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5e08b46a156705e5
+listing-0441,441,466,Lexus,rx300,2020,12500.0,2.0,automatic,Kuala Lumpur,288000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,514ed6fceccd60fc
+listing-0442,442,467,Toyota,alphard,2019,22500.0,2.5,automatic,Selangor,248888.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fcc0d7ab29769978
+listing-0443,443,468,Porsche,cayenne,2019,12500.0,2.9,automatic,Kuala Lumpur,638800.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,2021,description_recovery,model_recovered_from_description;dual_year_meaning_unverified;possible_repeated_listing,5d7ba7274b47a50e
+listing-0444,444,469,Lexus,rx300,2020,32500.0,2.0,automatic,Selangor,289000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,8e9670f834e49299
+listing-0445,445,470,Toyota,rush,2019,117500.0,1.5,automatic,Kuala Lumpur,61800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1b898f8892dcc254
+listing-0446,446,471,Honda,civic,2017,112500.0,1.8,automatic,Kuala Lumpur,70800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,3b5864277b307624
+listing-0447,447,472,Mazda,cx-5,2018,72500.0,2.5,automatic,Selangor,98800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ff59fb94687fe4fc
+listing-0448,448,473,Toyota,noah,2018,32500.0,2.0,automatic,Selangor,141800.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,f97a0c15174a3a3b
+listing-0449,449,474,Toyota,hilux,2016,82500.0,2.5,manual,Kuala Lumpur,55800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,57518a8195da10b8
+listing-0450,450,475,Volkswagen,tiguan,2021,47500.0,1.4,automatic,Kuala Lumpur,116800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,60a5944e4df8991b
+listing-0451,451,476,Proton,iriz,2020,42500.0,1.6,automatic,Kuala Lumpur,33800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d56e8be5afd9e07d
+listing-0452,452,477,Perodua,axia,2020,72500.0,1.0,automatic,Kuala Lumpur,26800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7847a90e3ef508e2
+listing-0453,453,478,Toyota,fortuner,2017,77500.0,2.7,automatic,Selangor,115888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,eb5b961aa3b59692
+listing-0454,454,479,Nissan,serena,2015,77500.0,2.0,automatic,Kuala Lumpur,51800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4cb5e23c922f6f3b
+listing-0455,455,480,Toyota,vellfire,2013,122500.0,3.5,automatic,Kuala Lumpur,79800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,40be699a3b85f34c
+listing-0456,456,481,Land Rover,range rover sport,2019,32500.0,3.0,automatic,Kuala Lumpur,355800.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a192e5a55ee35d56
+listing-0457,457,482,Isuzu,d-max,2013,112500.0,2.5,automatic,Penang,49800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b9e5132059af1b65
+listing-0458,458,483,Volkswagen,beetle,2014,57500.0,1.2,automatic,Penang,59800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7f79d8d906aa35bf
+listing-0459,459,484,Honda,accord,2016,82500.0,2.0,automatic,Johor,79800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5640d29ba1b054d4
+listing-0460,460,485,Nissan,teana,2014,92500.0,2.0,automatic,Penang,46800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,75d71ae30ec6e38e
+listing-0461,461,486,Mercedes-Benz,c200 cgi,2013,122500.0,1.8,automatic,Penang,53800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,c0b95ee40037fcef
+listing-0462,462,487,Mercedes-Benz,c200,2018,92500.0,1.5,automatic,Johor,151000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d14496504d05fd1a
+listing-0463,463,488,Toyota,harrier,2017,42500.0,2.0,automatic,Selangor,159888.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fd8f8a066b409c17
+listing-0464,464,489,Mercedes-Benz,c200,2019,72500.0,1.5,automatic,Penang,169800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,544dcda828450e6e
+listing-0465,465,490,BMW,740le,2019,32500.0,3.0,automatic,Selangor,310000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,4b6982f7241de3ac
+listing-0466,466,491,Honda,hr-v,2015,107500.0,1.8,automatic,Penang,52800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,c95a2fae30332811
+listing-0467,467,492,Land Rover,range rover evoque,2013,107500.0,2.0,automatic,Penang,78800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,594b09eab67a658e
+listing-0468,468,493,Mercedes-Benz,gle43,2019,12500.0,3.0,automatic,Kuala Lumpur,415000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,2020,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,c0e0a25385388952
+listing-0469,469,494,BMW,x4,2016,92500.0,2.0,automatic,Selangor,119888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,29b728d50d3f3a17
+listing-0470,470,495,Perodua,alza,2019,92500.0,1.5,automatic,Penang,49800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1729d7be13212969
+listing-0471,471,496,Perodua,myvi,2016,62500.0,1.5,automatic,Penang,34900.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,95ebf7f52b2cb030
+listing-0472,472,497,Honda,accord,2016,77500.0,2.0,automatic,Penang,75000.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,449f5d97d64321d7
+listing-0473,473,498,Ford,mustang,2016,72500.0,2.3,automatic,Selangor,169999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,726e9407ff1adf54
+listing-0474,474,499,Mercedes-Benz,c200,2016,57500.0,2.0,automatic,Johor,115999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,35fd10f330554ca5
+listing-0475,475,500,Suzuki,grand vitara,2012,122500.0,2.0,automatic,Kuala Lumpur,20800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,38394539c10a1a81
+listing-0476,476,501,Toyota,sienta,2017,77500.0,1.5,automatic,Penang,63800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6410d7d5d395994f
+listing-0477,477,502,Lexus,ct200h,2013,137500.0,1.8,automatic,Kuala Lumpur,45800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,aa9bf8cf0a00f616
+listing-0478,478,503,Perodua,myvi,2018,82500.0,1.5,automatic,Penang,44800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a97ad4631b02e783
+listing-0479,479,504,Lexus,nx200t,2016,122500.0,2.0,automatic,Penang,148800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5b1855607e9a09fe
+listing-0480,480,505,Kia,rio,2013,92500.0,1.4,automatic,Penang,29800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b10568a118341ed0
+listing-0481,481,506,Honda,hr-v,2015,132500.0,1.8,automatic,Penang,61800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,018ffe4c56e718d7
+listing-0482,482,507,BMW,330i,2021,92500.0,2.0,automatic,Selangor,210000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a1128ddddecad9f4
+listing-0483,483,508,BMW,m135i,2022,12500.0,2.0,automatic,Selangor,320000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,356054be10fe225b
+listing-0484,484,509,Mitsubishi,triton,2017,72500.0,2.4,automatic,Selangor,72999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3f01bb14d3ad2d79
+listing-0485,485,510,Lexus,rx350,2017,67500.0,3.5,automatic,Selangor,238888.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,04548fe4dc7f340e
+listing-0486,486,511,Volvo,xc60,2015,92500.0,2.0,automatic,Selangor,76888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3d8b1c3dedf48f9c
+listing-0487,487,512,Mazda,cx-5,2018,102500.0,2.0,automatic,Selangor,96800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,25a6853db3aa7ecc
+listing-0488,488,513,BMW,x3,2019,72500.0,2.0,automatic,Kuala Lumpur,168500.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dc29f0cebb6db32c
+listing-0489,489,514,Honda,city,2013,97500.0,1.5,automatic,Selangor,27999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3010b326f3192ae0
+listing-0490,490,515,Perodua,myvi,2020,67500.0,1.5,automatic,Kuala Lumpur,39800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8afaa5863bdb2370
+listing-0491,491,516,BMW,318i,2018,72500.0,1.5,automatic,Kuala Lumpur,83800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ae67f92b1ac7fa92
+listing-0492,492,517,Peugeot,2008,2014,122500.0,1.6,automatic,Kuala Lumpur,20800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5233728cbe10078a
+listing-0493,493,518,Mazda,cx-5,2018,62500.0,2.2,automatic,Kuala Lumpur,80800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3f8febf18017b1d1
+listing-0494,494,519,Mercedes-Benz,e250,2015,87500.0,2.0,automatic,Kuala Lumpur,97800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2214afb64156b4f7
+listing-0495,495,520,Mercedes-Benz,c200,2018,132500.0,2.0,automatic,Kuala Lumpur,133800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9ca1b0e846a26543
+listing-0496,496,521,Perodua,axia,2014,57500.0,1.0,automatic,Selangor,24800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dbb42adc931ff8d5
+listing-0497,497,522,Proton,saga,2013,97500.0,1.3,automatic,Selangor,14800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2a380980f81f329b
+listing-0498,498,523,Proton,inspira,2014,92500.0,2.0,automatic,Kuala Lumpur,26800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,06724de696248e56
+listing-0499,499,524,Honda,cr-v,2015,102500.0,2.0,automatic,Selangor,60800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,330f439c56d56b1a
+listing-0500,500,525,Toyota,vellfire,2018,87500.0,3.5,automatic,Kuala Lumpur,198500.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b94cc09e69f71993
+listing-0501,501,526,Hyundai,sonata,2014,122500.0,2.0,automatic,Kuala Lumpur,29800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cb3038488a5a6ca3
+listing-0502,502,527,Mercedes-Benz,e300,2015,87500.0,2.1,automatic,Selangor,59999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,be032fd810d9e9ed
+listing-0503,503,528,Perodua,alza,2015,87500.0,1.5,automatic,Selangor,37999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e910c5125a63924a
+listing-0504,504,529,BMW,528i,2014,87500.0,2.0,automatic,Johor,85999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f138b06ba240ebe1
+listing-0505,505,530,Kia,cerato,2018,57500.0,1.6,automatic,Johor,48999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a191ecc4443e44ee
+listing-0506,506,531,Honda,cr-v,2014,82500.0,2.4,automatic,Johor,47999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cb627b4e8df373c9
+listing-0507,507,532,Honda,cr-v,2015,82500.0,2.4,automatic,Johor,57999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,640a016854aff246
+listing-0508,508,533,BMW,330e,2017,62500.0,2.0,automatic,Johor,73999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,821f6c61c3f4160a
+listing-0509,509,534,Volkswagen,passat,2015,87500.0,1.8,automatic,Johor,32999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fa59ea8e01e554d5
+listing-0510,510,535,Hyundai,tucson,2015,87500.0,2.0,automatic,Johor,35999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1415fc7a7f25824f
+listing-0511,511,536,Subaru,forester,2016,87500.0,2.0,automatic,Johor,45999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2497f35f1bd73bd6
+listing-0512,512,537,Mercedes-Benz,a250,2015,12500.0,2.0,automatic,Selangor,109900.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,72bce0ed67b55dc7
+listing-0513,513,538,Proton,x70,2019,52500.0,1.8,automatic,Kuala Lumpur,61800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cda56bf9bc9ec9fb
+listing-0514,514,539,Isuzu,d-max,2017,92500.0,2.5,manual,Kuala Lumpur,49800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b21dd9b2d16e353c
+listing-0515,515,540,Kia,sportage,2016,62500.0,2.0,automatic,Kuala Lumpur,44800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5ac6f0496a83a26d
+listing-0516,516,541,BMW,320i,2015,122500.0,2.0,automatic,Selangor,85888.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,3bfe84fc286285d9
+listing-0517,517,542,Mercedes-Benz,s500l,2013,112500.0,4.7,automatic,Selangor,199900.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,2014,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,06fea3206bcce72d
+listing-0518,518,543,Mercedes-Benz,s400l,2014,117500.0,3.5,automatic,Johor,108800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,8514d0de3722d64b
+listing-0519,519,544,Mercedes-Benz,e300,2015,92500.0,2.1,automatic,Johor,63999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,49c9ea0e8fb71bfc
+listing-0520,520,545,Toyota,innova,2018,92500.0,2.0,automatic,Johor,79999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,772cc6f4fb005c3c
+listing-0521,521,546,Volkswagen,beetle,2018,42500.0,1.2,automatic,Perak,92800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ac190213a18d59eb
+listing-0522,522,547,Honda,hr-v,2015,132500.0,1.8,automatic,Kuala Lumpur,45800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,720b89f57ee672eb
+listing-0523,523,548,BMW,x3,2018,48000.0,2.0,automatic,Kuala Lumpur,165000.0,48000.0,48000.0,exact,first_year_in_description_unverified,,model_column,,07511239b61ef6f3
+listing-0524,524,549,Isuzu,d-max,2019,52500.0,2.5,manual,Selangor,53800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8d96fb8006596af8
+listing-0525,525,550,Mazda,cx-3,2017,82500.0,2.0,automatic,Selangor,69800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b8c8cc53c170e559
+listing-0526,526,551,Honda,city,2017,92500.0,1.5,automatic,Selangor,45999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,38ee7059059833ff
+listing-0527,527,552,Mazda,3,2016,92500.0,2.0,automatic,Selangor,45999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8d117cff308bb14e
+listing-0528,528,553,MINI,3 door,2019,52500.0,2.0,automatic,Johor,149999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,c08ca2202684cad5
+listing-0529,529,554,Mazda,cx-5,2019,62500.0,2.2,automatic,Kuala Lumpur,87800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b5ad199ca1382249
+listing-0530,530,555,Perodua,alza,2013,117500.0,1.5,automatic,Selangor,26800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,726b6c193cd4cb0e
+listing-0531,531,556,Honda,cr-v,2017,137500.0,2.0,automatic,Selangor,68800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d39f26ecc868e813
+listing-0532,532,557,Proton,x70,2019,52500.0,1.8,automatic,Penang,69800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b6177f24619c08af
+listing-0533,533,558,Volkswagen,jetta,2017,67500.0,1.4,automatic,Selangor,55999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,30c23bbddb354fdb
+listing-0534,534,559,Toyota,vellfire,2015,72500.0,2.5,automatic,Selangor,157999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,d0723417c329c612
+listing-0535,535,560,Mercedes-Benz,e250,2016,92500.0,2.0,automatic,Penang,123000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ca7a6683ab66fd5e
+listing-0536,536,561,Toyota,vellfire,2017,77500.0,3.5,automatic,Penang,198000.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b38a99009f51c989
+listing-0537,537,562,Mercedes-Benz,cla250,2015,107500.0,2.0,automatic,Penang,122000.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3cc7d11a8e5963eb
+listing-0538,538,563,Isuzu,d-max,2016,87500.0,2.5,manual,Selangor,41800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,783b0721ee572e9b
+listing-0539,539,564,Volkswagen,golf,2015,87500.0,1.4,automatic,Selangor,60888.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,61a7a6d3eaf753a3
+listing-0540,540,565,Kia,cerato,2015,97500.0,1.6,automatic,Johor,35999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,eebcea9212dd3e28
+listing-0541,541,566,Ford,ranger,2015,117500.0,2.2,automatic,Penang,50800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5c8a9e34911eb9a0
+listing-0542,542,567,Ford,ranger,2015,127500.0,2.2,manual,Penang,56800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,893d1499a5f74896
+listing-0543,543,568,Mazda,bt-50,2014,142500.0,2.5,manual,Selangor,21900.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,02f14116800b5376
+listing-0544,544,569,Nissan,navara,2016,82500.0,2.5,automatic,Selangor,66999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,5196e4fc60ef03c2
+listing-0545,545,570,Nissan,serena,2017,82500.0,2.0,automatic,Selangor,63999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,38010ab8df3adf41
+listing-0546,546,571,Mazda,cx-5,2015,77500.0,2.5,automatic,Selangor,55800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7ce26e9a2bcb0630
+listing-0547,547,572,Mercedes-Benz,e300,2019,42500.0,2.0,automatic,Kuala Lumpur,249000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,67f087b795403989
+listing-0548,548,573,Mercedes-Benz,s400l,2015,97500.0,3.0,automatic,Johor,129800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,e9bd2a0ac48482ca
+listing-0549,549,574,Mercedes-Benz,s400l,2015,97500.0,3.5,automatic,Johor,129999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d5f81b64f17e97a1
+listing-0550,550,575,BMW,520i,2016,87500.0,2.0,automatic,Johor,109800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,f0104cd49150e014
+listing-0551,551,576,Honda,civic,2013,102500.0,2.0,automatic,Kuala Lumpur,36800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c5cb59e0e2a0b7fe
+listing-0552,552,577,Mazda,biante,2014,92500.0,2.0,automatic,Selangor,49999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f87004b282194b57
+listing-0553,553,578,Audi,a5,2014,107500.0,2.0,automatic,Selangor,79888.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,2015,model_column,dual_year_meaning_unverified,597ca5c08f75af3b
+listing-0554,554,579,Toyota,corolla altis,2016,82500.0,1.8,automatic,Kedah,70800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bebfb30f1ebb4d97
+listing-0555,555,580,Honda,hr-v,2017,77500.0,1.8,automatic,Kedah,69800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5980042b1aedbe31
+listing-0556,556,581,Kia,rio,2013,102500.0,1.4,automatic,Selangor,21999.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,61f487e464f41187
+listing-0557,557,582,Perodua,axia,2017,77500.0,1.0,automatic,Selangor,31999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2c41459ac1ee195c
+listing-0558,558,583,Honda,cr-v,2017,82500.0,1.5,automatic,Selangor,95800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,7c03e4f4e1b69e69
+listing-0559,559,584,Honda,city,2018,62500.0,1.5,automatic,Kuala Lumpur,59800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3b285af7c06a8434
+listing-0560,560,585,Honda,hr-v,2017,82500.0,1.8,automatic,Penang,59500.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,906c28893663506f
+listing-0561,561,586,Honda,cr-v,2012,117500.0,2.0,automatic,Selangor,33800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d18dc45ad2edef28
+listing-0562,562,587,Mazda,cx-3,2016,82500.0,2.0,automatic,Johor,63999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8c08474f1b20e1ff
+listing-0563,563,588,Subaru,xv,2019,52500.0,2.0,automatic,Johor,75999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,33b2cc360f8b5473
+listing-0564,564,589,BMW,318i,2016,57500.0,1.5,automatic,Johor,67999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e1ebb348698f9cab
+listing-0565,565,590,Subaru,xv,2018,62500.0,2.0,automatic,Johor,65999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5542ee05cf5dc868
+listing-0566,566,591,Ford,ranger,2013,132500.0,2.2,manual,Kuala Lumpur,34800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9c714838370580e2
+listing-0567,567,592,Peugeot,208,2015,82500.0,1.6,automatic,Selangor,18999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fef5dc8cfa2073c8
+listing-0568,568,593,Toyota,vellfire,2017,87500.0,2.5,automatic,Selangor,169900.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,83cf75ac48f6321d
+listing-0569,569,594,Toyota,corolla altis,2017,107500.0,1.8,automatic,Kuala Lumpur,65800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b469fd804b39c9dd
+listing-0570,570,595,Inokom,elantra,2014,147500.0,1.6,automatic,Kuala Lumpur,22800.0,145000.0,150000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,35b4ced61908d870
+listing-0571,571,596,Honda,accord,2015,92500.0,2.4,automatic,Kuala Lumpur,48800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7938b2cd2126b82c
+listing-0572,572,597,Honda,accord,2017,92500.0,2.0,automatic,Selangor,79800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9819f7acd2f8315e
+listing-0573,573,598,Nissan,navara,2019,72500.0,2.5,automatic,Kuala Lumpur,66800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bffe003a1b31af24
+listing-0574,574,599,Kia,cerato,2014,92500.0,1.6,automatic,Selangor,26999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f608938f472c7922
+listing-0575,575,600,Mitsubishi,asx,2016,72500.0,2.0,automatic,Selangor,45999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e82931c93974eed1
+listing-0576,576,601,MINI,3 door,2015,62500.0,2.0,automatic,Selangor,98888.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,339d2bd0437858b8
+listing-0577,577,602,Honda,hr-v,2015,82500.0,1.8,automatic,Selangor,62888.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,673ad4b74169b17c
+listing-0578,578,603,Ford,mustang,2022,17500.0,2.3,automatic,Kuala Lumpur,298000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d2eabb8b11259b71
+listing-0579,579,604,Peugeot,508,2015,77500.0,1.6,automatic,Johor,27999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4c640560f9cb678c
+listing-0580,580,605,Lexus,rx300,2020,32500.0,2.0,automatic,Kuala Lumpur,325000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,3bdb812d51a700d3
+listing-0581,581,606,Toyota,alphard,2022,7500.0,3.5,automatic,Kuala Lumpur,490000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,model_column,,29dbc4ceca2a7b5f
+listing-0582,582,607,Toyota,alphard,2021,17500.0,2.5,automatic,Kuala Lumpur,298000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,0fa1e591f6dabb95
+listing-0583,583,608,Subaru,xv,2014,87500.0,2.0,automatic,Kuala Lumpur,33800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b2c209a8c4155d6a
+listing-0584,584,609,Kia,cerato,2014,112500.0,1.6,automatic,Kuala Lumpur,29800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f1ade8f44f812f79
+listing-0585,585,610,Honda,jazz,2018,62500.0,1.5,automatic,Selangor,56800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8ca189ad2763ba6b
+listing-0586,586,611,Mazda,cx-5,2016,87500.0,2.0,automatic,Selangor,63800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e6aa9f3d43a319a8
+listing-0587,587,612,Kia,carnival,2017,92500.0,2.2,automatic,Penang,99800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e2775401a309c8e8
+listing-0588,588,613,Toyota,innova,2013,132500.0,2.0,automatic,Kuala Lumpur,33800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dff2e9cb16004942
+listing-0589,589,614,Mercedes-Benz,c200,2016,22500.0,2.0,automatic,Selangor,121800.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f04006024d9ec909
+listing-0590,590,615,Lexus,es250,2015,47500.0,2.5,automatic,Selangor,96800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4161c51154823700
+listing-0591,591,616,Toyota,harrier,2017,72500.0,2.0,automatic,Johor,139800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,42fdb56dbe3d7f0e
+listing-0592,592,617,Mercedes-Benz,e200,2016,82500.0,2.0,automatic,Johor,160999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,5f98bedb60b75252
+listing-0593,593,618,Honda,city,2018,57500.0,1.5,automatic,Johor,51999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6cdf63376538a655
+listing-0594,594,619,Hyundai,tucson,2015,67500.0,2.0,automatic,Johor,59999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5af7b4246956ed28
+listing-0595,595,620,Honda,accord,2020,87500.0,1.5,automatic,Johor,139999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,98f524ddd2663dee
+listing-0596,596,621,Perodua,aruz,2021,72500.0,1.5,automatic,Johor,59999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3f7dc8b928cfdbdb
+listing-0597,597,622,Nissan,navara,2016,57500.0,2.5,automatic,Johor,67999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f87308ed208a85a0
+listing-0598,598,623,Honda,br-v,2017,57500.0,1.5,automatic,Johor,49999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,525fa2c3668ec9a4
+listing-0599,599,624,Volkswagen,beetle,2014,92500.0,1.2,automatic,Selangor,49999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,df70e9d26189f61e
+listing-0600,600,625,Toyota,vellfire,2014,77500.0,2.4,automatic,Selangor,119999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,53a40c8bf3e5a512
+listing-0601,601,626,BMW,520i,2012,127500.0,2.0,automatic,Penang,56900.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,743170c791c7f31a
+listing-0602,602,627,Rover,range rover,2013,107500.0,2.0,automatic,Penang,99900.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,b08ceb99cf47334e
+listing-0603,603,628,Porsche,cayenne,2016,97500.0,3.6,automatic,Kuala Lumpur,198500.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,867d7aa2031d7edf
+listing-0604,604,629,Land Rover,range rover sport,2017,92500.0,5.0,automatic,Kuala Lumpur,268500.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,890ed5b591f29ee9
+listing-0605,605,630,Lexus,rx450h,2017,52500.0,3.5,automatic,Selangor,248800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,76ca87f8b13f6641
+listing-0606,606,631,Nissan,almera,2017,67500.0,1.5,automatic,Johor,34999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b22a7aefce053a63
+listing-0607,607,632,Volkswagen,beetle,2014,67500.0,1.2,automatic,Johor,55999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,eb293980019d3ec3
+listing-0608,608,633,Mazda,cx-5,2015,62500.0,2.0,automatic,Johor,51999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7a083d681e4c1de8
+listing-0609,609,634,Toyota,alphard,2018,97500.0,3.5,automatic,Kuala Lumpur,198500.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,31c6bf7918347405
+listing-0610,610,635,Honda,cr-v,2015,102500.0,2.4,automatic,Selangor,65800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0e37e405bea788fd
+listing-0611,611,636,Toyota,vellfire,2014,42500.0,2.4,automatic,Selangor,106800.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,cbe5e165a90e99fb
+listing-0612,612,637,Mazda,cx-5,2018,52500.0,2.0,automatic,Selangor,115888.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,551fe884baff8f5d
+listing-0613,613,638,Honda,civic,2018,92500.0,1.5,automatic,Johor,99990.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,35117c769918e423
+listing-0614,614,639,Mercedes-Benz,c200,2015,97500.0,2.0,automatic,Johor,119000.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cb1de91f3cc41335
+listing-0615,615,640,Honda,civic,2018,77500.0,1.5,automatic,Penang,91800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c2f0a86f0174ebff
+listing-0616,616,641,Honda,jazz,2013,72500.0,1.5,automatic,Selangor,34800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,69bd1aa5279a6351
+listing-0617,617,642,Perodua,myvi,2018,57500.0,1.5,automatic,Johor,46800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,88c9f2d5624d22eb
+listing-0618,618,643,Honda,odyssey,2014,92500.0,2.4,automatic,Selangor,85800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5744230a89de5c01
+listing-0619,619,644,Mazda,cx-5,2018,62500.0,2.5,automatic,Selangor,98800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,35cd90e9038b245b
+listing-0620,620,645,Toyota,camry,2016,57500.0,2.5,automatic,Johor,72999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e647ccd6a9bb44c8
+listing-0621,621,646,Volkswagen,passat,2017,67500.0,1.8,automatic,Johor,59999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,15e4e76bdcc6312a
+listing-0622,622,647,Lexus,nx300,2019,12500.0,2.0,automatic,Kuala Lumpur,209000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,03b852b65ef53c89
+listing-0623,623,648,Honda,cr-v,2019,87500.0,1.5,automatic,Selangor,106800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4bb5bebb3b0b2555
+listing-0624,624,649,Mazda,cx-5,2018,97500.0,2.0,automatic,Selangor,96800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,85df7c690f3ea0f0
+listing-0625,625,650,Volkswagen,beetle,2018,77500.0,1.2,automatic,Johor,99800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bb7b0e2019532b36
+listing-0626,626,651,Volkswagen,beetle,2014,92500.0,1.2,automatic,Johor,59888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1fa4857b351d05fe
+listing-0627,627,652,Lexus,lx570,2016,62500.0,5.7,automatic,Kuala Lumpur,388800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,2019,description_recovery,model_recovered_from_description;dual_year_meaning_unverified,11702c46c088a62f
+listing-0628,628,653,Volkswagen,golf,2012,127500.0,2.0,automatic,Penang,55800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e7f83faf62d6f5a4
+listing-0629,629,654,Nissan,teana,2015,92500.0,2.0,automatic,Selangor,45999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,781fa1cb142c076e
+listing-0630,630,655,Toyota,vios,2013,92500.0,1.5,automatic,Selangor,37999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,17a4650263dcffa7
+listing-0631,631,656,Perodua,axia,2017,72500.0,1.0,automatic,Selangor,26999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6a969e4bab59a8bf
+listing-0632,632,657,BMW,118i,2017,77500.0,1.5,automatic,Selangor,69999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9d43dc887eacf4c1
+listing-0633,633,658,Honda,br-v,2018,97500.0,1.5,automatic,Kuala Lumpur,53800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ab4f9e2018cae7d8
+listing-0634,634,659,Honda,cr-v,2016,82500.0,2.4,automatic,Selangor,65800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,12dcef163341258c
+listing-0635,635,660,Mazda,cx-5,2015,97500.0,2.0,automatic,Selangor,55800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,3fba041a259c3cbe
+listing-0636,636,661,Honda,jazz,2016,72500.0,1.5,automatic,Selangor,46999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d077420c4c89189f
+listing-0637,637,662,Volkswagen,golf,2014,132500.0,2.0,automatic,Perak,95800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7db3ad2690cb127a
+listing-0638,638,663,Perodua,alza,2016,92500.0,1.5,manual,Kuala Lumpur,25800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a8e5567bd000aaef
+listing-0639,639,664,Volkswagen,beetle,2014,107500.0,1.2,automatic,Penang,63800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5496fdf02c9c9808
+listing-0640,640,665,Nissan,x-trail,2017,82500.0,2.0,automatic,Kuala Lumpur,47800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a19304a91f552614
+listing-0641,641,666,Toyota,corolla altis,2014,102500.0,1.8,automatic,Selangor,48800.0,102500.0,102500.0,exact,first_year_in_description_unverified,2015,model_column,dual_year_meaning_unverified,de705e702f37e6f4
+listing-0642,642,667,Lexus,nx300,2020,42500.0,2.0,automatic,Kuala Lumpur,223000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ceab606221e342ca
+listing-0643,643,668,Mitsubishi,outlander,2020,57500.0,2.4,automatic,Johor,99999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f54ef485ce6b3512
+listing-0644,644,669,Nissan,grand livina,2015,77500.0,1.6,automatic,Johor,32999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,664001065754986c
+listing-0645,645,670,Proton,x70,2019,97500.0,1.8,automatic,Johor,59999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cfa7f9e4a5ed93ae
+listing-0646,646,671,Inokom,elantra,2014,87500.0,1.6,automatic,Kuala Lumpur,22800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,b8d09fd06d8a3e6c
+listing-0647,647,672,Honda,cr-v,2016,102500.0,2.4,automatic,Selangor,65800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5c56384028d9f95a
+listing-0648,648,673,Perodua,myvi,2013,122500.0,1.5,automatic,Selangor,27300.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,23c5d33e883d1f19
+listing-0649,649,674,BMW,220i,2015,62500.0,2.0,automatic,Selangor,63800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a43d7229a8f83708
+listing-0650,650,675,Peugeot,2008,2019,62500.0,1.2,automatic,Kuala Lumpur,43999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,36b1cc11fde57526
+listing-0651,651,676,Kia,sorento,2017,52500.0,2.4,automatic,Johor,69999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dfb462e5f77a83ec
+listing-0652,652,677,Toyota,hilux,2017,92500.0,2.8,automatic,Selangor,89800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,05b1628cb66f3fb1
+listing-0653,653,678,Mercedes-Benz,a250,2018,72500.0,2.0,automatic,Selangor,169999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,59813ef214a7c6cb
+listing-0654,654,679,Porsche,718,2021,2500.0,2.0,automatic,Kuala Lumpur,488000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d90ae8c1ba70fd7e
+listing-0655,655,680,BMW,x1,2018,67500.0,2.0,automatic,Selangor,89800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,30c6a2c09ec11925
+listing-0656,656,681,Perodua,bezza,2018,57500.0,1.3,automatic,Kuala Lumpur,32800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a19d857801bcc34a
+listing-0657,657,682,Porsche,macan,2019,22500.0,2.0,automatic,Kuala Lumpur,279000.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6d5dbe553c8f0f53
+listing-0658,658,683,Toyota,land cruiser prado,2014,92500.0,2.7,automatic,Selangor,149888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,82396c20a9f9d6af
+listing-0659,659,684,Subaru,forester,2017,72500.0,2.0,automatic,Johor,49999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,52e31edddb57de21
+listing-0660,660,685,Isuzu,d-max,2018,57500.0,2.5,manual,Selangor,59800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b528416292190020
+listing-0661,661,686,Mercedes-Benz,gla250,2015,77500.0,2.0,automatic,Kuala Lumpur,99888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,027eba99540b4a0b
+listing-0662,662,687,Mercedes-Benz,glc300,2019,32500.0,2.0,automatic,Selangor,269900.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,94b82df9bd0b773c
+listing-0663,663,688,Volkswagen,polo,2015,27500.0,1.6,automatic,Selangor,32800.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9774a0d2f5e586c2
+listing-0664,664,689,Volkswagen,jetta,2015,82500.0,1.4,automatic,Johor,33888.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified;possible_repeated_listing,9f9f4378cc5776bf
+listing-0665,665,690,Audi,a3,2015,57500.0,1.4,automatic,Johor,54999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d9885b9b435d1a8b
+listing-0666,666,691,Volvo,v40,2014,67500.0,2.0,automatic,Johor,45999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,981c239bdb82ed18
+listing-0667,667,692,Honda,hr-v,2016,82500.0,1.8,automatic,Selangor,59999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,63710721e295a1c5
+listing-0668,668,693,Toyota,vellfire,2015,112500.0,2.4,automatic,Selangor,109999.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b540b678715e6ef0
+listing-0669,669,694,Porsche,718,2018,37500.0,2.0,automatic,Selangor,398000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,ba555b82c72d2b12
+listing-0670,670,695,Perodua,axia,2017,62500.0,1.0,automatic,Selangor,28999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,47e9649d12d680e3
+listing-0671,671,696,Mazda,cx-5,2014,82500.0,2.0,automatic,Kuala Lumpur,43800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ae0a588a43a6964e
+listing-0672,672,697,Kia,sportage,2017,72500.0,2.0,automatic,Kuala Lumpur,57800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c38b06f257986b65
+listing-0673,673,698,BMW,730li,2014,97500.0,3.0,automatic,Kuala Lumpur,128500.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4d7202bb9b017383
+listing-0674,674,699,Honda,city,2018,72500.0,1.5,automatic,Selangor,61800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,701ba1d277f3af7e
+listing-0675,675,700,Honda,jazz,2015,97500.0,1.5,automatic,Selangor,47800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ac949fcc2e1e173b
+listing-0676,676,701,Lexus,ls500,2018,47500.0,3.4,automatic,Kuala Lumpur,478800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,f9c3a57b76bdc27f
+listing-0677,677,702,Lexus,rx200t,2016,77500.0,2.0,automatic,Kuala Lumpur,198800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,41d4cf06c074d0e2
+listing-0678,678,703,Mercedes-Benz,e250,2015,87500.0,2.0,automatic,Selangor,137999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,61db6060152bbe47
+listing-0679,679,704,Mercedes-Benz,a250,2018,72500.0,2.0,automatic,Selangor,169999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,59813ef214a7c6cb
+listing-0680,680,705,Mazda,2,2017,82500.0,1.5,automatic,Selangor,49999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,b87ee823b398ae53
+listing-0681,681,706,Honda,city,2018,47500.0,1.5,automatic,Selangor,49999.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,775262bd09d8b733
+listing-0682,682,707,Toyota,vios,2014,72500.0,1.5,automatic,Selangor,39999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,708f77de6f49305c
+listing-0683,683,708,Honda,city,2016,62500.0,1.5,automatic,Selangor,47999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,13de427bdfd59a9b
+listing-0684,684,709,Toyota,vios,2015,82500.0,1.5,automatic,Selangor,46999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7458c70990a2ac8d
+listing-0685,685,710,Lexus,rx300,2021,27500.0,2.0,automatic,Selangor,348000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,ffefe4ebb74cdf4d
+listing-0686,686,711,Toyota,land cruiser,2022,12500.0,3.3,automatic,Selangor,555000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,42bf520066ea1950
+listing-0687,687,712,Honda,city,2017,62500.0,1.5,automatic,Johor,62800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,683bd0b0f0a07f6c
+listing-0688,688,713,Subaru,xv,2017,77500.0,2.0,automatic,Kuala Lumpur,45800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,d291fec663a61ca7
+listing-0689,689,714,MINI,countryman,2018,27500.0,2.0,automatic,Selangor,159888.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,51014e46f3d055b7
+listing-0690,690,715,Land Rover,range rover,2022,2500.0,3.0,automatic,Kuala Lumpur,1130000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,1c49de7728c13aad
+listing-0691,691,716,Perodua,myvi,2013,77500.0,1.3,automatic,Penang,23800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,37b9a8669c606821
+listing-0692,692,717,Subaru,xv,2017,92500.0,2.0,automatic,Johor,56800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,557b857ac345ed45
+listing-0693,693,718,Hyundai,elantra,2015,92500.0,1.6,automatic,Selangor,26999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e1cb5db07033e916
+listing-0694,694,719,Nissan,x-trail,2018,52500.0,2.0,automatic,Selangor,59999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3a4c8e36f505c220
+listing-0695,695,720,Toyota,harrier,2020,47500.0,2.0,automatic,Kuala Lumpur,189000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,646f1e9ea6622d30
+listing-0696,696,721,Honda,cr-v,2016,97500.0,2.0,automatic,Selangor,63800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0ed9593e009c8a06
+listing-0697,697,722,Mercedes-Benz,c250,2016,62500.0,2.0,automatic,Penang,149000.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0b680385474ffda8
+listing-0698,698,723,Hyundai,ioniq,2017,62500.0,1.6,automatic,Johor,45999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cf936e55555705b8
+listing-0699,699,724,Ford,mustang,2017,52500.0,2.3,automatic,Penang,199000.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,18f94c9744f3829e
+listing-0700,700,725,BMW,520i,2013,92500.0,2.0,automatic,Penang,68000.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,36030cf5847105fa
+listing-0701,701,726,Perodua,myvi,2020,92500.0,1.5,automatic,Selangor,45800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6f680428c72f57fd
+listing-0702,702,727,Mercedes-Benz,cla200,2015,82500.0,1.6,automatic,Kuala Lumpur,108500.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d92d839f341f32ee
+listing-0703,703,728,Honda,accord,2013,97500.0,2.0,automatic,Selangor,48800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,39097856e1d03d02
+listing-0704,704,729,Land Rover,range rover,2019,22500.0,3.0,automatic,Kuala Lumpur,529686.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d06cd81420d39738
+listing-0705,705,730,BMW,520i,2016,72500.0,2.0,automatic,Johor,109999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,f0104cd49150e014
+listing-0706,706,731,Land Rover,range rover evoque,2016,82500.0,2.0,automatic,Selangor,109999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2020,model_column,dual_year_meaning_unverified,307f83cf615d941a
+listing-0707,707,732,Toyota,harrier,2015,77500.0,2.0,automatic,Selangor,129888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cddf3cae6d1bf411
+listing-0708,708,733,Honda,civic,2020,42500.0,1.5,automatic,Selangor,111999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7e5d6e84d81042b4
+listing-0709,709,734,Nissan,almera,2013,117500.0,1.5,automatic,Penang,22000.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,879fa7d13486c392
+listing-0710,710,735,Perodua,alza,2015,162500.0,1.5,automatic,Penang,34000.0,160000.0,165000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8d06c28eafef6011
+listing-0711,711,736,Toyota,vios,2018,72500.0,1.5,automatic,Selangor,56800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b9d4e02c275b9f5e
+listing-0712,712,737,Mitsubishi,triton,2016,67500.0,2.4,automatic,Selangor,64800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4ea1519ea931fd8b
+listing-0713,713,738,Ford,ranger,2019,52500.0,2.0,automatic,Kuala Lumpur,148800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d4d817d67f85cbde
+listing-0714,714,739,Toyota,harrier,2016,92500.0,2.0,automatic,Kuala Lumpur,115800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,797bb82daa930bb3
+listing-0715,715,740,Honda,jazz,2015,72500.0,1.5,automatic,Johor,62000.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7fb8c1ebee1fd63d
+listing-0716,716,741,Land Rover,range rover,2015,92500.0,5.0,automatic,Kuala Lumpur,258500.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,fc7f518628994a3c
+listing-0717,717,742,Honda,cr-v,2015,87500.0,2.0,automatic,Selangor,59999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d6053592bfb91c60
+listing-0718,718,743,Mercedes-Benz,gla250,2017,37500.0,2.0,automatic,Selangor,145888.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fc803893b74ab241
+listing-0719,719,744,Ford,mustang,2017,42500.0,2.3,automatic,Selangor,182999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,2a4efe502d869d8d
+listing-0720,720,745,Toyota,vios,2014,97500.0,1.5,automatic,Selangor,44800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8bd8223e8160f113
+listing-0721,721,746,Ford,ranger,2020,72500.0,2.0,automatic,Selangor,79800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e6d78fe8f1e22aab
+listing-0722,722,747,Hyundai,sonata,2014,72500.0,2.0,automatic,Kuala Lumpur,45800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a77364c0f66359e1
+listing-0723,723,748,Porsche,boxster,2014,27500.0,2.7,automatic,Penang,248000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6bbf646a565cc045
+listing-0724,724,749,Proton,iriz,2015,92500.0,1.6,automatic,Kuala Lumpur,19800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7ae23d9652ebc66f
+listing-0725,725,750,BMW,428i,2013,122500.0,2.0,automatic,Selangor,92999.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bdfa18d5e8e63a4d
+listing-0726,726,751,Honda,hr-v,2016,72500.0,1.8,automatic,Selangor,59999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3ab1c3df1c9bd87f
+listing-0727,727,752,BMW,x1,2018,88300.0,2.0,automatic,Kuala Lumpur,117000.0,88300.0,88300.0,exact,first_year_in_description_unverified,,model_column,,db056bfef7d3e54f
+listing-0728,728,753,Perodua,myvi,2013,97500.0,1.3,automatic,Selangor,21999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a1365dc40e3c5417
+listing-0729,729,754,BMW,x3,2018,87500.0,2.0,automatic,Selangor,149999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2d49f0a67c78a8db
+listing-0730,730,755,Volkswagen,beetle,2013,82500.0,1.2,automatic,Selangor,55999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cd733a201b2ada62
+listing-0731,731,756,Toyota,noah,2018,27500.0,2.0,automatic,Selangor,139888.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,2604d9e65219c628
+listing-0732,732,757,Lexus,rx300,2019,11000.0,2.0,automatic,Kuala Lumpur,253000.0,11000.0,11000.0,exact,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d017c3875e8bfbf9
+listing-0733,733,758,Toyota,estima,2014,92500.0,2.4,automatic,Johor,116800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2017,model_column,dual_year_meaning_unverified,c484c8ad4d838567
+listing-0734,734,759,BMW,840i,2020,32500.0,3.0,automatic,Kuala Lumpur,398000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,3619c544fa134569
+listing-0735,735,760,BMW,320i,2015,77500.0,2.0,automatic,Selangor,66800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,01b4aaf87a8f674e
+listing-0736,736,761,Mercedes-Benz,c200,2017,112500.0,2.0,automatic,Selangor,113800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,87ea138c39e0138f
+listing-0737,737,762,Toyota,estima,2017,37500.0,2.4,automatic,Johor,169800.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,2021,model_column,dual_year_meaning_unverified,30f9386bbacd8ef2
+listing-0738,738,763,Toyota,estima,2019,32500.0,2.4,automatic,Kuala Lumpur,169000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,94c48885647f2e9a
+listing-0739,739,764,Toyota,alphard,2017,62500.0,2.5,automatic,Selangor,189800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,2022,model_column,dual_year_meaning_unverified,394a4667643242be
+listing-0740,740,765,Perodua,myvi,2013,102500.0,1.3,automatic,Selangor,22999.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7dce7e5366ce339a
+listing-0741,741,766,Isuzu,d-max,2015,122500.0,2.5,manual,Selangor,39999.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,model_column,,12996eac1e185204
+listing-0742,742,767,Honda,civic,2016,77500.0,1.8,automatic,Selangor,77999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7d38df8c01f65fc6
+listing-0743,743,768,Proton,x70,2018,67500.0,1.8,automatic,Selangor,65999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f19f66f062505ef1
+listing-0744,744,769,Perodua,axia,2015,37500.0,1.0,automatic,Selangor,26999.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2e848fd31b97a082
+listing-0745,745,770,Perodua,myvi,2015,117500.0,1.5,automatic,Selangor,34999.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3db56b42b9c980c4
+listing-0746,746,771,Mercedes-Benz,gla250,2017,67500.0,2.0,automatic,Selangor,142999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0adb40cd20ee94e4
+listing-0747,747,772,Honda,jazz,2017,67500.0,1.5,automatic,Selangor,54300.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,40df19b261d123cb
+listing-0748,748,773,Mercedes-Benz,gla200,2018,72500.0,1.6,automatic,Selangor,119800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,08f4fa2d06fc1131
+listing-0749,749,774,Honda,jazz,2015,92500.0,1.5,automatic,Kuala Lumpur,41800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2df843138fdc17bc
+listing-0750,750,775,Nissan,navara,2016,72500.0,2.5,automatic,Kuala Lumpur,59800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6670225d8f7b0660
+listing-0751,751,776,Mercedes-Benz,glc250,2016,57500.0,2.0,automatic,Selangor,159888.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1ef1d33abd8401ff
+listing-0752,752,777,Porsche,macan,2019,27500.0,2.0,automatic,Kuala Lumpur,323000.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d354147b04dbc1d7
+listing-0753,753,778,Perodua,myvi,2013,142500.0,1.5,automatic,Selangor,27300.0,140000.0,145000.0,range_midpoint,first_year_in_description_unverified,,model_column,,37b9effdeda1ab7d
+listing-0754,754,779,Mercedes-Benz,a250,2015,117500.0,2.0,automatic,Penang,108000.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,652936c5963e9536
+listing-0755,755,780,Lexus,is300,2021,7500.0,2.0,automatic,Selangor,283000.0,5000.0,10000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d898422fac81a8a4
+listing-0756,756,781,Toyota,alphard,2021,27500.0,2.5,automatic,Kuala Lumpur,265800.0,25000.0,30000.0,range_midpoint,first_year_in_description_unverified,,model_column,,62ea027bcf0e9b34
+listing-0757,757,782,Mazda,cx-5,2015,97500.0,2.0,automatic,Selangor,52800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,3fba041a259c3cbe
+listing-0758,758,783,Ford,mustang,2021,22500.0,2.3,automatic,Kuala Lumpur,288000.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,634c1e88aceff848
+listing-0759,759,784,Isuzu,d-max,2017,72500.0,2.5,manual,Selangor,52800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,68a90b35b09a75f5
+listing-0760,760,785,Volkswagen,jetta,2015,47500.0,1.4,automatic,Johor,35000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,f485c1d7fd09c059
+listing-0761,761,786,Volkswagen,beetle,2014,67500.0,1.2,automatic,Johor,62888.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,eb293980019d3ec3
+listing-0762,762,787,Toyota,alphard,2014,57500.0,2.4,automatic,Johor,125800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,308bec051acd99f8
+listing-0763,763,788,Nissan,navara,2018,82500.0,2.5,manual,Kuala Lumpur,61800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5fb0e45071b9109f
+listing-0764,764,789,Honda,cr-v,2015,87500.0,2.4,automatic,Selangor,65800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,14b216f8594edeca
+listing-0765,765,790,Toyota,harrier,2015,67500.0,2.0,automatic,Selangor,99800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b5520e5a9d16b533
+listing-0766,766,791,Toyota,vellfire,2019,52500.0,2.5,automatic,Kuala Lumpur,209000.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,302634bec06d4afa
+listing-0767,767,792,Toyota,fj cruiser,2013,117500.0,4.0,automatic,Selangor,148888.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c6bb6c9174f31c1f
+listing-0768,768,793,Subaru,xv,2017,77500.0,2.0,automatic,Kuala Lumpur,48800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,d291fec663a61ca7
+listing-0769,769,794,Mercedes-Benz,glc43 amg,2018,37500.0,3.0,automatic,Selangor,255000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,22af82a47ef010a5
+listing-0770,770,795,Toyota,gr86,2022,2500.0,2.4,automatic,Selangor,229000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,ec749b108a108d11
+listing-0771,771,796,Lexus,nx300,2018,37500.0,2.0,automatic,Selangor,199000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,beda50ac30ed927c
+listing-0772,772,797,Toyota,alphard,2021,2500.0,3.5,automatic,Selangor,439000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,model_column,,73db44a3b4ec783b
+listing-0773,773,798,Volkswagen,vento,2016,107500.0,1.6,automatic,Penang,29800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0b654a97e7d10bdd
+listing-0774,774,799,MINI,countryman,2018,62000.0,2.0,automatic,Kuala Lumpur,175000.0,62000.0,62000.0,exact,first_year_in_description_unverified,,model_column,,8f5098fc9c886519
+listing-0775,775,800,Toyota,vellfire,2016,57500.0,2.5,automatic,Selangor,195888.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,334df3e4664a0f24
+listing-0776,776,801,Toyota,land cruiser prado,2021,42500.0,2.8,automatic,Selangor,293000.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7b4f04d344295a98
+listing-0777,777,802,Ford,mustang,2021,12500.0,2.3,automatic,Kuala Lumpur,293000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8d527ff618add390
+listing-0778,778,803,Lexus,rx300,2021,17500.0,2.0,automatic,Kuala Lumpur,278000.0,15000.0,20000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,e99890da114f1e72
+listing-0779,779,804,Volkswagen,tiguan,2018,32500.0,1.4,automatic,Johor,95888.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,87f71eaaf56e8576
+listing-0780,780,805,Toyota,alphard,2019,57500.0,2.5,automatic,Kuala Lumpur,218000.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7fbaf4d17eb47bfe
+listing-0781,781,806,Peugeot,308,2013,72500.0,1.6,automatic,Penang,16800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2d2e20044c243cad
+listing-0782,782,807,Inokom,santa fe,2015,117500.0,2.4,automatic,Kuala Lumpur,42800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,8625fab36a971e8d
+listing-0783,783,808,Honda,city,2019,72500.0,1.5,automatic,Kuala Lumpur,52800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1c5d49124e69a20d
+listing-0784,784,809,Honda,cr-v,2018,97500.0,2.0,automatic,Selangor,96800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,04e1839f0140486b
+listing-0785,785,810,BMW,528i,2016,92500.0,2.0,automatic,Selangor,112888.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9ef00206bbf573ff
+listing-0786,786,811,Proton,exora,2018,82500.0,1.6,automatic,Selangor,39888.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e587e3726e26f090
+listing-0787,787,812,Ford,mustang,2018,47500.0,2.3,automatic,Kuala Lumpur,223000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,65bd25a33cad6bac
+listing-0788,788,813,Proton,perdana,2017,82500.0,2.0,automatic,Selangor,41800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f353de4587c36d15
+listing-0789,789,814,Perodua,myvi,2019,107500.0,1.5,automatic,Selangor,48800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,da84d51e2c8d8f17
+listing-0790,790,815,Audi,a3,2016,72500.0,1.4,automatic,Selangor,54800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5a8b04111c7014c8
+listing-0791,791,816,Mercedes-Benz,a180,2020,52500.0,1.3,automatic,Kuala Lumpur,149000.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,112c9ad928955490
+listing-0792,792,817,Mercedes-Benz,s400l,2015,72500.0,3.5,automatic,Penang,145000.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,5d00a737adfe2c08
+listing-0793,793,818,BMW,528i,2012,97500.0,2.0,automatic,Penang,71000.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5f513e9185a61836
+listing-0794,794,819,Toyota,vellfire,2021,37500.0,2.5,automatic,Kuala Lumpur,235000.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c6abb2fec2104c99
+listing-0795,795,820,Toyota,alphard,2020,72500.0,2.5,automatic,Kuala Lumpur,248000.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bbee40841031c646
+listing-0796,796,821,Mercedes-Benz,c250,2016,107500.0,2.0,automatic,Penang,155000.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f82e95f37b5d244f
+listing-0797,797,822,Isuzu,d-max,2014,92500.0,2.5,manual,Selangor,39800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6377f9f9f6ff4261
+listing-0798,798,823,Toyota,land cruiser,2021,2500.0,3.3,automatic,Kuala Lumpur,558000.0,0.0,5000.0,range_midpoint,first_year_in_description_unverified,,model_column,,eca10d395f330255
+listing-0799,799,824,Mitsubishi,triton,2015,87500.0,2.5,automatic,Selangor,59800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e05a58bac23f3602
+listing-0800,800,825,Toyota,vellfire,2019,32500.0,2.5,automatic,Selangor,236900.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7df453f22b240f4a
+listing-0801,801,826,Hyundai,grand starex,2015,137500.0,2.5,automatic,Johor,69875.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b34f4ef9755c8833
+listing-0802,802,827,Hyundai,grand starex,2019,77500.0,2.5,automatic,Johor,126875.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,73366aef37460228
+listing-0803,803,828,BMW,x5,2019,67500.0,2.0,automatic,Kuala Lumpur,111800.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b71e0ce04459a84d
+listing-0804,804,829,Volkswagen,jetta,2015,32500.0,1.4,automatic,Johor,36888.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified;possible_repeated_listing,9f9f4378cc5776bf
+listing-0805,805,830,Volkswagen,polo,2016,82369.0,1.6,automatic,Selangor,36800.0,82369.0,82369.0,exact,first_year_in_description_unverified,,model_column,,9e8aa780e490aa72
+listing-0806,806,831,Mazda,8,2014,82500.0,2.3,automatic,Johor,55999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b7455cc6e1315a5a
+listing-0807,807,832,BMW,316i,2015,62500.0,1.6,automatic,Johor,57999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f157fe83ac80b2d6
+listing-0808,808,833,Hyundai,ioniq,2018,47500.0,1.6,automatic,Johor,43999.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ed674e61835f5134
+listing-0809,809,834,Volkswagen,jetta,2015,77500.0,1.4,automatic,Johor,30999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,48f3482f25c9f201
+listing-0810,810,835,Hyundai,elantra,2018,57500.0,2.0,automatic,Johor,55999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,28fcada61d52c0dd
+listing-0811,811,836,Volkswagen,tiguan,2018,47500.0,1.4,automatic,Johor,79999.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3dbcef933697358e
+listing-0812,812,837,Peugeot,2008,2015,77500.0,1.6,automatic,Johor,24999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c2f7c1edac7e3907
+listing-0813,813,838,Volkswagen,passat,2016,52500.0,1.8,automatic,Johor,59999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6707ceba2e5c4278
+listing-0814,814,839,Volkswagen,vento,2017,82500.0,1.2,automatic,Johor,29999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1a1160df7aeac546
+listing-0815,815,840,Peugeot,3008,2018,52500.0,1.6,automatic,Johor,69999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f973eb775bb565ec
+listing-0816,816,841,Toyota,camry,2017,72500.0,2.5,automatic,Johor,76999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0f4956be9874460b
+listing-0817,817,842,BMW,220i,2015,122500.0,2.0,automatic,Selangor,58800.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d17b0a2cb0a79b5b
+listing-0818,818,843,Mitsubishi,triton,2015,87500.0,2.5,automatic,Johor,61999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a964e13ced22b67b
+listing-0819,819,844,Honda,city,2019,92500.0,1.5,automatic,Johor,58999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c43955373e00a1e6
+listing-0820,820,845,Honda,city,2017,52500.0,1.5,automatic,Johor,56999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6fd570ab5ef2173c
+listing-0821,821,846,Mitsubishi,triton,2022,57500.0,2.5,manual,Johor,69999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c82cbda4b22981ef
+listing-0822,822,847,Peugeot,3008,2018,32500.0,1.6,automatic,Johor,69999.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fdf4386897141127
+listing-0823,823,848,Honda,civic,2016,67500.0,1.5,automatic,Johor,84999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d8e21ef75ba1fe0d
+listing-0824,824,849,Honda,city,2018,77500.0,1.5,automatic,Johor,51999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5fbdd2cbc6b45aa2
+listing-0825,825,850,Proton,preve,2018,72500.0,1.6,automatic,Johor,29999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3ebbfa0b079e083f
+listing-0826,826,851,Honda,cr-v,2017,82500.0,1.5,automatic,Selangor,92800.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,7c03e4f4e1b69e69
+listing-0827,827,852,Honda,cr-v,2016,102500.0,2.0,automatic,Selangor,63800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,527a768d68129198
+listing-0828,828,853,Volkswagen,jetta,2014,87500.0,1.4,automatic,Johor,29999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,da6224d86786256e
+listing-0829,829,854,Volkswagen,jetta,2014,82500.0,1.4,automatic,Johor,27999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,732d0b4ed0eff378
+listing-0830,830,855,Mazda,3,2016,87500.0,2.0,automatic,Johor,57999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ff20f29f03f78717
+listing-0831,831,856,Mazda,biante,2016,92500.0,2.0,automatic,Johor,65999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a4a50b5d36621d48
+listing-0832,832,857,Mazda,6,2015,87500.0,2.5,automatic,Johor,68999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,eb4e38e547cee358
+listing-0833,833,858,Volkswagen,vento,2019,62500.0,1.2,automatic,Johor,38999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a0bbbedcc5b11cb1
+listing-0834,834,859,Peugeot,3008,2019,52500.0,1.6,automatic,Johor,75999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,afc4585b1d9eeb53
+listing-0835,835,860,Hyundai,grand starex,2020,67500.0,2.5,automatic,Johor,148875.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4995d219dd51122c
+listing-0836,836,861,Toyota,camry,2013,112500.0,2.5,automatic,Penang,65800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,289a946a8b2fd006
+listing-0837,837,862,Honda,br-v,2018,62500.0,1.5,automatic,Johor,52999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bc605f257a7ad09f
+listing-0838,838,863,Mazda,3,2014,107500.0,2.0,automatic,Johor,42999.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e2ceced92c9095af
+listing-0839,839,864,Mazda,cx-5,2016,92500.0,2.2,automatic,Johor,58999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9fa5709123c558b3
+listing-0840,840,865,Mercedes-Benz,e250,2016,77500.0,2.0,automatic,Johor,159999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b3499a5f5fd3a22c
+listing-0841,841,866,Honda,city,2019,52500.0,1.5,automatic,Johor,62999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2feec3d17d624155
+listing-0842,842,867,Honda,br-v,2018,72500.0,1.5,automatic,Johor,52999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,086d932bf3ebfe86
+listing-0843,843,868,Toyota,alphard,2020,12500.0,3.5,automatic,Selangor,328000.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,22cafa1a869f18e4
+listing-0844,844,869,Lexus,nx300,2019,32500.0,2.0,automatic,Selangor,238000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,24010ab6b615b5bf
+listing-0845,845,870,BMW,x1,2015,72500.0,2.0,automatic,Johor,55999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,56b62d3c801437be
+listing-0846,846,871,Ford,ranger,2017,77500.0,3.2,automatic,Johor,63999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,464fed1685c6be31
+listing-0847,847,872,Toyota,corolla altis,2017,62500.0,1.8,automatic,Johor,69999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6791f550c16da241
+listing-0848,848,873,Audi,a3,2014,107500.0,1.4,automatic,Johor,49999.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b9dcbabe84aa33c8
+listing-0849,849,874,Hyundai,grand starex,2017,122500.0,2.5,automatic,Johor,118875.0,120000.0,125000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,aac80d88ad34cbb1
+listing-0850,850,875,Toyota,camry,2016,72500.0,2.5,automatic,Johor,72999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b61045bda837d642
+listing-0851,851,876,Toyota,vios,2019,62500.0,1.5,automatic,Johor,59999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d7e62a9f1ea214f4
+listing-0852,852,877,Mazda,6,2016,82500.0,2.5,automatic,Johor,79999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,63a1706f55595a75
+listing-0853,853,878,Mazda,3,2015,82500.0,2.0,automatic,Johor,49999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,db64bf284a1766da
+listing-0854,854,879,Volkswagen,jetta,2015,77500.0,1.4,automatic,Johor,38888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,8f738f6303e9a5dc
+listing-0855,855,880,Hyundai,grand starex,2016,107500.0,2.5,automatic,Johor,108875.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,8dce7bac8cce1e85
+listing-0856,856,881,Mercedes-Benz,c200,2019,62500.0,1.5,automatic,Johor,168000.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b2548568d2ec9e9d
+listing-0857,857,882,Nissan,x-trail,2015,42500.0,2.0,automatic,Selangor,68888.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2878e1996da9b7f2
+listing-0858,858,883,Honda,civic,2018,52500.0,1.5,automatic,Kuala Lumpur,77800.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8bd8f00cda43d05b
+listing-0859,859,884,Proton,x70,2018,72500.0,1.8,automatic,Johor,62999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6c1c2ae49e6141a3
+listing-0860,860,885,Honda,city,2018,62500.0,1.5,automatic,Johor,52999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9a2072c6416c72e2
+listing-0861,861,886,Nissan,sylphy,2014,87500.0,1.8,automatic,Johor,31999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1ec7896be950b638
+listing-0862,862,887,Honda,civic,2018,102500.0,1.5,automatic,Selangor,86000.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,57833a3090669cde
+listing-0863,863,888,Honda,city,2014,87500.0,1.5,automatic,Johor,39999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a44bdc0b99bddc19
+listing-0864,864,889,Perodua,alza,2016,82500.0,1.5,automatic,Johor,37999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d7c08fbb5895bef9
+listing-0865,865,890,Honda,cr-v,2016,87500.0,2.4,automatic,Johor,60999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dd222369a3d3ea80
+listing-0866,866,891,Mazda,cx-5,2016,77500.0,2.2,automatic,Johor,58999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b447452090b2d3d6
+listing-0867,867,892,Hyundai,sonata,2015,77500.0,2.0,automatic,Johor,40999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,30531a53ea73a5c3
+listing-0868,868,893,Mazda,cx-5,2014,92500.0,2.5,automatic,Johor,52999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f09d3d76a8fdf7a1
+listing-0869,869,894,Mazda,cx-5,2015,87500.0,2.0,automatic,Johor,54999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,60b0c3580e8bfd9e
+listing-0870,870,895,Proton,exora,2021,32500.0,1.6,automatic,Johor,45999.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f14178d2aa192631
+listing-0871,871,896,BMW,x1,2013,92500.0,2.0,automatic,Johor,39999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,867db9d09c28d373
+listing-0872,872,897,Inokom,santa fe,2014,92500.0,2.4,automatic,Johor,49999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,cfd37e3264429dce
+listing-0873,873,898,Proton,saga,2021,32500.0,1.3,automatic,Johor,29999.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e1115a5d50015094
+listing-0874,874,899,Proton,iriz,2020,42500.0,1.6,automatic,Johor,36999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ba6ada7ece6c950d
+listing-0875,875,900,Toyota,camry,2013,87500.0,2.0,automatic,Johor,49999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,176be16432ff2728
+listing-0876,876,901,Nissan,serena,2016,87500.0,2.0,automatic,Johor,57999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e2d571e9e239859b
+listing-0877,877,902,Perodua,myvi,2020,32500.0,1.5,automatic,Selangor,49800.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7db8cfe44264a5d3
+listing-0878,878,903,Volkswagen,tiguan,2013,137500.0,2.0,automatic,Selangor,36788.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e655ebe60f5afc54
+listing-0879,879,904,Mazda,cx-5,2018,72500.0,2.0,automatic,Selangor,99788.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8dc334b20c14863e
+listing-0880,880,905,Volvo,xc60,2016,112500.0,2.0,automatic,Selangor,83788.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,94a214d32ff75967
+listing-0881,881,906,Ford,kuga,2013,87500.0,1.6,automatic,Selangor,29788.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d10f355ead3d97d4
+listing-0882,882,907,Volvo,v40,2016,107500.0,2.0,automatic,Selangor,62788.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,059ed886fe753d3b
+listing-0883,883,908,Audi,q3,2014,112500.0,2.0,automatic,Selangor,53688.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,cd9abb1fd46ec005
+listing-0884,884,909,Proton,exora,2017,62500.0,1.6,automatic,Johor,28999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dae99b7d69a76e04
+listing-0885,885,910,Kia,sorento,2017,87500.0,2.4,automatic,Johor,69999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4e9abe245dc31201
+listing-0886,886,911,Honda,br-v,2017,72500.0,1.5,automatic,Johor,49999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e7e07e4cce51d860
+listing-0887,887,912,Mazda,cx-5,2017,42500.0,2.2,automatic,Johor,89999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,758086c5dbd552a4
+listing-0888,888,913,Proton,iriz,2019,22500.0,1.6,automatic,Johor,33999.0,20000.0,25000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2077e5fdace3d821
+listing-0889,889,914,Volkswagen,passat,2018,57500.0,1.8,automatic,Johor,69999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,12c6a65a04a45ce8
+listing-0890,890,915,Proton,x70,2019,47500.0,1.8,automatic,Johor,62999.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,03666188b0960840
+listing-0891,891,916,Proton,ertiga,2017,42500.0,1.4,automatic,Johor,34999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,98a6fb377e01a415
+listing-0892,892,917,Nissan,navara,2017,62500.0,2.5,automatic,Johor,69999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c52d09fbed18884c
+listing-0893,893,918,Proton,perdana,2016,62500.0,2.0,automatic,Johor,47999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,02774b60ee46f843
+listing-0894,894,919,Audi,a3,2015,67500.0,1.4,automatic,Johor,54999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,27b1c3d1515d9ae4
+listing-0895,895,920,Nissan,teana,2015,72500.0,2.0,automatic,Johor,47999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1d1771931d114d7e
+listing-0896,896,921,Hyundai,elantra,2015,107500.0,1.6,automatic,Selangor,29988.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8e7b6759237846e8
+listing-0897,897,922,Haval,h1,2019,37500.0,1.5,automatic,Selangor,32788.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,154680e65eccad04
+listing-0898,898,923,Proton,preve,2018,42500.0,1.6,automatic,Johor,32999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,891dd1b9ab64ab0b
+listing-0899,899,924,Mazda,3,2014,97500.0,2.0,automatic,Johor,45999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,aacb589f2451f528
+listing-0900,900,925,Honda,accord,2016,77500.0,2.0,automatic,Johor,61999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b6b516734a09f3ff
+listing-0901,901,926,Volvo,v40,2015,72500.0,1.6,automatic,Johor,42999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e023efe904e27976
+listing-0902,902,927,Hyundai,grand starex,2013,112500.0,2.5,automatic,Johor,67875.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,57921888425d6c36
+listing-0903,903,928,Kia,sportage,2017,72500.0,2.0,automatic,Johor,59999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,4021d9232f734560
+listing-0904,904,929,Peugeot,508,2017,62500.0,1.6,automatic,Johor,49999.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8f5671ae8579fa4d
+listing-0905,905,930,Peugeot,508,2015,92500.0,1.6,automatic,Johor,29999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9ef73415888f1437
+listing-0906,906,931,Honda,cr-v,2015,87500.0,2.4,automatic,Johor,60999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,038818a382c1d3cf
+listing-0907,907,932,Kia,cerato,2018,52500.0,1.6,automatic,Johor,52999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0fe17c932a3f948e
+listing-0908,908,933,Nissan,x-trail,2016,72500.0,2.0,automatic,Johor,49999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7de422e711990773
+listing-0909,909,934,Mazda,6,2015,72500.0,2.0,automatic,Johor,60999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0f08d56d294a0e22
+listing-0910,910,935,Honda,br-v,2018,57500.0,1.5,automatic,Johor,52999.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c6356b9316b4597d
+listing-0911,911,936,Toyota,vios,2020,97500.0,1.5,automatic,Selangor,69800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,96d45fb5cfe2f5e9
+listing-0912,912,937,Mazda,cx-5,2018,52500.0,2.2,automatic,Johor,91999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,024b34a83dee644a
+listing-0913,913,938,Proton,perdana,2017,52500.0,2.4,automatic,Johor,55999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,97440ebab87b11c6
+listing-0914,914,939,Toyota,camry,2013,82500.0,2.5,automatic,Johor,57999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c49abd9ab24fbc5d
+listing-0915,915,940,Volkswagen,passat,2013,92500.0,1.8,automatic,Johor,27999.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7ccf13d6ddc3f4c1
+listing-0916,916,941,Hyundai,elantra,2015,72500.0,1.8,automatic,Johor,36999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d6303c42a605d552
+listing-0917,917,942,Perodua,bezza,2016,52500.0,1.3,automatic,Johor,31999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,1f7566fbaea7b172
+listing-0918,918,943,Toyota,alphard,2021,32500.0,2.5,automatic,Selangor,318000.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,model_column,,ed1526140e0c4f9f
+listing-0919,919,944,Mazda,6,2016,97500.0,2.0,automatic,Selangor,70800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6aec3e54a7f8b644
+listing-0920,920,945,Mazda,biante,2016,42500.0,2.0,automatic,Johor,65999.0,40000.0,45000.0,range_midpoint,first_year_in_description_unverified,,model_column,,82a43053e1d594b5
+listing-0921,921,946,Peugeot,208,2014,72500.0,1.6,automatic,Johor,20999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b8c2f114aa57bc14
+listing-0922,922,947,Honda,accord,2015,82500.0,2.0,automatic,Johor,57999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6aeae260acb407b2
+listing-0923,923,948,Mazda,cx-5,2014,107500.0,2.5,automatic,Selangor,52999.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,bf4e6fe71ee25da2
+listing-0924,924,949,Mercedes-Benz,s400l,2014,67500.0,3.5,automatic,Selangor,123000.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,843aa8ce86aa6c7b
+listing-0925,925,950,Toyota,vellfire,2015,77500.0,2.5,automatic,Kuala Lumpur,178888.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2018,model_column,dual_year_meaning_unverified,2de2f54d5080c097
+listing-0926,926,951,Volkswagen,passat,2014,102500.0,1.8,automatic,Johor,34999.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,fb2742f0b261fd5d
+listing-0927,927,952,Porsche,718,2018,12500.0,2.0,automatic,Johor,312800.0,10000.0,15000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7b4864406bb5b7a3
+listing-0928,928,953,Mercedes-Benz,e200,2016,132500.0,2.0,automatic,Johor,152800.0,130000.0,135000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,970a805ae9dfc87d
+listing-0929,929,954,Honda,civic,2017,57500.0,1.5,automatic,Kuala Lumpur,84800.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,0234234ed2a9be4c
+listing-0930,930,955,Honda,br-v,2017,77500.0,1.5,automatic,Johor,53999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,57f06b199dd57953
+listing-0931,931,956,Honda,br-v,2017,77500.0,1.5,automatic,Johor,54999.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,57f06b199dd57953
+listing-0932,932,957,Perodua,aruz,2019,67500.0,1.5,automatic,Johor,54999.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3125a29645b9877b
+listing-0933,933,958,Volkswagen,cross touran,2014,82500.0,1.4,automatic,Johor,31999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,,model_column,,11f04846785c807d
+listing-0934,934,959,Ford,fiesta,2013,72500.0,1.5,automatic,Selangor,21999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,2014,model_column,dual_year_meaning_unverified,010543e38a46852a
+listing-0935,935,960,Honda,jazz,2015,97500.0,1.5,automatic,Selangor,50999.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,426eae0131529021
+listing-0936,936,961,Toyota,fortuner,2017,72500.0,2.7,automatic,Selangor,102999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7521021ff2a761c9
+listing-0937,937,962,Kia,picanto,2013,87500.0,1.2,manual,Johor,19999.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,610f425903d14d8b
+listing-0938,938,963,Ford,focus,2013,52500.0,2.0,automatic,Johor,25999.0,50000.0,55000.0,range_midpoint,first_year_in_description_unverified,,model_column,,363630737a8c8ad8
+listing-0939,939,964,Mazda,3,2014,72500.0,2.0,automatic,Johor,48999.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9757e1f66f7abb19
+listing-0940,940,965,Mercedes-Benz,a200,2015,82500.0,1.6,automatic,Selangor,94999.0,80000.0,85000.0,range_midpoint,first_year_in_description_unverified,2016,model_column,dual_year_meaning_unverified,291a3822bef5288b
+listing-0941,941,966,Perodua,alza,2019,37500.0,1.5,automatic,Johor,49999.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a2ff2ab0067846d2
+listing-0942,942,967,Mercedes-Benz,a45 amg,2014,47500.0,2.0,automatic,Selangor,139000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,b2d52f7937744971
+listing-0943,943,968,Honda,accord,2016,112500.0,2.4,automatic,Johor,96800.0,110000.0,115000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6f993cd80d1c3b1f
+listing-0944,944,969,Hyundai,grand starex,2016,47500.0,2.5,automatic,Johor,107875.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,possible_repeated_listing,8dce7bac8cce1e85
+listing-0945,945,970,Kia,sorento,2018,107500.0,2.2,automatic,Kuala Lumpur,68800.0,105000.0,110000.0,range_midpoint,first_year_in_description_unverified,,model_column,,f1fc55c5d874f57e
+listing-0946,946,971,Ford,ecosport,2017,57500.0,1.5,automatic,Kuala Lumpur,31888.0,55000.0,60000.0,range_midpoint,first_year_in_description_unverified,,model_column,,9fb545c9b5dce7b4
+listing-0947,947,972,Honda,hr-v,2016,87500.0,1.8,automatic,Selangor,63800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e1f7f267bfb567b6
+listing-0948,948,973,Audi,a4,2014,92500.0,1.8,automatic,Kuala Lumpur,49800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b095370f0c68b067
+listing-0949,949,974,Proton,perdana,2015,67500.0,2.0,automatic,Selangor,33000.0,65000.0,70000.0,range_midpoint,first_year_in_description_unverified,,model_column,,04b30dd5c185f322
+listing-0950,950,975,Mercedes-Benz,cla200,2015,87500.0,1.6,automatic,Kuala Lumpur,93800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,5b88689ca0bc6714
+listing-0951,951,976,Nissan,livina x-gear,2014,72500.0,1.6,automatic,Penang,26800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,dd3ecbd9b8e277fb
+listing-0952,952,977,Jaguar,f-pace,2018,32500.0,2.0,automatic,Kuala Lumpur,199999.0,30000.0,35000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,a190fb287f219901
+listing-0953,953,978,Renault,clio,2014,47500.0,1.6,automatic,Kuala Lumpur,68000.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,035701de5b2f0244
+listing-0954,954,979,Toyota,vios,2014,117500.0,1.5,automatic,Johor,43800.0,115000.0,120000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7437707107a4e1f7
+listing-0955,955,980,Perodua,myvi,2018,77500.0,1.5,automatic,Selangor,42800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,2019,model_column,dual_year_meaning_unverified,77bab3075702b443
+listing-0956,956,981,Proton,persona,2018,102500.0,1.6,automatic,Selangor,30800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,dfef41145b750a91
+listing-0957,957,982,BMW,530i,2018,47500.0,2.0,automatic,Johor,203800.0,45000.0,50000.0,range_midpoint,first_year_in_description_unverified,,model_column,,942ffbade1f749dc
+listing-0958,958,983,BMW,328i,2013,92500.0,2.0,automatic,Kuala Lumpur,84800.0,90000.0,95000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3be5cc3aa821f642
+listing-0959,959,984,Volkswagen,golf,2013,137500.0,2.0,automatic,Kuala Lumpur,82800.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,c1deea2846d8fa1e
+listing-0960,960,985,BMW,328i,2012,87500.0,2.0,automatic,Selangor,60800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,2a121f4ff74254e0
+listing-0961,961,986,Ssangyong,stavic,2013,102500.0,2.0,automatic,Selangor,27800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d0453aca72c2d1b7
+listing-0962,962,987,Mercedes-Benz,b200,2013,87500.0,1.6,automatic,Selangor,48800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,6a54e991c27a7370
+listing-0963,963,988,Mazda,3,2014,97500.0,2.0,automatic,Kedah,51800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,8a39795ade54e527
+listing-0964,964,989,Honda,hr-v,2016,102500.0,1.8,automatic,Kedah,69800.0,100000.0,105000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d17d3f574184b882
+listing-0965,965,990,Honda,civic,2015,87500.0,2.0,automatic,Kedah,57800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,model_column,,3b4046387aa00c68
+listing-0966,966,991,Mazda,cx-5,2014,97500.0,2.0,automatic,Kedah,58800.0,95000.0,100000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a87f1e8a925e6a2b
+listing-0967,967,992,Toyota,vios,2016,77500.0,1.5,automatic,Kedah,51800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,a2a88a09c42a8ccc
+listing-0968,968,993,Mazda,2,2017,72500.0,1.5,automatic,Kedah,50800.0,70000.0,75000.0,range_midpoint,first_year_in_description_unverified,,model_column,,7970d992c5a02e3f
+listing-0969,969,994,Land Rover,range rover evoque,2012,127500.0,2.0,automatic,Kuala Lumpur,72800.0,125000.0,130000.0,range_midpoint,first_year_in_description_unverified,,model_column,,80566f045a3fcd42
+listing-0970,970,995,Subaru,xv,2014,77500.0,2.0,automatic,Kuala Lumpur,36800.0,75000.0,80000.0,range_midpoint,first_year_in_description_unverified,,model_column,,b11631ed16dd82bf
+listing-0971,971,996,MINI,countryman,2015,62500.0,1.6,automatic,Kuala Lumpur,86800.0,60000.0,65000.0,range_midpoint,first_year_in_description_unverified,,model_column,,e990c98d09f50c22
+listing-0972,972,997,Isuzu,d-max,2018,37500.0,2.5,automatic,Selangor,70800.0,35000.0,40000.0,range_midpoint,first_year_in_description_unverified,,model_column,,d731e030c0174a5a
+listing-0973,973,998,BMW,116i,2013,87500.0,1.6,automatic,Selangor,44800.0,85000.0,90000.0,range_midpoint,first_year_in_description_unverified,,description_recovery,model_recovered_from_description,d584a2a21d132fd9
+listing-0974,974,999,Mazda,cx-5,2013,137500.0,2.0,automatic,Penang,52000.0,135000.0,140000.0,range_midpoint,first_year_in_description_unverified,,model_column,,994e5c1c97496aac

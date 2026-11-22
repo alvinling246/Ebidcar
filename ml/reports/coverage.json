@@ -1,0 +1,3832 @@
+[
+  {
+    "brand": "Audi",
+    "model": "a3",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      1.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "a4",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      1.8,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "a5",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 107500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "a6",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 132500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "a7",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 42500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Perak"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "q3",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      1.4,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "q5",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Audi",
+    "model": "q7",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2020,
+    "year_max": 2020,
+    "mileage_min_km": 27500.0,
+    "mileage_max_km": 37500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "116i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "118i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 77500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "220i",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2015,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "316i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2015,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 62500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "318i",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2018,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "320i",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "328i",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2015,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "330e",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "330i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2021,
+    "year_max": 2021,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "520i",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2019,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "528i",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2014,
+    "mileage_min_km": 97500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "530e",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2019,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 42500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "530i",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2019,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "730li",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 97500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "740le",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "840i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2020,
+    "year_max": 2020,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 32500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "m135i",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2022,
+    "year_max": 2022,
+    "mileage_min_km": 12500.0,
+    "mileage_max_km": 12500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "x1",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "x3",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "x4",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2019,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "x5",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "BMW",
+    "model": "x6",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2020,
+    "mileage_min_km": 17500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Citroen",
+    "model": "c4 picasso",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Ford",
+    "model": "ecosport",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 57500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Ford",
+    "model": "fiesta",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Ford",
+    "model": "mustang",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2022,
+    "mileage_min_km": 12500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      2.3,
+      5.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Ford",
+    "model": "ranger",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      2.0,
+      2.2,
+      3.2
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Haval",
+    "model": "h2",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2019,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 52500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "accord",
+    "training_listings": 15,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2020,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      1.5,
+      2.0,
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "br-v",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2018,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 77500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "city",
+    "training_listings": 24,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "civic",
+    "training_listings": 19,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2020,
+    "mileage_min_km": 27500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      1.5,
+      1.8,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kedah",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "cr-v",
+    "training_listings": 21,
+    "status": "experimental",
+    "year_min": 2012,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.5,
+      2.0,
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "hr-v",
+    "training_listings": 16,
+    "status": "experimental",
+    "year_min": 2015,
+    "year_max": 2017,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kedah",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Honda",
+    "model": "jazz",
+    "training_listings": 14,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "elantra",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2018,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      1.6,
+      1.8,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "grand starex",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "ioniq",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2018,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 62500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "sonata",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2015,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Hyundai",
+    "model": "tucson",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Inokom",
+    "model": "elantra",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2014,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      1.6,
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Inokom",
+    "model": "santa fe",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2015,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      2.2,
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Isuzu",
+    "model": "d-max",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Jaguar",
+    "model": "f-pace",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 32500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "carnival",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.2
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "cerato",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2018,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      1.6,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "optima k5",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 97500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "picanto",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      1.2
+    ],
+    "transmissions": [
+      "manual"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "rio",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      1.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "sorento",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2018,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.2,
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Kia",
+    "model": "sportage",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2018,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Land Rover",
+    "model": "range rover",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2022,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      3.0,
+      5.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Land Rover",
+    "model": "range rover evoque",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Land Rover",
+    "model": "range rover sport",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2019,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      3.0,
+      5.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "ct200h",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 137500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "es250",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "is250",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2015,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "is300",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2021,
+    "year_max": 2021,
+    "mileage_min_km": 7500.0,
+    "mileage_max_km": 7500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "ls500",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 47500.0,
+    "engine_sizes": [
+      3.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "lx570",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      5.7
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "nx200t",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 122500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "nx300",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2020,
+    "mileage_min_km": 12500.0,
+    "mileage_max_km": 42500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "rx200t",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "rx300",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2021,
+    "mileage_min_km": 11000.0,
+    "mileage_max_km": 27500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "rx350",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      3.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Lexus",
+    "model": "rx450h",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 52500.0,
+    "engine_sizes": [
+      3.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "MINI",
+    "model": "3 door",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 62500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "MINI",
+    "model": "5 door",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 77500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "MINI",
+    "model": "clubman",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2017,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "MINI",
+    "model": "countryman",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2019,
+    "mileage_min_km": 27500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      1.6,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "2",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2017,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kedah",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "3",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kedah",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "6",
+    "training_listings": 13,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.0,
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Melaka",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "8",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.3
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "biante",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "bt-50",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 142500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "manual"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "cx-3",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2017,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "cx-5",
+    "training_listings": 30,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      2.0,
+      2.2,
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kedah",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mazda",
+    "model": "cx-8",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2021,
+    "year_max": 2021,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "a180",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2020,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      1.3,
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "a200",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2018,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.3,
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "a250",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2015,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "a45 amg",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "b200",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 127500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c180",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c200",
+    "training_listings": 10,
+    "status": "experimental",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 22500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      1.5,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c200 cgi",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2012,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c200k",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2008,
+    "year_max": 2008,
+    "mileage_min_km": 127500.0,
+    "mileage_max_km": 127500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c250",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c250 cgi",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2010,
+    "year_max": 2010,
+    "mileage_min_km": 147500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c300",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c350 e",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "c43 amg",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 42500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "cla180",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 97500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "cla200",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "cla250",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2016,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "e200",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "e250",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2017,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "e300",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      2.0,
+      2.1
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "g350",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 22500.0,
+    "mileage_max_km": 22500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "gla200",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "gla250",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2017,
+    "mileage_min_km": 37500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "glc200",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "glc250",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 57500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "glc43 amg",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 37500.0,
+    "mileage_max_km": 37500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "gle43",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2019,
+    "mileage_min_km": 12500.0,
+    "mileage_max_km": 12500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "s400l",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 97500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      3.0,
+      3.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mercedes-Benz",
+    "model": "s450l",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2019,
+    "mileage_min_km": 112500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "asx",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "outlander",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2020,
+    "year_max": 2020,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 57500.0,
+    "engine_sizes": [
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "triton",
+    "training_listings": 10,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2020,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      2.4,
+      2.5
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "almera",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "livina x-gear",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "navara",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2019,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 127500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "serena",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2019,
+    "mileage_min_km": 68476.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "sylphy",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 87500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "teana",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "x-trail",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2018,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      2.0,
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Perodua",
+    "model": "alza",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 162500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Perodua",
+    "model": "aruz",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2021,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Perodua",
+    "model": "axia",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2020,
+    "mileage_min_km": 37500.0,
+    "mileage_max_km": 147500.0,
+    "engine_sizes": [
+      1.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Perodua",
+    "model": "bezza",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2018,
+    "mileage_min_km": 57500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      1.3
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Perodua",
+    "model": "myvi",
+    "training_listings": 18,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2020,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      1.3,
+      1.5
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "2008",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.2,
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "208",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2015,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "3008",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2019,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "308",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "408",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 102500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "5008",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2015,
+    "mileage_min_km": 137500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Peugeot",
+    "model": "508",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2017,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "model": "718",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2021,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 37500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "model": "boxster",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 27500.0,
+    "mileage_max_km": 27500.0,
+    "engine_sizes": [
+      2.7
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "model": "cayenne",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2019,
+    "mileage_min_km": 12500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      2.9,
+      3.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "model": "cayman",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 67500.0,
+    "engine_sizes": [
+      2.7
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Porsche",
+    "model": "macan",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2019,
+    "mileage_min_km": 22500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0,
+      3.0,
+      3.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "ertiga",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 42500.0,
+    "engine_sizes": [
+      1.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "exora",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2021,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "inspira",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "iriz",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2020,
+    "mileage_min_km": 22500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "perdana",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2017,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 72500.0,
+    "engine_sizes": [
+      2.0,
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "persona",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2018,
+    "mileage_min_km": 102500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "preve",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2018,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "saga",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      1.3
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Proton",
+    "model": "x70",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2020,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Renault",
+    "model": "clio",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 47500.0,
+    "mileage_max_km": 47500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Renault",
+    "model": "koleos",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 62500.0,
+    "engine_sizes": [
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Rover",
+    "model": "range rover",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 107500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Ssangyong",
+    "model": "stavic",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 102500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Subaru",
+    "model": "forester",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2017,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 87500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Subaru",
+    "model": "xv",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 97500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "alphard",
+    "training_listings": 27,
+    "status": "experimental",
+    "year_min": 2014,
+    "year_max": 2022,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 142500.0,
+    "engine_sizes": [
+      2.4,
+      2.5,
+      3.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "camry",
+    "training_listings": 8,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 127500.0,
+    "engine_sizes": [
+      2.0,
+      2.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "corolla altis",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2017,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.8,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kedah",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "estima",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2019,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "fortuner",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2017,
+    "year_max": 2017,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 77500.0,
+    "engine_sizes": [
+      2.7
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "gr supra",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2020,
+    "year_max": 2020,
+    "mileage_min_km": 17500.0,
+    "mileage_max_km": 57500.0,
+    "engine_sizes": [
+      2.0,
+      3.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "granace",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2020,
+    "year_max": 2021,
+    "mileage_min_km": 7500.0,
+    "mileage_max_km": 32500.0,
+    "engine_sizes": [
+      2.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "harrier",
+    "training_listings": 13,
+    "status": "experimental",
+    "year_min": 2015,
+    "year_max": 2021,
+    "mileage_min_km": 17500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "hilux",
+    "training_listings": 4,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2018,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.4,
+      2.5,
+      2.8
+    ],
+    "transmissions": [
+      "automatic",
+      "manual"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "innova",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2018,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 132500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "land cruiser",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2021,
+    "year_max": 2022,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 12500.0,
+    "engine_sizes": [
+      3.3
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "land cruiser prado",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2014,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 92500.0,
+    "engine_sizes": [
+      2.7
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "noah",
+    "training_listings": 5,
+    "status": "insufficient_data",
+    "year_min": 2018,
+    "year_max": 2022,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 32500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "prius c",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2013,
+    "mileage_min_km": 137500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "rush",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 107500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "sienta",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2017,
+    "mileage_min_km": 72500.0,
+    "mileage_max_km": 77500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "vellfire",
+    "training_listings": 18,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2021,
+    "mileage_min_km": 2500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      2.4,
+      2.5,
+      3.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "vios",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 117500.0,
+    "engine_sizes": [
+      1.5
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "beetle",
+    "training_listings": 10,
+    "status": "experimental",
+    "year_min": 2013,
+    "year_max": 2018,
+    "mileage_min_km": 42500.0,
+    "mileage_max_km": 127500.0,
+    "engine_sizes": [
+      1.2
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Perak",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "golf",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2015,
+    "mileage_min_km": 77500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.4,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "jetta",
+    "training_listings": 9,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.4
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Penang",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "passat",
+    "training_listings": 6,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2017,
+    "mileage_min_km": 52500.0,
+    "mileage_max_km": 102500.0,
+    "engine_sizes": [
+      1.8
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "polo",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2015,
+    "mileage_min_km": 27500.0,
+    "mileage_max_km": 27500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "tiguan",
+    "training_listings": 7,
+    "status": "insufficient_data",
+    "year_min": 2013,
+    "year_max": 2022,
+    "mileage_min_km": 32500.0,
+    "mileage_max_km": 137500.0,
+    "engine_sizes": [
+      1.4,
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Kuala Lumpur",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volkswagen",
+    "model": "vento",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2019,
+    "mileage_min_km": 62500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      1.2,
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Penang"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "s60",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2012,
+    "year_max": 2012,
+    "mileage_min_km": 122500.0,
+    "mileage_max_km": 122500.0,
+    "engine_sizes": [
+      1.6
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "v40",
+    "training_listings": 2,
+    "status": "insufficient_data",
+    "year_min": 2014,
+    "year_max": 2016,
+    "mileage_min_km": 67500.0,
+    "mileage_max_km": 107500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Johor",
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "v40 cross country",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Kuala Lumpur"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "xc40",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2019,
+    "year_max": 2019,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "xc60",
+    "training_listings": 3,
+    "status": "insufficient_data",
+    "year_min": 2015,
+    "year_max": 2016,
+    "mileage_min_km": 92500.0,
+    "mileage_max_km": 112500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  },
+  {
+    "brand": "Volvo",
+    "model": "xc90",
+    "training_listings": 1,
+    "status": "insufficient_data",
+    "year_min": 2016,
+    "year_max": 2016,
+    "mileage_min_km": 82500.0,
+    "mileage_max_km": 82500.0,
+    "engine_sizes": [
+      2.0
+    ],
+    "transmissions": [
+      "automatic"
+    ],
+    "states": [
+      "Selangor"
+    ]
+  }
+]

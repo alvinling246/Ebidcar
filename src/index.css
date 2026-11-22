@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #0b2a6b;
+  --color-navy-700: #123a8f;
+  --color-navy-50: #eef3fc;
+  --color-ink: #0f1b33;
+  --color-slate2: #5a6785;
+  --color-line: #e3e8f1;
+  --color-canvas: #f6f8fc;
+  --color-fair: #12935a;
+  --color-fair-50: #e6f6ee;
+  --color-hot: #ea580c;
+  --color-hot-50: #fff1e6;
+  --color-danger: #d92d3a;
+  --color-danger-50: #fdecee;
+}
+
+@layer base {
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { font-family: var(--font-sans); background: var(--color-canvas); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  ::selection { background: #cfe0ff; }
+  button, a, input, select { transition: all .15s ease; }
+  :focus-visible { outline: 2px solid var(--color-navy-700); outline-offset: 2px; }
+}
+
+@keyframes pop { 0% { transform: translateY(-8px); opacity: 0; background: #e6f6ee } 100% { transform: none; opacity: 1 } }
+.pop { animation: pop .5s ease; }
+@keyframes pulse-ring { 0%,100% { box-shadow: 0 0 0 0 rgba(234,88,12,.4) } 50% { box-shadow: 0 0 0 6px rgba(234,88,12,0) } }
+.urgent { animation: pulse-ring 1.6s infinite; }
+
+/* Live auction room motion */
+@keyframes tick { 0% { transform: translateY(-45%); opacity: 0 } 100% { transform: none; opacity: 1 } }
+.tick { animation: tick .3s ease-out; }
+@keyframes price-flash {
+  0% { transform: scale(1.06); color: #12935a; background: #bfead3 }
+  60% { color: #12935a; background: #e6f6ee }
+  100% { transform: none; color: var(--color-navy); background: transparent }
+}
+.price-flash { animation: price-flash 1.1s ease-out; transform-origin: left center; }
+@keyframes bid-new {
+  0% { transform: translateY(-14px); opacity: 0; background: #ffd9bd }
+  15% { transform: none; opacity: 1 }
+  100% { background: transparent }
+}
+.bid-new { animation: bid-new 5s ease-out; }
+@media (prefers-reduced-motion: reduce) { .tick, .price-flash, .bid-new, .urgent { animation: none } }

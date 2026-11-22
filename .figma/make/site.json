@@ -1,0 +1,10 @@
+{
+  "description": "A real-time used-car auction platform for Malaysian buyers and sellers featuring AI price estimates to support informed bidding and selling decisions.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

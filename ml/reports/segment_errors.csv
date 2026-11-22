@@ -1,0 +1,131 @@
+dimension,label,test_records,mae_rm,interpretation
+brand,Audi,2,24319.845590710604,small sample
+brand,BMW,22,19568.067176209282,historical test subset
+brand,Ford,3,19971.43059634625,small sample
+brand,Haval,1,34228.70782980678,small sample
+brand,Honda,24,7865.166467605337,historical test subset
+brand,Hyundai,3,9687.038590120896,small sample
+brand,Inokom,2,10761.513622102204,small sample
+brand,Isuzu,2,16360.570407012394,small sample
+brand,Kia,5,9404.347744968862,small sample
+brand,Land Rover,6,20443.799772335213,small sample
+brand,Lexus,4,58134.49148564921,small sample
+brand,MINI,2,39768.848440131194,small sample
+brand,Maxus,1,13021.207547407888,small sample
+brand,Mazda,10,4470.425475429313,historical test subset
+brand,Mercedes-Benz,30,17862.636765069274,historical test subset
+brand,Mitsubishi,2,47298.86443035386,small sample
+brand,Nissan,11,6166.680410497234,historical test subset
+brand,Perodua,6,5961.819663615756,small sample
+brand,Porsche,1,30838.84554737562,small sample
+brand,Proton,5,9559.236032169367,small sample
+brand,Subaru,3,7970.429864711597,small sample
+brand,Suzuki,2,33770.961558006136,small sample
+brand,Toyota,34,20136.177778284356,historical test subset
+brand,Volkswagen,10,14685.92923609438,historical test subset
+brand,Volvo,1,18229.618747007844,small sample
+model,2,1,3456.371585548419,small sample
+model,3 door,1,75924.90031975822,small sample
+model,320i,2,12368.347464109334,small sample
+model,328i,1,2757.057852965845,small sample
+model,330e,2,29255.13444512509,small sample
+model,330i,1,6887.458778270462,small sample
+model,428i,2,24201.19570696871,small sample
+model,520i,2,12509.904244013764,small sample
+model,528i,4,10389.682389828686,small sample
+model,6,3,5085.793229673439,small sample
+model,718,1,30838.84554737562,small sample
+model,740le,1,34182.48904573859,small sample
+model,a200,1,9381.56332008948,small sample
+model,a250,5,22752.720563005172,small sample
+model,a4,1,1754.18803553014,small sample
+model,accord,3,6562.342302438604,small sample
+model,alphard,3,19613.742516836908,small sample
+model,alza,2,9896.758832703403,small sample
+model,axia,1,2282.7485363492306,small sample
+model,beetle,1,12140.2822187434,small sample
+model,bezza,1,3234.1244907233195,small sample
+model,biante,1,2714.042530333696,small sample
+model,br-v,1,3526.221005344072,small sample
+model,c180,2,21844.172853709286,small sample
+model,c200,3,12891.409928071254,small sample
+model,c200 cgi,2,1885.7406234041555,small sample
+model,c350 e,2,31186.95805133375,small sample
+model,camry,2,23141.53741724971,small sample
+model,cerato,2,5724.98967057978,small sample
+model,city,6,4837.7496919411815,small sample
+model,civic,4,9261.281837253266,small sample
+model,cla250,1,12699.014950277793,small sample
+model,countryman,1,3612.796560504168,small sample
+model,cr-v,5,7354.088234387198,small sample
+model,cross touran,1,768.1895818030462,small sample
+model,cx-3,2,4407.351698440747,small sample
+model,cx-5,3,4820.585850836404,small sample
+model,d-max,2,16360.570407012394,small sample
+model,e250,3,13766.385404035653,small sample
+model,e300,2,29810.720729300672,small sample
+model,exora,1,1783.8925323416915,small sample
+model,fj cruiser,1,69269.64753867223,small sample
+model,focus,1,34957.34176698542,small sample
+model,fortuner,1,17308.234726286013,small sample
+model,g10,1,13021.207547407888,small sample
+model,gla200,1,9401.302100464469,small sample
+model,gla250,1,3862.36113371409,small sample
+model,glc200,1,14772.429169566545,small sample
+model,glc300,1,30141.210829639953,small sample
+model,glc43 amg,1,8170.967825923639,small sample
+model,golf,3,30973.174333580795,small sample
+model,gr86,1,47832.02474168019,small sample
+model,granace,2,18592.963034016953,small sample
+model,grand livina,2,4484.609800222883,small sample
+model,grand starex,2,4597.217103042334,small sample
+model,grand vitara,1,22320.6202045401,small sample
+model,h1,1,34228.70782980678,small sample
+model,harrier,6,10380.216666670653,small sample
+model,hilux,1,20196.85232400967,small sample
+model,hr-v,3,8803.442194117093,small sample
+model,jazz,1,4468.797947621693,small sample
+model,jetta,2,7172.228372761398,small sample
+model,jimny,1,45221.30291147217,small sample
+model,kuga,1,7547.006081017622,small sample
+model,land cruiser,1,80903.41826709523,small sample
+model,land cruiser prado,1,8809.953043429006,small sample
+model,myvi,2,5230.263644607592,small sample
+model,navara,3,3447.6819760136495,small sample
+model,odyssey,1,31829.55610729909,small sample
+model,passat,2,9413.90394609719,small sample
+model,perdana,2,7354.8252337904305,small sample
+model,polo,1,7859.032921937796,small sample
+model,q7,1,46885.50314589107,small sample
+model,range rover,2,31761.082698227023,small sample
+model,range rover evoque,3,9478.922346215835,small sample
+model,range rover sport,1,30703.86619890973,small sample
+model,ranger,1,17409.943941035715,small sample
+model,rio,1,837.3286478542432,small sample
+model,rx200t,1,72961.90756310309,small sample
+model,rx300,3,53192.01945983126,small sample
+model,s400l,3,16730.387585067907,small sample
+model,s500l,1,34066.9175403562,small sample
+model,saga,2,15651.318580462143,small sample
+model,santa fe,2,10761.513622102204,small sample
+model,serena,4,3643.92582420882,small sample
+model,sorento,1,31204.19999907544,small sample
+model,sportage,1,3530.23073675506,small sample
+model,triton,2,47298.86443035386,small sample
+model,tucson,1,19866.68156427802,small sample
+model,v40,1,18229.618747007844,small sample
+model,vellfire,9,21795.007066929113,small sample
+model,vios,6,6593.886960844305,small sample
+model,x-trail,2,16972.757845073796,small sample
+model,x1,4,24183.72727716039,small sample
+model,x3,1,11219.044935137877,small sample
+model,x5,2,40244.312438050634,small sample
+model,xv,3,7970.429864711597,small sample
+transmission,automatic,188,16184.436615059858,historical test subset
+transmission,manual,4,24012.36371952322,small sample
+state,Johor,33,16582.445939919406,historical test subset
+state,Kedah,1,3058.178313668359,small sample
+state,Kuala Lumpur,53,18231.286230107147,historical test subset
+state,Penang,30,12340.946586501987,historical test subset
+state,Perak,1,43006.952802332715,small sample
+state,Selangor,74,16337.177345746843,historical test subset

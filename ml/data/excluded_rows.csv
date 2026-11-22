@@ -1,0 +1,8 @@
+source_record,source_line_end,reason,duplicate_of_record,description
+11,12,missing_or_invalid_price,,"2014 BMW 528i 2.0 M Sport Sedan - (A) 1 YEAR WARRANTY, PREMIUM SELECTION"
+12,19,missing_or_invalid_price,,"2013 BMW 520i 2.0 Sedan - (A) 1 YEAR WARRANTY, PREMIUM SELECTION"
+21,34,missing_or_invalid_price,,2018 Toyota C-HR 1.8 SUV - (A) 1 YEAR WARRANTY
+47,66,missing_or_invalid_price,,2018 Land Rover Range Rover 5.0 Supercharged Autobiography SUV - Autobiography V8 Supercharged
+50,75,missing_or_invalid_price,,2017 Honda HR-V 1.8 i-VTEC V SUV - (A) 1 YEAR WARRANTY
+326,351,exact_duplicate,319,2021 Lexus RX300 2.0 F Sport SUV
+373,398,unrecognized_brand_or_model,,2017 MINI 2.0 Cooper S Works 210 Convertible - John Cooper Works
