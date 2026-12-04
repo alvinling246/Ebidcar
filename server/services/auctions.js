@@ -18,6 +18,7 @@ import {
 } from "./accounts.js"
 import { canBuy } from "../../shared/accounts.js"
 import { activityView, endingNotifications } from "./activity.js"
+import { adminReport, archiveAuctionBids } from "./adminReporting.js"
 import {
   inspectionAction,
   orderView,
@@ -173,6 +174,7 @@ export class AuctionService {
       canViewListing(listing, user),
     )
     const visibleIds = new Set(visible.map((listing) => listing.id))
+    const serverTime = this.now()
     return {
       listings: visible.map((listing) =>
         listingView(listing, user, state.listingReviewHistory),
@@ -238,9 +240,12 @@ export class AuctionService {
             : {},
       viewerId: user?.id ?? null,
       activity: activityView(state, user),
+      ...(user?.role === "admin" && {
+        adminReport: adminReport(state, serverTime),
+      }),
       user: user ?? null,
       revision: state.revision,
-      serverTime: this.now(),
+      serverTime,
       mode: "local-demo",
       paymentProvider: this.paymentProvider,
     }
@@ -489,6 +494,7 @@ export class AuctionService {
             now + (listing.moderation ? listing.endsIn * 1000 : 3 * 86400000)
           listing.status = "live"
           const version = room.version
+          archiveAuctionBids(state, room.bids)
           delete room.saleAmount
           delete room.result
           Object.assign(room, initialAuction(listing, { now }), { version })

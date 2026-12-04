@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { isPublishedListing } from "../../shared/listingReviews.js"
-import { Link, useNavigate, useParams } from "react-router"
+import { Link, useLocation, useNavigate, useParams } from "react-router"
 import {
   Send,
   Flag,
@@ -14,6 +14,7 @@ import { useApp } from "../hooks/useApp.js"
 import { maskName } from "../utils/auction.js"
 import { Card, Countdown, Page, Title, btn, cx } from "../components/ui.jsx"
 import { Modal, fmtTime } from "../components/trust.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import { REPORT_REASONS, WARNING } from "../../shared/chat.js"
 import { img, rm, getSeller } from "../data/demo.js"
 const QUICK = [
@@ -26,6 +27,7 @@ const QUICK = [
 export default function Messages() {
   const { t: tr, locale } = useI18n()
   const { tid } = useParams()
+  const { state } = useLocation()
   const { threads, role, cars, ME, unreadFor, listingsLoading } = useApp()
   const active = threads[tid]
   const as = active
@@ -61,71 +63,84 @@ export default function Messages() {
       <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
         <div className={cx(tid && "hidden lg:block")}>
           {list.length ? (
-            <ul className="space-y-2.5">
-              {list.map((thread) => {
-                const car =
-                  cars.find((c) => c.id === thread.carId) ?? thread.car
-                const last = thread.msgs.at(-1),
-                  unread = thread.unread[as]
-                return (
-                  <li key={thread.id}>
-                    <Link
-                      to={`/messages/${thread.id}`}
-                      className={cx(
-                        "flex items-center gap-3 rounded-2xl border bg-white p-3.5 hover:border-navy",
-                        tid === thread.id
-                          ? "border-navy bg-navy-50/60"
-                          : "border-line",
-                      )}
-                    >
-                      <img
-                        src={img(car.photos[0], 160, 120)}
-                        alt=""
-                        className="h-14 w-[72px] shrink-0 rounded-xl object-cover"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center justify-between gap-2">
-                          <p
-                            className={cx(
-                              "truncate text-sm font-bold",
-                              unread && "font-extrabold",
-                            )}
-                          >
-                            {as === "seller"
-                              ? maskName(thread.buyer, ME).replace(
-                                  "You",
-                                  tr("Buyer"),
-                                )
-                              : getSeller(car).name}
-                          </p>
-                          <span className="shrink-0 text-[11px] text-slate2">
-                            {fmtTime(last.at, locale)}
-                          </span>
-                        </div>
-                        <p className="truncate text-xs text-slate2">
-                          {car.year} {car.brand} {car.model}
-                        </p>
-                        <p
+            <PaginatedList
+              key={as}
+              items={list}
+              label={tr("Conversation pages")}
+              initialItemIndex={list.findIndex(
+                (thread) => thread.id === (tid ?? state?.threadId),
+              )}
+            >
+              {(pageThreads) => (
+                <ul className="space-y-2.5">
+                  {pageThreads.map((thread) => {
+                    const car =
+                      cars.find((c) => c.id === thread.carId) ?? thread.car
+                    const last = thread.msgs.at(-1),
+                      unread = thread.unread[as]
+                    return (
+                      <li key={thread.id}>
+                        <Link
+                          to={`/messages/${thread.id}`}
                           className={cx(
-                            "truncate text-[13px]",
-                            unread ? "font-semibold text-ink" : "text-slate2",
+                            "flex items-center gap-3 rounded-2xl border bg-white p-3.5 hover:border-navy",
+                            tid === thread.id
+                              ? "border-navy bg-navy-50/60"
+                              : "border-line",
                           )}
                         >
-                          {last.from === "system"
-                            ? tr("Conversation started")
-                            : last.text}
-                        </p>
-                      </div>
-                      {unread > 0 && (
-                        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-hot px-1.5 text-[11px] font-bold text-white">
-                          {unread}
-                        </span>
-                      )}
-                    </Link>
-                  </li>
-                )
-              })}
-            </ul>
+                          <img
+                            src={img(car.photos[0], 160, 120)}
+                            alt=""
+                            className="h-14 w-[72px] shrink-0 rounded-xl object-cover"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center justify-between gap-2">
+                              <p
+                                className={cx(
+                                  "truncate text-sm font-bold",
+                                  unread && "font-extrabold",
+                                )}
+                              >
+                                {as === "seller"
+                                  ? maskName(thread.buyer, ME).replace(
+                                      "You",
+                                      tr("Buyer"),
+                                    )
+                                  : getSeller(car).name}
+                              </p>
+                              <span className="shrink-0 text-[11px] text-slate2">
+                                {fmtTime(last.at, locale)}
+                              </span>
+                            </div>
+                            <p className="truncate text-xs text-slate2">
+                              {car.year} {car.brand} {car.model}
+                            </p>
+                            <p
+                              className={cx(
+                                "truncate text-[13px]",
+                                unread
+                                  ? "font-semibold text-ink"
+                                  : "text-slate2",
+                              )}
+                            >
+                              {last.from === "system"
+                                ? tr("Conversation started")
+                                : last.text}
+                            </p>
+                          </div>
+                          {unread > 0 && (
+                            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-hot px-1.5 text-[11px] font-bold text-white">
+                              {unread}
+                            </span>
+                          )}
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </PaginatedList>
           ) : (
             <Card className="py-14 text-center text-slate2">
               <MessageSquare className="mx-auto mb-3" />
@@ -168,13 +183,12 @@ export default function Messages() {
   )
 }
 function Chat({ thread, as }) {
-  const { t: tr, locale } = useI18n()
+  const { t: tr } = useI18n()
   const {
     cars,
     rooms,
     ME,
     sendMessage,
-    markRead,
     reportMessage,
     contactUnlocked,
     chatLocked,
@@ -197,41 +211,17 @@ function Chat({ thread, as }) {
   const [reporting, setReporting] = useState(false)
   const [reportError, setReportError] = useState("")
   const [reason, setReason] = useState(REPORT_REASONS[0])
-  const pending = useRef(null),
-    end = useRef(null),
-    reading = useRef(null)
+  const [historyVersion, setHistoryVersion] = useState(0)
+  const pending = useRef(null)
+  const newestFirst = useMemo(
+    () => thread.msgs.slice().reverse(),
+    [thread.msgs],
+  )
   const unlocked = contactUnlocked(car.id, thread.buyer)
-  const them = as === "buyer" ? "seller" : "buyer"
   const themName =
     as === "buyer"
       ? seller.name
       : maskName(thread.buyer, ME).replace("You", tr("Buyer"))
-  const lastSequence = thread.msgs.at(-1).sequence
-  useEffect(() => {
-    const readVisible = () => {
-      if (
-        document.visibilityState !== "visible" ||
-        !thread.unread[as] ||
-        reading.current === lastSequence
-      )
-        return
-      reading.current = lastSequence
-      void markRead(thread.id, lastSequence).catch((failure) => {
-        reading.current = null
-        setError(failure.message)
-      })
-    }
-    readVisible()
-    document.addEventListener("visibilitychange", readVisible)
-    window.addEventListener("focus", readVisible)
-    return () => {
-      document.removeEventListener("visibilitychange", readVisible)
-      window.removeEventListener("focus", readVisible)
-    }
-  }, [thread.id, thread.unread[as], as, lastSequence, markRead])
-  useEffect(() => {
-    end.current?.scrollIntoView({ block: "end" })
-  }, [lastSequence])
   const send = async (value = text) => {
     const message = value.trim()
     if (!message || sending || chatLocked) return
@@ -245,6 +235,7 @@ function Chat({ thread, as }) {
       if (result.ok) {
         setText("")
         pending.current = null
+        setHistoryVersion((version) => version + 1)
         if (result.flagged)
           setNote("Sent. Please keep the conversation on Ebidcar.")
       } else
@@ -262,7 +253,9 @@ function Chat({ thread, as }) {
       <div className="border-b border-line p-4">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => navigate("/messages")}
+            onClick={() =>
+              navigate("/messages", { state: { threadId: thread.id } })
+            }
             aria-label={tr("Back to inbox")}
             className="grid h-9 w-9 place-items-center rounded-full hover:bg-canvas lg:hidden"
           >
@@ -321,68 +314,29 @@ function Chat({ thread, as }) {
             : "Keep the conversation on Ebidcar. Phone numbers, emails and external links unlock after the deposit is paid and both sides consent.",
         )}
       </p>
-      <div
-        className="flex-1 space-y-3 overflow-y-auto bg-canvas/60 p-4"
-        role="log"
-        aria-label={tr("Messages")}
-        aria-live="polite"
-      >
-        {thread.msgs.length === 1 && (
-          <p className="py-10 text-center text-sm text-slate2">
-            {tr("No messages yet. Say hello and ask about the car.")}
-          </p>
-        )}
-        {thread.msgs.map((message) =>
-          message.from === "system" ? (
-            <p key={message.id} className="text-center text-xs text-slate2">
-              {tr("Conversation started")} - {fmtTime(message.at, locale)}
-            </p>
-          ) : (
-            <div
-              key={message.id}
-              className={cx(
-                "group flex",
-                message.from === as ? "justify-end" : "justify-start",
-              )}
-            >
-              <div className="max-w-[82%]">
-                <p
-                  className={cx(
-                    "whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[15px]",
-                    message.from === as
-                      ? "rounded-br-md bg-navy text-white"
-                      : "rounded-bl-md border border-line bg-white",
-                  )}
-                >
-                  {message.text}
-                </p>
-                <div className="mt-1 flex items-center gap-2 text-[11px] text-slate2">
-                  <span>{fmtTime(message.at, locale)}</span>
-                  {message.flag && (
-                    <span className="text-hot">{tr("Flagged")}</span>
-                  )}
-                  {message.reported && (
-                    <span className="text-danger">{tr("Reported")}</span>
-                  )}
-                  {message.from === them && !message.reported && (
-                    <button
-                      onClick={() => {
-                        setReport(message.id)
-                        setReason(REPORT_REASONS[0])
-                        setReportError("")
-                      }}
-                      className="inline-flex items-center gap-1 hover:text-danger"
-                    >
-                      <Flag size={12} />
-                      {tr("Report")}
-                    </button>
-                  )}
-                </div>
-              </div>
-            </div>
-          ),
-        )}
-        <div ref={end} />
+      <div className="flex min-h-0 flex-1 flex-col [&>nav]:shrink-0 [&>nav]:px-3 [&>nav]:pb-2">
+        <PaginatedList
+          key={historyVersion}
+          items={newestFirst}
+          label={tr("Chat history pages")}
+        >
+          {(messages, page) => (
+            <ChatHistory
+              messages={messages}
+              page={page}
+              as={as}
+              threadId={thread.id}
+              unread={thread.unread[as]}
+              empty={thread.msgs.length === 1}
+              onReadError={setError}
+              onReport={(id) => {
+                setReport(id)
+                setReason(REPORT_REASONS[0])
+                setReportError("")
+              }}
+            />
+          )}
+        </PaginatedList>
       </div>
       <div className="border-t border-line p-4">
         {error && (
@@ -529,5 +483,113 @@ function Chat({ thread, as }) {
         </Modal>
       )}
     </Card>
+  )
+}
+
+function ChatHistory({
+  messages,
+  page,
+  as,
+  threadId,
+  unread,
+  empty,
+  onReadError,
+  onReport,
+}) {
+  const { t: tr, locale } = useI18n()
+  const { markRead } = useApp()
+  const log = useRef(null)
+  const reading = useRef(null)
+  const readThrough = page === 1 ? messages[0]?.sequence : null
+  useEffect(() => {
+    if (readThrough == null) return
+    const readVisible = () => {
+      if (
+        document.visibilityState !== "visible" ||
+        !unread ||
+        reading.current === readThrough
+      )
+        return
+      reading.current = readThrough
+      void markRead(threadId, readThrough).catch((failure) => {
+        if (reading.current === readThrough) reading.current = null
+        onReadError(failure.message)
+      })
+    }
+    readVisible()
+    document.addEventListener("visibilitychange", readVisible)
+    window.addEventListener("focus", readVisible)
+    return () => {
+      document.removeEventListener("visibilitychange", readVisible)
+      window.removeEventListener("focus", readVisible)
+    }
+  }, [threadId, unread, readThrough, markRead, onReadError])
+  useEffect(() => {
+    const pane = log.current
+    pane.scrollTop = page === 1 ? pane.scrollHeight : 0
+  }, [page, readThrough])
+  return (
+    <div
+      ref={log}
+      className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-canvas/60 p-4"
+      role="log"
+      aria-label={tr("Messages")}
+      aria-live="polite"
+    >
+      {empty && (
+        <p className="py-10 text-center text-sm text-slate2">
+          {tr("No messages yet. Say hello and ask about the car.")}
+        </p>
+      )}
+      {messages
+        .slice()
+        .reverse()
+        .map((message) =>
+          message.from === "system" ? (
+            <p key={message.id} className="text-center text-xs text-slate2">
+              {tr("Conversation started")} - {fmtTime(message.at, locale)}
+            </p>
+          ) : (
+            <div
+              key={message.id}
+              className={cx(
+                "group flex",
+                message.from === as ? "justify-end" : "justify-start",
+              )}
+            >
+              <div className="max-w-[82%]">
+                <p
+                  className={cx(
+                    "whitespace-pre-wrap break-words rounded-2xl px-4 py-2.5 text-[15px]",
+                    message.from === as
+                      ? "rounded-br-md bg-navy text-white"
+                      : "rounded-bl-md border border-line bg-white",
+                  )}
+                >
+                  {message.text}
+                </p>
+                <div className="mt-1 flex items-center gap-2 text-[11px] text-slate2">
+                  <span>{fmtTime(message.at, locale)}</span>
+                  {message.flag && (
+                    <span className="text-hot">{tr("Flagged")}</span>
+                  )}
+                  {message.reported && (
+                    <span className="text-danger">{tr("Reported")}</span>
+                  )}
+                  {message.from !== as && !message.reported && (
+                    <button
+                      onClick={() => onReport(message.id)}
+                      className="inline-flex items-center gap-1 hover:text-danger"
+                    >
+                      <Flag size={12} />
+                      {tr("Report")}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ),
+        )}
+    </div>
   )
 }

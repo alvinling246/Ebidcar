@@ -4,6 +4,7 @@ import { once } from "node:events"
 import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
+import sharp from "sharp"
 import { io } from "socket.io-client"
 import { createEbidcarServer } from "../server/createServer.js"
 import { LocalMarketplaceRepository } from "../server/repositories/localMarketplace.js"
@@ -34,7 +35,7 @@ const vehicle = (extra = {}) => ({
   notes: "Original seller notes",
   ...extra,
 })
-async function fixture(t) {
+async function fixture(t, { checkPhotoDetails } = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), PREFIX))
   let repository,
     server,
@@ -46,6 +47,7 @@ async function fixture(t) {
       repository,
       now: () => now,
       estimatePrice: createPriceEstimator({ provider: "baseline" }),
+      checkPhotoDetails,
     })
     server.httpServer.listen(0, "127.0.0.1")
     await once(server.httpServer, "listening")
@@ -114,6 +116,26 @@ async function fixture(t) {
     (await request("owner", "POST", "/listings", vehicle(extra), 201)).result
       .listing
   const snapshot = async (as) => (await request(as, "GET", "/listings")).result
+  const uploadPhoto = async (as) => {
+    const buffer = await sharp({
+      create: { width: 60, height: 40, channels: 3, background: "black" },
+    })
+      .png()
+      .toBuffer()
+    const body = new FormData()
+    body.append("photos", new Blob([buffer], { type: "image/png" }), "car.png")
+    const response = await fetch(`${url}/api/uploads/photos`, {
+      method: "POST",
+      headers: {
+        Cookie: identities[as].cookie,
+        "X-Ebidcar-Request": "1",
+      },
+      body,
+    })
+    const payload = await response.json()
+    assert.equal(response.status, 201, JSON.stringify(payload))
+    return payload.photos[0].url
+  }
   const review = async (
     car,
     decision = "approved",
@@ -125,13 +147,19 @@ async function fixture(t) {
       as,
       "POST",
       `/admin/listing-reviews/${car.id}`,
-      { decision, reason, expectedRevision: car.moderation.revision },
+      {
+        decision,
+        reason,
+        expectedRevision: car.moderation.revision,
+        ...(decision === "approved" ? { photoDetailsConfirmed: true } : {}),
+      },
       status,
     )
   return {
     request,
     create,
     snapshot,
+    uploadPhoto,
     review,
     identities,
     advance: (ms) => {
@@ -224,6 +252,165 @@ test("new listings are private and cannot bid, buy, message, relist or forge app
     (await f.repository.snapshot()).auctions[car.id].genuineBidCount,
     0,
   )
+})
+
+test("photo checks require seller-owned uploads and block known make or colour conflicts at submission", async (t) => {
+  const checked = []
+  const consistent = { status: "no_mismatch_detected", findings: [] }
+  const f = await fixture(t, {
+    checkPhotoDetails: async ({ brand, model, colour, photos }) => {
+      checked.push({ brand, model, colour, photos })
+      if (model !== "Myvi")
+        return {
+          status: "mismatch",
+          findings: [
+            {
+              photoIndex: 0,
+              field: "vehicle",
+              observed: "Perodua Myvi",
+              evidence: "reference",
+            },
+          ],
+        }
+      if (colour !== "Black")
+        return {
+          status: "mismatch",
+          findings: [
+            {
+              photoIndex: 0,
+              field: "colour",
+              observed: "Black",
+              evidence: "reference",
+            },
+          ],
+        }
+      return consistent
+    },
+  })
+  const photo = await f.uploadPhoto("owner")
+  const input = {
+    brand: "Perodua",
+    model: "Myvi",
+    colour: "Black",
+    photos: [photo],
+  }
+  await f.request(null, "POST", "/listings/photo-check", input, 401)
+  await f.request("buyer", "POST", "/listings/photo-check", input, 403)
+  await f.request("stranger", "POST", "/listings/photo-check", input, 403)
+  await f.request("owner", "POST", "/listings/photo-check", input, 403, {
+    "X-Ebidcar-Request": "0",
+  })
+  assert.equal(checked.length, 0)
+  for (const change of [
+    { brand: "Proton", model: "Saga" },
+    { colour: "White" },
+  ]) {
+    const preview = await f.request("owner", "POST", "/listings/photo-check", {
+      ...input,
+      ...change,
+    })
+    assert.equal(preview.result.status, "mismatch")
+    assert.equal(
+      preview.result.findings[0].field,
+      change.model ? "vehicle" : "colour",
+    )
+    const rejected = await f.request(
+      "owner",
+      "POST",
+      "/listings",
+      vehicle({ ...input, ...change, moderation: { photoCheck: consistent } }),
+      422,
+    )
+    assert.match(rejected.result.error, /reference photo conflicts/i)
+  }
+  assert.equal((await f.snapshot("owner")).listings.length, 0)
+  const preview = await f.request(
+    "owner",
+    "POST",
+    "/listings/photo-check",
+    input,
+  )
+  assert.deepEqual(preview.result, consistent)
+  const listing = await f.create(input)
+  assert.equal(listing.status, "pending_review")
+  assert.deepEqual(listing.moderation.photoCheck, consistent)
+  const revision = listing.moderation.revision
+  await f.request(
+    "owner",
+    "POST",
+    `/listings/${listing.id}/resubmit`,
+    vehicle({ ...input, colour: "White", expectedRevision: revision }),
+    422,
+  )
+  const [persisted] = (await f.snapshot("owner")).listings
+  assert.equal(persisted.colour, "Black")
+  assert.equal(persisted.moderation.revision, revision)
+})
+
+test("photo findings stay in private review and a fresh approval must attest the reviewed revision", async (t) => {
+  const warning = {
+    status: "possible_mismatch",
+    findings: [
+      { photoIndex: 0, field: "colour", observed: "Black", evidence: "vision" },
+    ],
+  }
+  const manual = { status: "manual_review", findings: [] }
+  let firstPhoto
+  const f = await fixture(t, {
+    checkPhotoDetails: async ({ photos }) =>
+      photos.includes(firstPhoto) ? warning : manual,
+  })
+  firstPhoto = await f.uploadPhoto("owner")
+  const replacement = await f.uploadPhoto("owner")
+  const previous = await f.create({ photos: [firstPhoto] })
+  assert.deepEqual(previous.moderation.photoCheck, warning)
+  const queue = (await f.request("admin", "GET", "/admin/listing-reviews"))
+    .result
+  assert.deepEqual(queue.listings[0].moderation.photoCheck, warning)
+  assert.equal((await f.snapshot("buyer")).listings.length, 0)
+  const approve = (car, fields, status) =>
+    f.request(
+      "admin",
+      "POST",
+      `/admin/listing-reviews/${car.id}`,
+      {
+        decision: "approved",
+        expectedRevision: car.moderation.revision,
+        ...fields,
+      },
+      status,
+    )
+  for (const fields of [
+    {},
+    { photoDetailsConfirmed: "true" },
+    { photoDetailsConfirmed: false },
+  ]) {
+    const response = await approve(previous, fields, 400)
+    assert.match(response.result.error, /Confirm that the photos match/i)
+  }
+  assert.equal((await f.snapshot("owner")).listings[0].status, "pending_review")
+  assert.deepEqual(
+    (await f.request("admin", "GET", "/admin/listing-reviews")).result.history,
+    [],
+  )
+
+  const revised = (
+    await f.request("owner", "PATCH", `/listings/${previous.id}`, {
+      photos: [replacement],
+    })
+  ).result.listing
+  assert.deepEqual(revised.moderation.photoCheck, manual)
+  assert.ok(revised.moderation.revision > previous.moderation.revision)
+  await approve(previous, { photoDetailsConfirmed: true }, 409)
+  await approve(revised, {}, 400)
+  const approved = (await f.review(revised)).result.listing
+  assert.equal(approved.status, "live")
+  assert.equal(approved.moderation.history.at(-1).photoDetailsConfirmed, true)
+  const publicCar = (await f.snapshot("buyer")).listings[0]
+  assert.equal(publicCar.id, approved.id)
+  assert.equal(publicCar.moderation, undefined)
+  assert.equal(publicCar.photoCheck, undefined)
+  assert.equal(publicCar.photoDetailsConfirmed, undefined)
 })
 
 test("approval atomically starts the full duration using server time and emits a saved seller notification", async (t) => {

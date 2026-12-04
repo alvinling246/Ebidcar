@@ -118,6 +118,7 @@ async function fixture(t) {
     await request("admin", "POST", `/admin/listing-reviews/${car.id}`, {
       decision: "approved",
       expectedRevision: car.moderation.revision,
+      photoDetailsConfirmed: true,
     })
   ).listing
   const snapshot = (as) => request(as, "GET", "/listings")

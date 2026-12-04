@@ -4,6 +4,7 @@ import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { useApp } from "../hooks/useApp.js"
 import { Card, Page, Title, btn, cx } from "./ui.jsx"
 import { PriceEstimate } from "./PriceEstimate.jsx"
+import { PaginatedList } from "./PaginatedList.jsx"
 import { img, rm } from "../data/demo.js"
 
 export function ListingReviewStatus({ car }) {
@@ -53,25 +54,38 @@ export function ListingReviewStatus({ car }) {
           <summary className="cursor-pointer text-sm font-semibold text-navy">
             {t("Review history")}
           </summary>
-          <ul className="mt-3 space-y-3">
-            {[...review.history].reverse().map((entry) => (
-              <li key={entry.id} className="border-t border-line pt-3 text-sm">
-                <p className="font-semibold">
-                  {t(entry.decision === "approved" ? "Approved" : "Rejected")} ·{" "}
-                  {new Date(entry.reviewedAt).toLocaleString(locale)}
-                </p>
-                <p className="text-xs text-slate2">
-                  {t("Revision {0}").replace("{0}", entry.revision)} ·{" "}
-                  {entry.reviewedBy.name}
-                </p>
-                {entry.reason && (
-                  <p className="mt-1 whitespace-pre-wrap break-words">
-                    {entry.reason}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
+          <PaginatedList
+            key={car.id}
+            items={review.history.slice().reverse()}
+            label={t("Review history pages")}
+          >
+            {(pageEntries) => (
+              <ul className="mt-3 space-y-3">
+                {pageEntries.map((entry) => (
+                  <li
+                    key={entry.id}
+                    className="border-t border-line pt-3 text-sm"
+                  >
+                    <p className="font-semibold">
+                      {t(
+                        entry.decision === "approved" ? "Approved" : "Rejected",
+                      )}{" "}
+                      · {new Date(entry.reviewedAt).toLocaleString(locale)}
+                    </p>
+                    <p className="text-xs text-slate2">
+                      {t("Revision {0}").replace("{0}", entry.revision)} ·{" "}
+                      {entry.reviewedBy.name}
+                    </p>
+                    {entry.reason && (
+                      <p className="mt-1 whitespace-pre-wrap break-words">
+                        {entry.reason}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </PaginatedList>
         </details>
       )}
     </Card>

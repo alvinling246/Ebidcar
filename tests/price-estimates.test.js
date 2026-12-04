@@ -123,11 +123,11 @@ test("estimate components show honest point, unsupported and legacy provenance",
   const { PriceEstimate, VerdictBadge, LanguageProvider } = await import(
     pathToFileURL(path.join(directory, output.fileName)).href
   )
-  const render = (Component, props) =>
+  const render = (Component, props, language = "en") =>
     renderToStaticMarkup(
       React.createElement(
         LanguageProvider,
-        { initialLanguage: "en" },
+        { initialLanguage: language },
         React.createElement(Component, props),
       ),
     )
@@ -182,4 +182,19 @@ test("estimate components show honest point, unsupported and legacy provenance",
   })
   assert.ok(badge.includes("Experimental AI"))
   assert.ok(!badge.includes("market"))
+  const synthetic = {
+    ...point,
+    source: "synthetic_demo",
+    datasetLastUpdated: "2026-11-29",
+  }
+  const demoCard = render(PriceEstimate, { estimate: synthetic })
+  assert.ok(demoCard.includes("Synthetic demo estimate"))
+  assert.ok(demoCard.includes("Trained on simulated asking prices"))
+  assert.ok(!demoCard.includes("Historical asking-price estimate"))
+  const demoBadge = render(
+    VerdictBadge,
+    { car: { priceEstimate: synthetic } },
+    "ms",
+  )
+  assert.ok(demoBadge.includes("Anggaran demo sintetik"))
 })

@@ -136,6 +136,7 @@ async function fixture(t, estimatePrice = baseline) {
       await request("admin", "POST", `/admin/listing-reviews/${listing.id}`, {
         decision: "approved",
         expectedRevision: listing.moderation.revision,
+        photoDetailsConfirmed: true,
       })
     ).result.listing
   }
@@ -318,7 +319,11 @@ test("suspension stops new marketplace actions and keeps existing transactions a
     "admin",
     "POST",
     `/admin/listing-reviews/${pending.id}`,
-    { decision: "approved", expectedRevision: pending.moderation.revision },
+    {
+      decision: "approved",
+      expectedRevision: pending.moderation.revision,
+      photoDetailsConfirmed: true,
+    },
     409,
   )
   await f.request(

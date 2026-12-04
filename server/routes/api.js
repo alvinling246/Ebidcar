@@ -3,6 +3,7 @@ import multer from "multer"
 import path from "node:path"
 import { MAX_PHOTOS, MAX_PHOTO_BYTES } from "../../shared/photos.js"
 import { listingView } from "../services/listings.js"
+import { auctionReportCsv } from "../services/adminReporting.js"
 import { HttpError } from "../utils/HttpError.js"
 import {
   inspectionText,
@@ -31,6 +32,7 @@ export function createApiRouter({
   marketComparisonService,
   onMarketplaceChange,
   accountService,
+  phoneVerification,
   secureCookies,
   sellerApplicationService,
   activityService,
@@ -106,6 +108,14 @@ export function createApiRouter({
       res.json(await auctionService.snapshot(req.user))
     },
   )
+  router.get("/admin/reports/auctions.csv", async (req, res) => {
+    requireRole(req.user, "admin")
+    const { adminReport } = await auctionService.snapshot(req.user)
+    res
+      .attachment(`ebidcar-auctions-${adminReport.date}.csv`)
+      .type("text/csv")
+      .send(auctionReportCsv(adminReport))
+  })
   router.get("/admin/inspection-disputes", async (req, res) =>
     res.json({ cases: await auctionService.inspectionCases(req.user) }),
   )
@@ -333,6 +343,73 @@ export function createApiRouter({
       res.set("Set-Cookie", sessionCookie("", secureCookies)).status(204).end()
     },
   )
+  router.get("/auth/contact-options", async (req, res) => {
+    requireRole(req.user)
+    const sms = Boolean(phoneVerification.verifier)
+    res.json({
+      email: Boolean(accountService.mailer),
+      sms,
+      pendingPhone: sms ? await phoneVerification.pending(req.user) : null,
+    })
+  })
+  router.post(
+    "/auth/email/request",
+    sameOriginMutation,
+    limited,
+    async (req, res) => {
+      await accountService.requestEmailVerification(req.user)
+      res.status(202).json({ accepted: true })
+    },
+  )
+  router.post(
+    "/auth/email/verify",
+    sameOriginMutation,
+    limited,
+    async (req, res) => {
+      await accountService.verifyEmail(req.user, req.body?.token)
+      onMarketplaceChange()
+      res.status(204).end()
+    },
+  )
+  router.post(
+    "/auth/password/request",
+    sameOriginMutation,
+    limited,
+    (req, res) => {
+      accountService.requestPasswordReset(req.body?.email)
+      res.status(202).json({ accepted: true })
+    },
+  )
+  router.post(
+    "/auth/password/reset",
+    sameOriginMutation,
+    limited,
+    async (req, res) => {
+      await accountService.completePasswordReset(req.body)
+      onMarketplaceChange()
+      res.status(204).end()
+    },
+  )
+  router.post(
+    "/auth/phone/request",
+    sameOriginMutation,
+    limited,
+    async (req, res) => {
+      res
+        .status(202)
+        .json(await phoneVerification.send(req.user, req.body?.number))
+    },
+  )
+  router.post(
+    "/auth/phone/verify",
+    sameOriginMutation,
+    limited,
+    async (req, res) => {
+      await phoneVerification.confirm(req.user, req.body)
+      onMarketplaceChange()
+      res.status(204).end()
+    },
+  )
   const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
@@ -367,6 +444,11 @@ export function createApiRouter({
       listing: await listingService.get(req.params.id, req.user),
     }),
   )
+  router.post("/listings/photo-check", sameOriginMutation, async (req, res) => {
+    res
+      .set("Cache-Control", "no-store")
+      .json(await listingService.checkPhotos(req.user, req.body))
+  })
   router.post("/listings", sameOriginMutation, async (req, res) => {
     requireRole(req.user, "seller")
     const listing = await listingService.create(req.body, req.user)

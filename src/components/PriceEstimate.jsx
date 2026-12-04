@@ -5,6 +5,7 @@ import {
   estimateLabel,
   getPriceEstimate,
   normalizePriceEstimate,
+  SYNTHETIC_ESTIMATE_SOURCE,
 } from "../../shared/priceEstimates.js"
 
 const money = (value) => `RM ${value.toLocaleString("en-MY")}`
@@ -18,6 +19,7 @@ export function PriceEstimate({ car, estimate, compact = false, className }) {
   const label = estimateLabel(result)
   const range = result.kind === "range"
   const point = result.kind === "point"
+  const synthetic = result.source === SYNTHETIC_ESTIMATE_SOURCE
   const value = point
     ? money(result.estimatedPrice)
     : range
@@ -54,7 +56,11 @@ export function PriceEstimate({ car, estimate, compact = false, className }) {
           <p
             className={cx("mt-2 text-slate2", compact ? "text-xs" : "text-sm")}
           >
-            {t("Historical asking-price estimate, not a current valuation.")}
+            {t(
+              synthetic
+                ? "Trained on simulated asking prices for demonstration."
+                : "Historical asking-price estimate, not a current valuation.",
+            )}
           </p>
           {!compact && (
             <>
@@ -69,7 +75,14 @@ export function PriceEstimate({ car, estimate, compact = false, className }) {
                 )}
                 {date && !Number.isNaN(date.getTime()) && (
                   <div className="flex flex-wrap gap-1">
-                    <dt>{t("Dataset last updated")}:</dt>
+                    <dt>
+                      {t(
+                        synthetic
+                          ? "Assumptions dated"
+                          : "Dataset last updated",
+                      )}
+                      :
+                    </dt>
                     <dd>
                       {date.toLocaleDateString(locale, {
                         timeZone: "UTC",
@@ -83,7 +96,9 @@ export function PriceEstimate({ car, estimate, compact = false, className }) {
               </dl>
               <p className="mt-3 text-xs text-slate2">
                 {t(
-                  "Collection dates are unknown. Not validated on current listings or completed sales.",
+                  synthetic
+                    ? "Performance on real Malaysian listings has not been verified."
+                    : "Collection dates are unknown. Not validated on current listings or completed sales.",
                 )}
               </p>
               <p className="mt-2 text-xs text-slate2">
@@ -111,7 +126,9 @@ export function PriceEstimate({ car, estimate, compact = false, className }) {
           >
             {t(
               result.kind === "insufficient_data"
-                ? "The model does not have enough suitable training data for these vehicle details."
+                ? synthetic
+                  ? "This vehicle is outside the simulated dataset's coverage."
+                  : "The model does not have enough suitable training data for these vehicle details."
                 : "An estimate is unavailable for this listing.",
             )}
           </p>

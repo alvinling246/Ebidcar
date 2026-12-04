@@ -15,7 +15,7 @@ const primaryLinks = [
 const moreLinks = [
   ["/admin/message-reports", "Message reports"],
   ["/admin/inspection-disputes", "Inspection disputes"],
-  ["/account", "Account security"],
+  ["/account", "Account settings"],
 ]
 
 const navLink = ({ isActive }) =>

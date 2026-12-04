@@ -33,6 +33,19 @@ function amount(value, name, minimum = 0) {
   return value
 }
 
+function vehicleIdentity(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input))
+    invalid("Provide listing details.")
+  const brand = text(input.brand, "Brand"),
+    model = text(input.model, "Model")
+  if (
+    !Object.hasOwn(VEHICLE_MODELS, brand) ||
+    !VEHICLE_MODELS[brand].includes(model)
+  )
+    invalid("Choose a supported brand and model.")
+  return { brand, model, colour: text(input.colour, "Colour") }
+}
+
 export function listingView(listing, user, history = []) {
   const { managedBy, moderation, ...view } = listing
   return {
@@ -51,10 +64,18 @@ export function listingView(listing, user, history = []) {
 export class ListingService {
   constructor(
     repository,
-    { estimatePrice = createPriceEstimator(), now = () => Date.now() } = {},
+    {
+      estimatePrice = createPriceEstimator(),
+      checkPhotoDetails = async () => ({
+        status: "manual_review",
+        findings: [],
+      }),
+      now = () => Date.now(),
+    } = {},
   ) {
     this.repository = repository
     this.estimatePrice = estimatePrice
+    this.checkPhotoDetails = checkPhotoDetails
     this.now = now
   }
 
@@ -89,6 +110,58 @@ export class ListingService {
       }
     }
     return photos
+  }
+
+  async checkPhotos(user, input) {
+    requireRole(user, "seller")
+    requireMarketplaceAccess(user)
+    const identity = vehicleIdentity(input)
+    let existing
+    if (input.listingId !== undefined) {
+      existing = await this.repository.getListing(
+        text(input.listingId, "Listing ID"),
+      )
+      requireOwner(existing, user)
+      if (!existing.moderation)
+        throw new HttpError(
+          409,
+          "This listing changed. Reload it before submitting your changes.",
+        )
+    }
+    const photos = await this.validatePhotos(
+      input.photos,
+      user,
+      existing?.photos,
+    )
+    return this.checkPhotoDetails({ ...identity, photos })
+  }
+
+  async checkSubmissionPhotos(vehicle) {
+    const result = await this.checkPhotoDetails(vehicle)
+    if (result.status === "mismatch")
+      throw new HttpError(
+        422,
+        "A reference photo conflicts with the car details. Correct the details or replace the photo.",
+      )
+    return result
+  }
+
+  async estimateListingPrice(vehicle) {
+    try {
+      return await this.estimatePrice(vehicle)
+    } catch (error) {
+      if (error.status !== 503) throw error
+      // Sellers may still publish at their own prices during a model outage.
+      return {
+        status: "unavailable",
+        estimatedPrice: null,
+        currency: "MYR",
+        source: "unavailable",
+        reasons: [
+          "The price estimation service is unavailable. Please try again.",
+        ],
+      }
+    }
   }
 
   async create(input, user) {
@@ -129,15 +202,7 @@ export class ListingService {
   async prepare(input, user, existing) {
     requireRole(user, "seller")
     requireMarketplaceAccess(user)
-    if (!input || typeof input !== "object" || Array.isArray(input))
-      invalid("Provide listing details.")
-    const brand = text(input.brand, "Brand"),
-      model = text(input.model, "Model")
-    if (
-      !Object.hasOwn(VEHICLE_MODELS, brand) ||
-      !VEHICLE_MODELS[brand].includes(model)
-    )
-      invalid("Choose a supported brand and model.")
+    const { brand, model, colour } = vehicleIdentity(input)
     if (
       !Number.isInteger(input.year) ||
       input.year < 1980 ||
@@ -197,9 +262,9 @@ export class ListingService {
       )
     // Recompute from validated vehicle details. Browser-supplied predictions and
     // legacy aiLow/aiHigh fields never become trusted model output.
-    let priceEstimate
-    try {
-      priceEstimate = await this.estimatePrice({
+    const [photoCheck, priceEstimate] = await Promise.all([
+      this.checkSubmissionPhotos({ brand, model, colour, photos }),
+      this.estimateListingPrice({
         brand,
         model,
         year: input.year,
@@ -212,20 +277,8 @@ export class ListingService {
         location: input.location,
         condition: input.condition,
         accidentFree: input.accidentFree,
-      })
-    } catch (error) {
-      if (error.status !== 503) throw error
-      // Sellers may still publish at their own prices during a model outage.
-      priceEstimate = {
-        status: "unavailable",
-        estimatedPrice: null,
-        currency: "MYR",
-        source: "unavailable",
-        reasons: [
-          "The price estimation service is unavailable. Please try again.",
-        ],
-      }
-    }
+      }),
+    ])
     return {
       id: `${model.toLowerCase().replace(/[^a-z0-9-]/g, "-")}-${randomUUID()}`,
       brand,
@@ -245,7 +298,7 @@ export class ListingService {
       transmission: input.transmission,
       fuel: input.fuel,
       location: text(input.location, "Location"),
-      colour: text(input.colour, "Colour"),
+      colour,
       owners: 1,
       seller: user.id,
       managedBy: user.id,
@@ -266,6 +319,7 @@ export class ListingService {
         reviewedAt: null,
         reviewedBy: null,
         reason: "",
+        photoCheck,
       },
       endsIn: input.endsIn,
       endsAt: null,
@@ -315,6 +369,7 @@ export class ListingService {
       invalid("The listing update contains unsupported fields.")
     const listing = await this.repository.getListing(id)
     requireOwner(listing, user)
+    requireMarketplaceAccess(user)
     if (
       listing.moderation &&
       ["endsAt", "status", "currentBid"].some((key) => key in input)
@@ -355,6 +410,22 @@ export class ListingService {
       amount(patch.currentBid, "Closing price", listing.startBid)
     }
     if (patch.status === "sold") patch.endsAt = Date.now()
-    return this.repository.updateListing(id, patch, user)
+    let photoReview
+    if (listing.moderation && "photos" in patch) {
+      const changed =
+        JSON.stringify(patch.photos) !== JSON.stringify(listing.photos)
+      photoReview = {
+        revision: listing.moderation.revision,
+        photoCheck: changed
+          ? await this.checkSubmissionPhotos({
+              brand: listing.brand,
+              model: listing.model,
+              colour: listing.colour,
+              photos: patch.photos,
+            })
+          : listing.moderation.photoCheck,
+      }
+    }
+    return this.repository.updateListing(id, patch, user, photoReview)
   }
 }

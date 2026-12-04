@@ -1,10 +1,6 @@
-import AdminListingReviews from "./AdminListingReviews.jsx"
-import { useAdminAccounts } from "./AdminUsers.jsx"
 import { Link } from "react-router"
-import { Users, Gavel, TrendingUp, ShieldAlert, Download } from "lucide-react"
+import { Download, Gavel, ShieldAlert, TrendingUp, Users } from "lucide-react"
 import {
-  Area,
-  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -14,6 +10,8 @@ import {
   YAxis,
 } from "recharts"
 import { useApp } from "../hooks/useApp.js"
+import { useI18n } from "../i18n/LanguageProvider.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import {
   Card,
   Countdown,
@@ -23,238 +21,283 @@ import {
   btn,
   cx,
 } from "../components/ui.jsx"
-import { bidsPerDay, img, rm } from "../data/demo.js"
-export { default as AdminUsers } from "./AdminUsers.jsx"
+import { img } from "../data/demo.js"
+import { auctionReportUrl } from "../services/api.js"
+
+const auctionStatuses = {
+  live: "Live",
+  ended: "Ended",
+  reserve_not_met: "Reserve not met",
+  reserved: "Reserved",
+  sold: "Sold",
+}
+const reviewQueues = [
+  ["moderation", "Moderation", "/admin/moderation"],
+  ["sellerApplications", "Seller applications", "/admin/seller-applications"],
+  ["messageReports", "Message reports", "/admin/message-reports"],
+  ["inspectionDisputes", "Inspection disputes", "/admin/inspection-disputes"],
+]
+
+function ReportStatus() {
+  const { adminReport, listingsError, refreshAccount } = useApp()
+  const { t } = useI18n()
+  if (listingsError)
+    return (
+      <Card className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p role="status" className="text-sm">
+          {t(
+            adminReport
+              ? "Showing the last saved report view. Refresh failed."
+              : "Could not load the admin report.",
+          )}
+        </p>
+        <button
+          type="button"
+          className={cx(btn.ghost, btn.sm)}
+          onClick={() => void refreshAccount().catch(() => {})}
+        >
+          {t("Retry")}
+        </button>
+      </Card>
+    )
+  if (adminReport) return null
+  return (
+    <p className="text-sm text-slate2" role="status">
+      {t("Loading admin report…")}
+    </p>
+  )
+}
+
+function DailyChart({ title, days, measure, color }) {
+  const { t, locale } = useI18n()
+  const formatter = new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    timeZone: "Asia/Kuala_Lumpur",
+  })
+  const chartData = days.map((day) => ({
+    ...day,
+    label: formatter.format(new Date(day.date + "T00:00:00+08:00")),
+  }))
+  return (
+    <Card>
+      <h2 className="font-bold">{t(title)}</h2>
+      <div className="mt-4 h-64">
+        <ResponsiveContainer>
+          <BarChart data={chartData} aria-label={t(title)}>
+            <CartesianGrid stroke="#e3e8f1" vertical={false} />
+            <XAxis
+              dataKey="label"
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 12, fill: "#5a6785" }}
+            />
+            <YAxis
+              allowDecimals={false}
+              domain={[0, "dataMax + 1"]}
+              axisLine={false}
+              tickLine={false}
+              tick={{ fontSize: 12, fill: "#5a6785" }}
+              width={44}
+            />
+            <Tooltip cursor={{ fill: "#eef3fc" }} />
+            <Bar
+              dataKey={measure}
+              name={t(measure === "bids" ? "Customer bids" : "New accounts")}
+              fill={color}
+              radius={[6, 6, 0, 0]}
+              isAnimationActive={false}
+            />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+    </Card>
+  )
+}
 
 export function AdminDashboard() {
-  const { cars, soldIds } = useApp()
-  const { data } = useAdminAccounts()
-  const pending = cars.filter((car) => car.status === "pending_review").length
-  const live = cars.filter(
-    (c) => c.status === "live" && !soldIds.includes(c.id),
-  ).length
-  const tip = { borderRadius: 12, border: "1px solid #e3e8f1", fontSize: 13 }
+  const { adminReport } = useApp()
+  const { locale } = useI18n()
+  const formatCount = (value) => value.toLocaleString(locale)
   return (
     <Page wide>
-      <Title title="Platform overview" sub="Last 7 days · Malaysia" />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Stat
-          label="Total users"
-          value={data ? data.users.length.toLocaleString() : "—"}
-          icon={<Users size={18} />}
-        />
-        <Stat
-          label="Active auctions"
-          value={live}
-          sub="Published live auctions"
-          icon={<Gavel size={18} />}
-          tone="hot"
-        />
-        <Stat
-          label="Bids today"
-          value="765"
-          sub="+12% vs yesterday"
-          icon={<TrendingUp size={18} />}
-          tone="fair"
-        />
-        <Stat
-          label="Pending review"
-          value={pending}
-          sub="Listings awaiting a decision"
-          icon={<ShieldAlert size={18} />}
-          tone="hot"
-        />
-      </div>
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card>
-          <h2 className="font-bold">Bids per day</h2>
-          <div className="mt-4 h-72">
-            <ResponsiveContainer>
-              <AreaChart data={bidsPerDay}>
-                <defs>
-                  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#123a8f" stopOpacity={0.3} />
-                    <stop offset="100%" stopColor="#123a8f" stopOpacity={0} />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid stroke="#e3e8f1" vertical={false} />
-                <XAxis
-                  dataKey="d"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "#5a6785" }}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "#5a6785" }}
-                  width={36}
-                />
-                <Tooltip contentStyle={tip} />
-                <Area
-                  dataKey="bids"
-                  stroke="#123a8f"
-                  strokeWidth={2.5}
-                  fill="url(#g)"
-                />
-              </AreaChart>
-            </ResponsiveContainer>
+      <Title title="Platform overview" sub="Last 7 days · Malaysia time" />
+      <ReportStatus />
+      {adminReport && (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <Stat
+              label="Total users"
+              value={formatCount(adminReport.totals.users)}
+              icon={<Users size={18} />}
+            />
+            <Stat
+              label="Active auctions"
+              value={formatCount(adminReport.totals.activeAuctions)}
+              icon={<Gavel size={18} />}
+              tone="hot"
+            />
+            <Stat
+              label="Bids today"
+              value={formatCount(adminReport.totals.bidsToday)}
+              icon={<TrendingUp size={18} />}
+              tone="fair"
+            />
+            <Stat
+              label="Pending review"
+              value={formatCount(adminReport.queues.moderation)}
+              icon={<ShieldAlert size={18} />}
+              tone="hot"
+            />
           </div>
-        </Card>
-        <Card>
-          <h2 className="font-bold">New users per day</h2>
-          <div className="mt-4 h-72">
-            <ResponsiveContainer>
-              <BarChart data={bidsPerDay}>
-                <CartesianGrid stroke="#e3e8f1" vertical={false} />
-                <XAxis
-                  dataKey="d"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "#5a6785" }}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fontSize: 12, fill: "#5a6785" }}
-                  width={36}
-                />
-                <Tooltip contentStyle={tip} cursor={{ fill: "#eef3fc" }} />
-                <Bar dataKey="users" fill="#12935a" radius={[8, 8, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <DailyChart
+              title="Customer bids per day"
+              measure="bids"
+              color="#123a8f"
+              days={adminReport.days}
+            />
+            <DailyChart
+              title="New accounts per day"
+              measure="users"
+              color="#12935a"
+              days={adminReport.days}
+            />
           </div>
-        </Card>
-      </div>
-      <Card className="mt-6 flex flex-wrap items-center justify-between gap-4 !border-hot/30 !bg-hot-50">
-        <div>
-          <p className="font-bold text-hot">
-            {pending} listings need moderation
-          </p>
-          <p className="text-sm text-ink/70">
-            Review submitted car details, photos and prices before publishing.
-          </p>
-        </div>
-        <Link to="/admin/moderation" className={btn.primary}>
-          Open moderation queue
-        </Link>
-      </Card>
+        </>
+      )}
     </Page>
   )
 }
-export function AdminModeration() {
-  return <AdminListingReviews />
-}
+
 export function AdminAuctions() {
-  const { cars, rooms, soldIds, flash } = useApp()
-  const reports = [
-    [
-      "Shill-bidding suspicion",
-      "Proton X50 · bidders azlan.m / wei.jie",
-      "Open",
-    ],
-    [
-      "Seller unresponsive after sale",
-      "Toyota Vios 2019 · Farah Zainal",
-      "Investigating",
-    ],
-    ["Misleading mileage", "Honda City 2020 · KL Prime Motors", "Resolved"],
-  ]
+  const { adminReport } = useApp()
+  const { t, locale } = useI18n()
+  const formatPrice = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency: "MYR",
+    maximumFractionDigits: 0,
+  })
   return (
     <Page wide>
       <Title
         title="Auction monitoring & reports"
-        sub="Real-time view of auctions across the platform."
+        sub="Published auctions and open review queues."
         right={
-          <button
-            onClick={() => flash("Report exported (CSV)")}
-            className={btn.ghost}
-          >
-            <Download size={16} />
-            Export report
-          </button>
+          adminReport && (
+            <a href={auctionReportUrl} download className={btn.ghost}>
+              <Download size={16} aria-hidden="true" />
+              {t("Export report (CSV)")}
+            </a>
+          )
         }
       />
-      <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-        <table className="w-full min-w-[760px] text-left text-sm">
-          <thead className="bg-canvas text-xs uppercase text-slate2">
-            <tr>
-              <th className="p-4">Car</th>
-              <th>Current bid</th>
-              <th>Bids</th>
-              <th>Time left</th>
-              <th>Health</th>
-            </tr>
-          </thead>
-          <tbody>
-            {cars
-              .filter(
-                (car) => !["pending_review", "rejected"].includes(car.status),
-              )
-              .map((c) => {
-                const r = rooms[c.id]
-                const cur = r.bids.at(-1).amount
-                const hot = c.bids > 35
-                return (
-                  <tr key={c.id} className="border-t border-line">
-                    <td className="p-4">
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={img(c.photos[0], 120, 90)}
-                          className="h-10 w-14 rounded-lg object-cover"
-                          alt=""
-                        />
-                        <span className="font-semibold">
-                          {c.year} {c.brand} {c.model}
-                        </span>
-                      </div>
-                    </td>
-                    <td className="font-bold tabular-nums">{rm(cur)}</td>
-                    <td>{c.bids}</td>
-                    <td>
-                      {soldIds.includes(c.id) || r.ended ? (
-                        <span className="text-slate2">Closed</span>
-                      ) : (
-                        <Countdown endsAt={r.endsAt} />
-                      )}
-                    </td>
-                    <td>
-                      <span
-                        className={cx(
-                          "rounded-full px-2.5 py-1 text-xs font-bold",
-                          hot ? "bg-hot-50 text-hot" : "bg-fair-50 text-fair",
-                        )}
-                      >
-                        {hot ? "Heavy bidding" : "Normal"}
-                      </span>
-                    </td>
-                  </tr>
-                )
-              })}
-          </tbody>
-        </table>
-      </div>
-      <h2 className="mb-3 mt-10 text-lg font-bold">User reports</h2>
-      <div className="grid gap-3 md:grid-cols-3">
-        {reports.map(([t, d, s]) => (
-          <Card key={t} className="!p-5">
-            <span
-              className={cx(
-                "rounded-full px-2.5 py-1 text-xs font-bold",
-                s === "Open"
-                  ? "bg-danger-50 text-danger"
-                  : s === "Resolved"
-                    ? "bg-fair-50 text-fair"
-                    : "bg-hot-50 text-hot",
-              )}
+      <ReportStatus />
+      {adminReport && (
+        <>
+          {adminReport.auctions.length === 0 ? (
+            <Card>{t("No published auctions yet.")}</Card>
+          ) : (
+            <PaginatedList
+              items={adminReport.auctions}
+              label={t("Published auctions pages")}
             >
-              {s}
-            </span>
-            <p className="mt-3 font-bold">{t}</p>
-            <p className="mt-1 text-sm text-slate2">{d}</p>
-          </Card>
-        ))}
-      </div>
+              {(pageAuctions) => (
+                <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                  <table className="w-full min-w-[760px] text-left text-sm">
+                    <caption className="sr-only">
+                      {t("Published auctions")}
+                    </caption>
+                    <thead className="bg-canvas text-xs uppercase text-slate2">
+                      <tr>
+                        <th scope="col" className="p-4">
+                          {t("Car")}
+                        </th>
+                        <th scope="col" className="p-4">
+                          {t("Asking price")}
+                        </th>
+                        <th scope="col" className="p-4">
+                          {t("Highest customer bid / opening price")}
+                        </th>
+                        <th scope="col" className="p-4">
+                          {t("Customer bids")}
+                        </th>
+                        <th scope="col" className="p-4">
+                          {t("Auction status")}
+                        </th>
+                        <th scope="col" className="p-4">
+                          {t("Time left")}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pageAuctions.map((auction) => (
+                        <tr key={auction.id} className="border-t border-line">
+                          <th scope="row" className="p-4 font-semibold">
+                            <div className="flex items-center gap-3">
+                              {auction.coverPhoto && (
+                                <img
+                                  src={img(auction.coverPhoto, 120, 90)}
+                                  alt=""
+                                  loading="lazy"
+                                  className="h-10 w-14 shrink-0 rounded-lg object-cover"
+                                />
+                              )}
+                              <div>
+                                {auction.year} {auction.brand} {auction.model}
+                                {auction.variant && (
+                                  <span className="block text-xs font-normal text-slate2">
+                                    {auction.variant}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </th>
+                          <td className="p-4 tabular-nums">
+                            {formatPrice.format(auction.askingPrice)}
+                          </td>
+                          <td className="p-4 font-bold tabular-nums">
+                            {formatPrice.format(auction.bidPrice)}
+                          </td>
+                          <td className="p-4 tabular-nums">
+                            {auction.bidCount.toLocaleString(locale)}
+                          </td>
+                          <td className="p-4">
+                            {t(auctionStatuses[auction.status] ?? "Ended")}
+                          </td>
+                          <td className="p-4">
+                            {auction.status === "live" &&
+                            auction.endsAt != null ? (
+                              <Countdown endsAt={auction.endsAt} />
+                            ) : (
+                              "—"
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </PaginatedList>
+          )}
+          <h2 className="mb-3 mt-8 text-lg font-bold">{t("Review queues")}</h2>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {reviewQueues.map(([key, label, to]) => (
+              <Link
+                key={key}
+                to={to}
+                className="flex items-center justify-between gap-3 rounded-2xl border border-line bg-white p-5 font-semibold hover:border-navy focus-visible:outline-2 focus-visible:outline-navy"
+              >
+                {t(label)}
+                <span className="rounded-full bg-navy-50 px-3 py-1 text-sm tabular-nums text-navy">
+                  {adminReport.queues[key].toLocaleString(locale)}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
     </Page>
   )
 }

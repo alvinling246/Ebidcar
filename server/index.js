@@ -30,6 +30,10 @@ const { httpServer, io } = createEbidcarServer({
   deadlineIntervalMs: AUCTION_DEADLINE_INTERVAL_MS,
   estimatePrice: createPriceEstimator(config.pricing),
   paymentConfig: config.payments,
+  accountEmail: config.accountEmail,
+  accountSms: config.accountSms,
+  photoVision: config.photoVision,
+  marketReferenceFeed: config.marketReferenceFeed,
   staticDirectory: fileURLToPath(new URL("../dist/", import.meta.url)),
   repository,
 })

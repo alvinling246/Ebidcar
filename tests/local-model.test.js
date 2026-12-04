@@ -98,6 +98,18 @@ test("model output validation refuses malformed prices, provenance, statuses, an
   assert.deepEqual(refusal.reasons, ["No model training records."])
 })
 
+test("the bridge permits synthetic provenance only in demo mode", async () => {
+  const demoPoint = { ...point, source: "synthetic_demo" }
+  const runner = createLocalModelRunner(
+    fakeSpawn((child) => respond(child, demoPoint)),
+  )
+  await assert.rejects(runner(vehicle), { status: 503 })
+  const result = await runner({ ...vehicle, allow_synthetic_demo: true })
+  assert.equal(result.source, "synthetic_demo")
+  assert.equal(result.estimatedPrice, 43000)
+  assert.equal("low" in result, false)
+})
+
 test("failed processes, malformed JSON and stderr never expose private process errors", async () => {
   const cases = [
     (child) => {
@@ -185,6 +197,9 @@ const hasLocalModel =
       process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
     ),
   )
+const hasDemoModel =
+  hasLocalModel &&
+  existsSync(path.join(root, "ml/models/synthetic_price_model.joblib"))
 test(
   "the trusted trained bundle supplies a point prediction and preserves coverage refusals",
   { skip: !hasLocalModel, timeout: 25000 },
@@ -208,5 +223,53 @@ test(
     assert.equal(unsupported.estimatedPrice, null)
     assert.ok(unsupported.reasons.length)
     assert.equal("low" in unsupported, false)
+
+    const saga = await estimate({
+      ...vehicle,
+      brand: "Proton",
+      model: "Saga",
+      year: 2020,
+      mileage: 80000,
+      engineLitres: 1.3,
+      transmission: "Auto",
+      state: "Selangor",
+    })
+    assert.equal(saga.status, "insufficient_data")
+    assert.equal(saga.estimatedPrice, null)
+    assert.ok(
+      saga.reasons.some((reason) =>
+        reason.includes("4 development-training listings"),
+      ),
+    )
+    assert.ok(saga.reasons.some((reason) => reason.includes("2013–2019")))
+  },
+)
+
+test(
+  "the demo provider preserves supported historical predictions and covers a 2020 Saga separately",
+  { skip: !hasDemoModel, timeout: 30000 },
+  async () => {
+    const estimate = createPriceEstimator({ provider: "ml-demo" })
+    const historical = await estimate(vehicle)
+    assert.equal(historical.source, "historical_listing_experiment")
+    const saga = {
+      ...vehicle,
+      brand: "Proton",
+      model: "Saga",
+      year: 2020,
+      engineLitres: 1.3,
+      fuel: "Petrol",
+      state: "Sarawak",
+    }
+    const result = await estimate(saga)
+    assert.equal(result.source, "synthetic_demo")
+    assert.equal(result.status, "experimental")
+    assert.ok(result.estimatedPrice > 0)
+    assert.equal("start" in result, false)
+    for (const unsupported of [{ fuel: "Hybrid" }, { mileage: 350000 }]) {
+      const refused = await estimate({ ...saga, ...unsupported })
+      assert.equal(refused.status, "insufficient_data")
+      assert.equal(refused.estimatedPrice, null)
+    }
   },
 )

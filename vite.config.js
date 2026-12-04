@@ -6,6 +6,16 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "")
   const apiTarget = `http://127.0.0.1:${process.env.API_PORT || env.API_PORT || 3001}`
+  const serverOptions = {
+    host: "0.0.0.0",
+    port: Number(process.env.PORT || env.PORT || 8443),
+    strictPort: true,
+    proxy: {
+      "/api": { target: apiTarget },
+      "/uploads": { target: apiTarget },
+      "/socket.io": { target: apiTarget, ws: true },
+    },
+  }
 
   return {
     plugins: [react(), tailwindcss()],
@@ -13,24 +23,21 @@ export default defineConfig(({ mode }) => {
       alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
     },
     server: {
-      host: "0.0.0.0",
-      port: Number(process.env.PORT || env.PORT || 8443),
-      strictPort: true,
-      proxy: {
-        "/api": { target: apiTarget },
-        "/uploads": { target: apiTarget },
-        "/socket.io": { target: apiTarget, ws: true },
+      ...serverOptions,
+      fs: {
+        deny: [
+          ".env",
+          ".env.*",
+          "*.{crt,pem,key,p12,pfx,cer,der}",
+          ".npmrc",
+          ".yarnrc.yml",
+          "**/.git/**",
+          "**/account-mail-outbox/**",
+          "**/marketplace.json",
+          "**/marketplace.v1.backup.json",
+        ],
       },
     },
-    preview: {
-      host: "0.0.0.0",
-      port: Number(process.env.PORT || env.PORT || 8443),
-      strictPort: true,
-      proxy: {
-        "/api": { target: apiTarget },
-        "/uploads": { target: apiTarget },
-        "/socket.io": { target: apiTarget, ws: true },
-      },
-    },
+    preview: serverOptions,
   }
 })

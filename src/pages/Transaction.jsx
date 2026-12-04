@@ -1,4 +1,3 @@
-import { getSeller } from "../data/demo.js"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { Link, useParams, useNavigate, useSearchParams } from "react-router"
 import {
@@ -25,7 +24,7 @@ import {
   InspectionControls,
   RefundSummary,
 } from "../components/InspectionControls.jsx"
-import { img, rm, sellers, txFee } from "../data/demo.js"
+import { getSeller, img, rm, txFee } from "../data/demo.js"
 const STEPS = [
   [
     "Auction completed",
@@ -521,9 +520,7 @@ export default function Transaction() {
               unlocked ? (
                 <div className="pop mt-3 space-y-3">
                   <p className="text-xs text-slate2">
-                    {tr(
-                      "These are sample contact numbers. Phone verification is not connected yet.",
-                    )}
+                    {tr("These are sample contact numbers for this demo.")}
                   </p>
                   <p className="flex gap-2 rounded-xl bg-fair-50 px-3.5 py-2.5 text-sm text-fair">
                     <ShieldCheck size={16} className="mt-0.5 shrink-0" />

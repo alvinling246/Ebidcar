@@ -1,9 +1,7 @@
 import { PriceEstimate } from "../components/PriceEstimate.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import { RefundHistory } from "../components/InspectionControls.jsx"
 import { isPublishedListing } from "../../shared/listingReviews.js"
-import { AccountSecurity } from "../components/AccountSecurity.jsx"
-import { SellerAccess } from "../components/SellerAccess.jsx"
-import { getSeller } from "../data/demo.js"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { Link, useNavigate } from "react-router"
 import {
@@ -35,7 +33,7 @@ import {
   Stat,
   DepositTimer,
 } from "../components/ui.jsx"
-import { img, km, rm, sellers } from "../data/demo.js"
+import { getSeller, img, km, rm } from "../data/demo.js"
 export function Compare() {
   const { t: tr } = useI18n()
 
@@ -190,11 +188,15 @@ export function Favourites() {
       />
       {tr(
         list.length ? (
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {list.map((c) => (
-              <CarCard key={c.id} car={c} />
-            ))}
-          </div>
+          <PaginatedList items={list} label={tr("Saved cars pages")}>
+            {(pageItems) => (
+              <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+                {pageItems.map((c) => (
+                  <CarCard key={c.id} car={c} />
+                ))}
+              </div>
+            )}
+          </PaginatedList>
         ) : (
           <Card className="py-16 text-center">
             <Heart className="mx-auto text-slate2" />
@@ -257,65 +259,73 @@ export function Notifications() {
       />
       {tr(
         list.length ? (
-          <div className="space-y-3">
-            {tr(
-              list.map((n) => {
-                const [c, I, l] =
-                  meta[n.audience === "account" ? "account" : n.type]
-                return (
-                  <button
-                    key={n.id}
-                    onClick={() => {
-                      void markNotificationsRead(n.id).catch(() => {})
-                      nav(
-                        n.to ??
-                          (aud === "seller"
-                            ? `/seller/manage/${n.carId}`
-                            : `/auction/${n.carId}`),
-                      )
-                    }}
-                    className={cx(
-                      "flex w-full items-center gap-4 rounded-2xl border bg-white p-4 text-left hover:border-navy sm:p-5",
-                      n.read ? "border-line" : "border-navy/30 shadow-sm",
-                      !n.read && n.type === "outbid" && "pop",
-                    )}
-                  >
-                    <span
-                      className={cx(
-                        "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
-                        c,
-                      )}
-                    >
-                      <I size={22} />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p
+          <PaginatedList
+            key={aud}
+            items={list}
+            label={tr("Notifications pages")}
+          >
+            {(pageItems) => (
+              <div className="space-y-3">
+                {tr(
+                  pageItems.map((n) => {
+                    const [c, I, l] =
+                      meta[n.audience === "account" ? "account" : n.type]
+                    return (
+                      <button
+                        key={n.id}
+                        onClick={() => {
+                          void markNotificationsRead(n.id).catch(() => {})
+                          nav(
+                            n.to ??
+                              (aud === "seller"
+                                ? `/seller/manage/${n.carId}`
+                                : `/auction/${n.carId}`),
+                          )
+                        }}
                         className={cx(
-                          "text-[15px]",
-                          !n.read && "font-semibold",
+                          "flex w-full items-center gap-4 rounded-2xl border bg-white p-4 text-left hover:border-navy sm:p-5",
+                          n.read ? "border-line" : "border-navy/30 shadow-sm",
+                          !n.read && n.type === "outbid" && "pop",
                         )}
                       >
-                        {tr(n.text)}
-                      </p>
-                      {n.audience === "account" && n.detail && (
-                        <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate2">
-                          {n.detail}
-                        </p>
-                      )}
-                      <p className="mt-0.5 text-xs text-slate2">
-                        {tr(l)} · {tr(ago(n.at))}
-                      </p>
-                    </div>
-                    {tr(
-                      !n.read && (
-                        <span className="h-2.5 w-2.5 rounded-full bg-hot" />
-                      ),
-                    )}
-                  </button>
-                )
-              }),
+                        <span
+                          className={cx(
+                            "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                            c,
+                          )}
+                        >
+                          <I size={22} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <p
+                            className={cx(
+                              "text-[15px]",
+                              !n.read && "font-semibold",
+                            )}
+                          >
+                            {tr(n.text)}
+                          </p>
+                          {n.audience === "account" && n.detail && (
+                            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-slate2">
+                              {n.detail}
+                            </p>
+                          )}
+                          <p className="mt-0.5 text-xs text-slate2">
+                            {tr(l)} · {tr(ago(n.at))}
+                          </p>
+                        </div>
+                        {tr(
+                          !n.read && (
+                            <span className="h-2.5 w-2.5 rounded-full bg-hot" />
+                          ),
+                        )}
+                      </button>
+                    )
+                  }),
+                )}
+              </div>
             )}
-          </div>
+          </PaginatedList>
         ) : (
           <Card className="py-16 text-center text-slate2">
             <Bell className="mx-auto mb-3" />
@@ -331,7 +341,6 @@ export function Profile() {
 
   const {
     role,
-    user,
     favs,
     mine,
     cars,
@@ -359,6 +368,7 @@ export function Profile() {
   const history = allBids
     .filter(({ room }) => room.ended)
     .map(({ car, amt, room }) => ({
+      id: car.id,
       car: `${car.year} ${car.brand} ${car.model} ${car.variant}`,
       amt,
       res:
@@ -369,23 +379,7 @@ export function Profile() {
     }))
   return (
     <Page>
-      <div className="flex flex-wrap items-center gap-5">
-        <span className="grid h-20 w-20 place-items-center rounded-full bg-navy text-3xl font-extrabold text-white">
-          {user?.name?.[0]?.toUpperCase()}
-        </span>
-        <div className="flex-1">
-          <h1 className="text-3xl font-extrabold tracking-tight">
-            {user?.name}
-          </h1>
-          <p className="text-slate2">
-            {user?.email} ·{tr(" ")}
-            {tr(role === "seller" ? "Seller" : "Buyer")}
-            {tr(" account")}
-          </p>
-        </div>
-      </div>
-      <AccountSecurity />
-      <SellerAccess />
+      <Title title="My bids" />
       <RefundHistory side="buyer" />
       <div className="mt-8 grid gap-4 sm:grid-cols-3">
         {tr(
@@ -477,74 +471,81 @@ export function Profile() {
                   <h2 className="mb-4 mt-10 text-xl font-bold">
                     {tr("Purchases & deposits")}
                   </h2>
-                  <div className="space-y-3">
-                    {tr(
-                      orderList.map(({ o, car }) => (
-                        <Link
-                          key={o.carId}
-                          to={
-                            o.status === "paid"
-                              ? `/transaction/${car.id}`
-                              : `/auction/${car.id}`
-                          }
-                          className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-white p-4 hover:border-navy"
-                        >
-                          <img
-                            src={img(car.photos[0], 200, 140)}
-                            alt=""
-                            className="h-16 w-24 rounded-xl object-cover"
-                          />
-                          <div className="min-w-[180px] flex-1">
-                            <p className="font-bold">
-                              {tr(car.year)} {car.brand} {car.model}
-                            </p>
-                            <p className="text-sm text-slate2">
+                  <PaginatedList
+                    items={orderList}
+                    label={tr("Purchases and deposits pages")}
+                  >
+                    {(pageItems) => (
+                      <div className="space-y-3">
+                        {tr(
+                          pageItems.map(({ o, car }) => (
+                            <Link
+                              key={o.carId}
+                              to={
+                                o.status === "paid"
+                                  ? `/transaction/${car.id}`
+                                  : `/auction/${car.id}`
+                              }
+                              className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-white p-4 hover:border-navy"
+                            >
+                              <img
+                                src={img(car.photos[0], 200, 140)}
+                                alt=""
+                                className="h-16 w-24 rounded-xl object-cover"
+                              />
+                              <div className="min-w-[180px] flex-1">
+                                <p className="font-bold">
+                                  {tr(car.year)} {car.brand} {car.model}
+                                </p>
+                                <p className="text-sm text-slate2">
+                                  {tr(
+                                    o.kind === "buynow"
+                                      ? "Buy Now reservation"
+                                      : "Won auction",
+                                  )}
+                                  {tr(" ")}
+                                  {tr("at ")}
+                                  {tr(rm(o.amount))}
+                                  {tr(" · Deposit ")}
+                                  {tr(rm(o.deposit))}
+                                </p>
+                              </div>
                               {tr(
-                                o.kind === "buynow"
-                                  ? "Buy Now reservation"
-                                  : "Won auction",
+                                o.status === "pending" && (
+                                  <span className="text-sm font-semibold text-hot">
+                                    {tr("Due in ")}
+                                    <DepositTimer dueAt={o.dueAt} />
+                                  </span>
+                                ),
                               )}
-                              {tr(" ")}
-                              {tr("at ")}
-                              {tr(rm(o.amount))}
-                              {tr(" · Deposit ")}
-                              {tr(rm(o.deposit))}
-                            </p>
-                          </div>
-                          {tr(
-                            o.status === "pending" && (
-                              <span className="text-sm font-semibold text-hot">
-                                {tr("Due in ")}
-                                <DepositTimer dueAt={o.dueAt} />
+                              <span
+                                className={cx(
+                                  "rounded-full px-3 py-1 text-xs font-bold",
+                                  o.status === "paid"
+                                    ? "bg-fair-50 text-fair"
+                                    : o.status === "pending"
+                                      ? "bg-hot-50 text-hot"
+                                      : "bg-slate-100 text-slate2",
+                                )}
+                              >
+                                {tr(
+                                  o.status === "paid"
+                                    ? o.step >= 7
+                                      ? "Completed"
+                                      : "Deposit paid"
+                                    : o.status === "pending"
+                                      ? "Pay deposit"
+                                      : o.kind === "buynow"
+                                        ? "Reservation expired"
+                                        : "Bid cancelled",
+                                )}
                               </span>
-                            ),
-                          )}
-                          <span
-                            className={cx(
-                              "rounded-full px-3 py-1 text-xs font-bold",
-                              o.status === "paid"
-                                ? "bg-fair-50 text-fair"
-                                : o.status === "pending"
-                                  ? "bg-hot-50 text-hot"
-                                  : "bg-slate-100 text-slate2",
-                            )}
-                          >
-                            {tr(
-                              o.status === "paid"
-                                ? o.step >= 7
-                                  ? "Completed"
-                                  : "Deposit paid"
-                                : o.status === "pending"
-                                  ? "Pay deposit"
-                                  : o.kind === "buynow"
-                                    ? "Reservation expired"
-                                    : "Bid cancelled",
-                            )}
-                          </span>
-                        </Link>
-                      )),
+                            </Link>
+                          )),
+                        )}
+                      </div>
                     )}
-                  </div>
+                  </PaginatedList>
                 </>
               ),
             )}
@@ -553,44 +554,50 @@ export function Profile() {
             </h2>
             {tr(
               bids.length ? (
-                <div className="space-y-3">
-                  {tr(
-                    bids.map(({ car, amt, room }) => (
-                      <Link
-                        key={car.id}
-                        to={`/auction/${car.id}`}
-                        className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 hover:border-navy"
-                      >
-                        <img
-                          src={img(car.photos[0], 200, 140)}
-                          alt=""
-                          className="h-16 w-24 rounded-xl object-cover"
-                        />
-                        <div className="flex-1">
-                          <p className="font-bold">
-                            {tr(car.year)} {car.brand} {car.model}
-                          </p>
-                          <p className="text-sm text-slate2">
-                            {tr("Your bid ")}
-                            {tr(rm(amt))}
-                            {tr(" · Top ")}
-                            {tr(rm(room.bids.at(-1).amount))}
-                          </p>
-                        </div>
-                        <span
-                          className={cx(
-                            "rounded-full px-3 py-1 text-xs font-bold",
-                            room.highBidder === ME
-                              ? "bg-fair-50 text-fair"
-                              : "bg-danger-50 text-danger",
-                          )}
-                        >
-                          {tr(room.highBidder === ME ? "Leading" : "Outbid")}
-                        </span>
-                      </Link>
-                    )),
+                <PaginatedList items={bids} label={tr("Active bids pages")}>
+                  {(pageItems) => (
+                    <div className="space-y-3">
+                      {tr(
+                        pageItems.map(({ car, amt, room }) => (
+                          <Link
+                            key={car.id}
+                            to={`/auction/${car.id}`}
+                            className="flex items-center gap-4 rounded-2xl border border-line bg-white p-4 hover:border-navy"
+                          >
+                            <img
+                              src={img(car.photos[0], 200, 140)}
+                              alt=""
+                              className="h-16 w-24 rounded-xl object-cover"
+                            />
+                            <div className="flex-1">
+                              <p className="font-bold">
+                                {tr(car.year)} {car.brand} {car.model}
+                              </p>
+                              <p className="text-sm text-slate2">
+                                {tr("Your bid ")}
+                                {tr(rm(amt))}
+                                {tr(" · Top ")}
+                                {tr(rm(room.bids.at(-1).amount))}
+                              </p>
+                            </div>
+                            <span
+                              className={cx(
+                                "rounded-full px-3 py-1 text-xs font-bold",
+                                room.highBidder === ME
+                                  ? "bg-fair-50 text-fair"
+                                  : "bg-danger-50 text-danger",
+                              )}
+                            >
+                              {tr(
+                                room.highBidder === ME ? "Leading" : "Outbid",
+                              )}
+                            </span>
+                          </Link>
+                        )),
+                      )}
+                    </div>
                   )}
-                </div>
+                </PaginatedList>
               ) : (
                 <Card className="text-slate2">
                   {tr("You haven't placed any bids in this session.")}
@@ -604,43 +611,47 @@ export function Profile() {
             <h2 className="mb-4 mt-10 text-xl font-bold">
               {tr("Bidding history")}
             </h2>
-            <Card className="!p-0 overflow-hidden">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-canvas text-xs uppercase text-slate2">
-                  <tr>
-                    <th className="p-4">{tr("Car")}</th>
-                    <th>{tr("Your bid")}</th>
-                    <th>{tr("Result")}</th>
-                    <th className="hidden sm:table-cell">{tr("Date")}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {tr(
-                    history.map((h) => (
-                      <tr key={h.car} className="border-t border-line">
-                        <td className="p-4 font-semibold">{h.car}</td>
-                        <td className="tabular-nums">{tr(rm(h.amt))}</td>
-                        <td>
-                          <span
-                            className={cx(
-                              "rounded-full px-2.5 py-1 text-xs font-bold",
-                              h.res === "Won"
-                                ? "bg-fair-50 text-fair"
-                                : "bg-slate-100 text-slate2",
-                            )}
-                          >
-                            {tr(h.res)}
-                          </span>
-                        </td>
-                        <td className="hidden text-slate2 sm:table-cell">
-                          {tr(h.date)}
-                        </td>
+            <PaginatedList items={history} label={tr("Bidding history pages")}>
+              {(pageItems) => (
+                <Card className="!p-0 overflow-hidden">
+                  <table className="w-full text-left text-sm">
+                    <thead className="bg-canvas text-xs uppercase text-slate2">
+                      <tr>
+                        <th className="p-4">{tr("Car")}</th>
+                        <th>{tr("Your bid")}</th>
+                        <th>{tr("Result")}</th>
+                        <th className="hidden sm:table-cell">{tr("Date")}</th>
                       </tr>
-                    )),
-                  )}
-                </tbody>
-              </table>
-            </Card>
+                    </thead>
+                    <tbody>
+                      {tr(
+                        pageItems.map((h) => (
+                          <tr key={h.id} className="border-t border-line">
+                            <td className="p-4 font-semibold">{h.car}</td>
+                            <td className="tabular-nums">{tr(rm(h.amt))}</td>
+                            <td>
+                              <span
+                                className={cx(
+                                  "rounded-full px-2.5 py-1 text-xs font-bold",
+                                  h.res === "Won"
+                                    ? "bg-fair-50 text-fair"
+                                    : "bg-slate-100 text-slate2",
+                                )}
+                              >
+                                {tr(h.res)}
+                              </span>
+                            </td>
+                            <td className="hidden text-slate2 sm:table-cell">
+                              {tr(h.date)}
+                            </td>
+                          </tr>
+                        )),
+                      )}
+                    </tbody>
+                  </table>
+                </Card>
+              )}
+            </PaginatedList>
           </>
         ),
       )}

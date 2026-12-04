@@ -1,10 +1,10 @@
 # Other website price comparisons
 
-The comparison feature uses dated reference listings for the current local testing phase. It does not scrape websites, call a live marketplace API, or change Ebidcar listing prices. No MySQL connection or API key is required.
+The comparison feature uses dated reference listings. It can also read an authorized feed configured by the server operator. The comparison uses recorded asking prices and leaves Ebidcar asking prices under the seller’s control.
 
 ## Where to use it
 
-- On **Vehicle details**, buyers see **Compare other website prices** below the AI price estimate. On **Live auction**, the comparison appears below the bidding panel. The Ebidcar row and the comparison calculations use the asking price saved on the listing. Four horizontal bars show Ebidcar and the three source prices, with dates and status notes. On phones the pricing sidebar appears above the gallery. Expand **View comparison details, dates and filters** for full records, median and filters. Prices load automatically.
+- On **Vehicle details**, buyers see **Compare other website prices** below the AI price estimate. On **Live auction**, the comparison appears below the bidding panel. The Ebidcar row and the comparison calculations use the asking price saved on the listing. Four horizontal bars show Ebidcar and the three source prices, with dates and status notes. On phones the pricing sidebar appears above the gallery. Prices load on open with a loading indicator. Expand **View comparison details, dates and filters** for full records, median and filters. **Check similar cars** is available when the default filters return no result.
 - Sellers: **Create listing → Pricing**, after entering car details, and **Manage listing**. Draft asking/Buy Now prices update the difference immediately without saving a listing or changing the price automatically.
 - Choose the Ebidcar price to compare: asking price, eligible Buy Now price, or current/opening bid. Bids can rise and are not fixed purchase quotes.
 - Every source card links to a search on Mudah.my, Carlist.my, or Carro. Each stored listing has its own direct link, recorded date, mileage/range, status and fee notes where recorded.
@@ -71,9 +71,17 @@ npm.cmd run market:import -- "C:\path\to\references.json"
 
 The importer validates all rows before writing, merges by source/listing ID, and saves to **`data/local/market-references.json`**, or the selected `LOCAL_DATA_DIRECTORY`. A version 1 object with a `listings` array is also accepted. Existing IDs are updated only with an equal/newer observation timestamp. Tracking URL variants cannot create duplicate records. Imports require HTTPS individual-listing links from the selected marketplace, positive whole-RM asking prices, MYR currency, valid mileage/date fields, and explicit availability. Monthly-payment records and future/invalid dates are rejected.
 
-Run one import at a time. The complete reference file is replaced through a temporary file and atomic rename; unrelated listings, uploaded photos, bids and orders are untouched. An invalid batch or older observation leaves the existing file intact. The UI's **Reload references** reads the saved dataset again; it does not crawl source websites. No API/server restart is required after import.
+Run one import at a time. The complete reference file is replaced through a temporary file and atomic rename. An invalid batch or older observation leaves the existing file intact. Use **Reload references** to request the comparison again. A data import takes effect without an API restart.
 
 Until a local override exists, the backend uses the bundled reference records. A valid empty override stays empty. Malformed/invalid overrides return a service error and are never silently replaced by seed prices. Import storage remains independent of `marketplace.json` and does not require an auction schema migration.
+
+## Connect an authorized price feed
+
+Set `MARKET_REFERENCE_FEED_URL` in the API environment to an HTTPS endpoint permitted to supply the listing data. If the endpoint requires bearer authentication, set `MARKET_REFERENCE_FEED_API_KEY` in the same server environment. Restart the API to apply the configuration.
+
+The endpoint responds to a GET request with `{ "version": 1, "listings": [...] }` using the reference fields documented above. Each row needs its actual `recordedAt`, source listing URL, and availability. The API validates the response, keeps newer observations for duplicate listings, and matches it alongside saved references. Responses are capped at 4 MiB and 5,000 observations. The API waits up to three seconds and shares successful feed results for one minute. On failure it shows saved references and retries after at least 15 seconds. Feed results are held in memory.
+
+Marketplace feed access and permission to display prices must come from the data provider. Public listing pages serve as search links in the comparison panel. A provider with a different response format needs an adapter to this observation format.
 
 ## API and future integration
 

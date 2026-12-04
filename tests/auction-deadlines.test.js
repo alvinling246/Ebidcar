@@ -115,6 +115,7 @@ async function fixture(t, { deadlineIntervalMs = 15 } = {}) {
       await request("admin", "POST", `/admin/listing-reviews/${listing.id}`, {
         decision: "approved",
         expectedRevision: listing.moderation.revision,
+        photoDetailsConfirmed: true,
       })
     ).listing
   }

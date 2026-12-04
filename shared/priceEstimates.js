@@ -1,5 +1,6 @@
 const positive = (value) =>
   typeof value === "number" && Number.isFinite(value) && value > 0
+export const SYNTHETIC_ESTIMATE_SOURCE = "synthetic_demo"
 
 // Presentation accepts point estimates and provider ranges as different shapes.
 // Explicit missing/unsupported results never recover a legacy range accidentally.
@@ -21,7 +22,10 @@ export function normalizePriceEstimate(value) {
   const reasons = Array.isArray(value.reasons)
     ? value.reasons.filter((reason) => typeof reason === "string")
     : []
-  if (value.source === "historical_listing_experiment") {
+  if (
+    value.source === "historical_listing_experiment" ||
+    value.source === SYNTHETIC_ESTIMATE_SOURCE
+  ) {
     if (value.status === "experimental" && positive(value.estimatedPrice))
       return {
         kind: "point",
@@ -89,7 +93,10 @@ export function getPriceEstimate(car) {
 }
 
 export function estimateLabel(estimate) {
-  if (estimate.kind === "point") return "Experimental AI estimate"
+  if (estimate.kind === "point")
+    return estimate.source === SYNTHETIC_ESTIMATE_SOURCE
+      ? "Synthetic demo estimate"
+      : "Experimental AI estimate"
   if (estimate.kind === "range")
     return estimate.source === "legacy"
       ? "Sample or legacy price range"

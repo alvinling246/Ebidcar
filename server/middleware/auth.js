@@ -1,6 +1,6 @@
 import { HttpError } from "../utils/HttpError.js"
 
-export const SESSION_COOKIE = "ebidcar_session"
+const SESSION_COOKIE = "ebidcar_session"
 export function sessionCookie(token, secure = false) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${
     token ? 7 * 86400 : 0

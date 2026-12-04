@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react"
-import { useNavigate, useSearchParams } from "react-router"
-import { canSell } from "../../shared/accounts.js"
+import { Link, useNavigate, useSearchParams } from "react-router"
+import {
+  canSell,
+  isPasswordLengthValid,
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  PASSWORD_LENGTH_MESSAGE,
+} from "../../shared/accounts.js"
 import { useApp } from "../hooks/useApp.js"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
-import { BrandLogo, btn, cx } from "../components/ui.jsx"
+import { BrandLogo } from "../components/BrandLogo.jsx"
+import { btn, cx } from "../components/primitives.jsx"
 import { img } from "../data/demo.js"
 
 export default function Auth() {
@@ -27,6 +34,10 @@ export default function Auth() {
   const submit = async (event) => {
     event.preventDefault()
     if (busy) return
+    if (register && !isPasswordLengthValid(password)) {
+      setError(PASSWORD_LENGTH_MESSAGE)
+      return
+    }
     setBusy(true)
     setError("")
     try {
@@ -118,17 +129,18 @@ export default function Auth() {
                 type="password"
                 autoComplete={register ? "new-password" : "current-password"}
                 required
-                minLength={register ? 15 : undefined}
-                maxLength={128}
+                minLength={register ? MIN_PASSWORD_LENGTH : undefined}
+                maxLength={MAX_PASSWORD_LENGTH}
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
                 className={inp}
               />
             </label>
             {register && (
-              <p className="text-xs text-slate2">
-                {tr("Use a password between 15 and 128 characters.")}
-              </p>
+              <div className="space-y-1 text-xs text-slate2">
+                <p>{tr(PASSWORD_LENGTH_MESSAGE)}</p>
+                <p>{tr("Verify your email to enable password recovery.")}</p>
+              </div>
             )}
           </div>
           {error && (
@@ -145,6 +157,21 @@ export default function Auth() {
           >
             {tr(busy ? "Please wait…" : register ? "Create account" : "Log in")}
           </button>
+          {!register && (
+            <div className="mt-4 text-center text-sm">
+              <Link
+                to="/forgot-password"
+                className="font-semibold text-navy hover:underline"
+              >
+                {tr("Forgot password?")}
+              </Link>
+              {sp.get("reset") === "1" && (
+                <p className="mt-2 text-fair" role="status">
+                  {tr("Password reset. Log in with your new password.")}
+                </p>
+              )}
+            </div>
+          )}
           <p className="mt-5 text-center text-sm text-slate2">
             {tr(register ? "Already registered?" : "New to Ebidcar?")}{" "}
             <button

@@ -14,7 +14,7 @@ To recreate the Python environment or model on another computer, follow [ml/READ
 4. Enter your own asking price, starting bid, and reserve. An estimate never fills or changes these fields. Buy Now remains an explicit optional seller setting.
 5. Publish. The server recomputes the estimate from the submitted vehicle features and saves its own result. Buyer detail, auction, cards, comparison and landing screens handle point estimates and missing data safely.
 
-Unsupported vehicles show **Insufficient data** with reasons. For example, the existing model cannot cover a 2021 Myvi outside its development-year range. This does not prevent the seller from publishing with valid vehicle details, photos and their own prices. A temporary inference failure similarly saves **Estimate unavailable**, with no formula substituted as AI output.
+Unsupported vehicles show **Insufficient data** with reasons. For example, a 2020 Proton Saga falls outside the 2013–2019 training bounds and the model has four development listings against a minimum of ten. The seller can submit their own prices and review dated comparable asking prices when available. A temporary inference failure saves **Estimate unavailable**. See the [coverage audit command](../ml/README.md#audit-a-coverage-gap) for counts by model and listing year.
 
 Existing listings and galleries are preserved. Stored ranges on older listings are labelled **Sample or legacy price range**. They are not silently recalculated, relabelled as trained predictions, or used as a fallback when a new model result is unavailable. The external marketplace comparison panel remains directly below the estimate card on the vehicle detail page.
 
@@ -48,9 +48,13 @@ The unchanged coverage rule requires at least ten development listings for the m
 
 The recorded overall test MAE is RM 16,348; it is neither an error guarantee for an individual car nor a current-market accuracy measure. See the original [evaluation report](../ml/reports/report.md), coverage and segment results before making broader accuracy claims. Additional recent Malaysian observations and independent evaluation are needed for current-market use.
 
+The December 2026 asking-price spot check covers recent Perodua, Proton, Toyota and Honda listings. It records current coverage and error, compares an offline candidate, and documents verified engine-displacement inputs for the demo provider. [Malaysian asking-price validation](../ml/reports/price-validation-2026-12-03.md)
+
 ## Providers and operation
 
 `PRICE_ESTIMATION_PROVIDER=ml` is the default. Explicit `baseline` and `api` configurations remain supported. Their ranges are labelled formula/external output, and their suggested `start` field is not applied automatically to a seller's prices. API credentials remain server-side.
+
+For local FYP demonstrations, the opt-in `ml-demo` provider uses the separate synthetic model when the historical model returns an insufficient-coverage result. These estimates carry the `synthetic_demo` source and show a **Synthetic demo estimate** label. See the [synthetic dataset and research notes](synthetic-price-data.md).
 
 The local bridge uses a fixed module and project-local interpreter, JSON on stdin, no shell, hidden process windows on Windows, a 12-second timeout, bounded output and at most two concurrent predictions. A busy model asks the caller to retry. Only the trusted model bundle produced by this project's training workflow is loaded. Never load arbitrary downloaded joblib/pickle files.
 

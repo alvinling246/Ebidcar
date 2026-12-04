@@ -49,6 +49,7 @@ function useProvide() {
   const [listingsLoading, setListingsLoading] = useState(true)
   const [listingsError, setListingsError] = useState("")
   const [rooms, setRooms] = useState(() => mkRooms(seedCars))
+  const [adminReport, setAdminReport] = useState(null)
   const [now, setNow] = useState(Date.now())
   const [favs, setFavs] = useState([])
   const [compare, setCompare] = useState([])
@@ -86,6 +87,7 @@ function useProvide() {
     setUser(next)
     setWorkspace(next?.role === "seller" ? "seller" : "buyer")
     snapshotRef.current = null
+    setAdminReport(null)
     setMine([])
     setOrders({})
     setRefunds([])
@@ -112,13 +114,25 @@ function useProvide() {
       setPaymentProvider(result.paymentProvider ?? "demo")
       serverOffsetRef.current = result.serverTime - Date.now()
       const previous = snapshotRef.current
-      if (previous && result.revision <= previous.revision) return
+      const sameRevision = result.revision === previous?.revision
+      if (
+        previous &&
+        (result.revision < previous.revision ||
+          (sameRevision && result.serverTime < previous.serverTime))
+      )
+        return
+      snapshotRef.current = result
+      if (
+        !sameRevision ||
+        result.adminReport?.date !== previous.adminReport?.date
+      )
+        setAdminReport(result.adminReport ?? null)
+      if (sameRevision) return
       if (JSON.stringify(result.user) !== JSON.stringify(userRef.current)) {
         userRef.current = result.user
         setUser(result.user)
         if (!canSell(result.user)) setWorkspace("buyer")
       }
-      snapshotRef.current = result
       setThreads(result.activity?.threads ?? {})
       setFavs(result.activity?.favourites ?? [])
       setNotifs(result.activity?.notifications ?? [])
@@ -437,6 +451,7 @@ function useProvide() {
     listingsLoading,
     listingsError,
     rooms,
+    adminReport: role === "admin" ? adminReport : null,
     now,
     orders,
     paymentProvider,

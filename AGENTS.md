@@ -14,8 +14,10 @@ Check for running processes before starting servers. `npm run dev` starts Vite o
 This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
 
 - `src/main.jsx` - React entrypoint; imports `src/index.css` and mounts `src/app/App.jsx`
-- `src/app/App.jsx`, `src/app/router.jsx` - Application composition and routing
+- `src/app/App.jsx`, `src/app/router.jsx`, `src/app/Layout.jsx` - Application composition, routing and navigation
 - `src/pages/`, `src/components/` - Existing screens and reusable UI
+- `src/pages/seller/` - Seller dashboard, listing editor and auction management; `src/pages/Seller.jsx` exports the seller screens
+- `src/components/PaginatedList.jsx` - Shared numbered pagination for marketplace lists and tables
 - `src/context/`, `src/hooks/` - Account-scoped API state, browser presentation and hooks
 - `server/services/activity.js`, `shared/chat.js`, `src/pages/Messages.jsx`, `src/pages/AdminMessageReports.jsx` - Private persisted conversations, read positions, reports, favourites and notification capture; see `docs/messaging.md`
 - `server/services/listingReviews.js`, `shared/listingReviews.js`, `src/pages/AdminListingReviews.jsx`, `src/components/ListingReviewStatus.jsx` - Private listing submissions, revision-checked admin decisions, seller corrections and retained decision history; see `docs/listing-reviews.md`
@@ -77,6 +79,6 @@ The application remains JavaScript. ML research and local inference use isolated
 
 Keep API credentials out of browser code and `VITE_*` variables. Validate inputs and provider responses on the server. Run `npm test`, `npm run build`, and `npm run format:check` for relevant changes. Format with `npm run format`. `npm start` serves the built frontend and API on `API_PORT`.
 
-External asking-price comparisons use dated stored observations, not a live feed or the ML dataset. Never generate marketplace prices or freshen capture timestamps on restart. Keep original links, statuses, fee notes and dates. Only recent listed records matching specified year/variant/transmission/fuel enter the comparable median; broader matches and sold/pending/old references stay separate. Keep missing records empty. Import validated updates with `npm run market:import -- file.json`; custom references live in `data/local/market-references.json` and must be preserved. Do not scrape websites or overwrite seller prices as part of comparison reads. See `docs/market-comparisons.md`.
+External asking-price comparisons use dated observations from stored records and an optional authorized feed configured on the server. Never generate marketplace prices, use the ML dataset as marketplace references, or freshen capture timestamps on restart. Keep original links, statuses, fee notes and dates. Only recent listed records matching specified year/variant/transmission/fuel enter the comparable median; broader matches and sold/pending/old references stay separate. Keep missing records empty. Import validated updates with `npm run market:import -- file.json`; custom references live in `data/local/market-references.json` or the configured data directory and must be preserved. Do not scrape websites or overwrite seller prices as part of comparison reads. See `docs/market-comparisons.md`.
 
 Localize buyer/seller presentation through `useI18n()` and `src/i18n/messages.js`, supplying both Chinese and Malay translations and preserving numbered interpolation placeholders. Keep option values, API fields, IDs and business rules canonical. Do not translate seller-authored notes, user chat text, vehicle identities or source reference notes. Language preference is browser-local and independent of marketplace storage. See `docs/localization.md`.

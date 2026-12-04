@@ -16,9 +16,15 @@ import {
 } from "lucide-react"
 import { useApp } from "../hooks/useApp.js"
 import { useCountdown } from "../hooks/useCountdown.js"
-import { depositFor, maskName } from "../utils/auction.js"
-import { bidCount, canBuyNow, minimumBid } from "../../shared/auctions.js"
+import { maskName } from "../utils/auction.js"
+import {
+  bidCount,
+  canBuyNow,
+  depositFor,
+  minimumBid,
+} from "../../shared/auctions.js"
 import { MarketPriceComparison } from "../components/MarketPriceComparison.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import {
   Card,
   Countdown,
@@ -26,6 +32,7 @@ import {
   VerdictBadge,
   BuyNowButton,
   DepositPanel,
+  DemoPhotoCredit,
   btn,
   cx,
 } from "../components/ui.jsx"
@@ -69,7 +76,7 @@ export default function Auction() {
   const ended = room.ended || cd.over
   const order = orders[car.id]?.buyer === ME ? orders[car.id] : undefined
   const purchase = orders[car.id]
-  const history = room.bids.filter((bid) => bid.kind !== "opening")
+  const history = room.bids.filter((bid) => bid.kind !== "opening").reverse()
   const ask = (amt) => {
     setError("")
     if (managedIds?.includes(car.id)) {
@@ -233,6 +240,11 @@ export default function Auction() {
               alt=""
               className="aspect-[21/9] w-full object-cover"
             />
+            {car.demoListing && (
+              <div className="px-6 pt-3">
+                <DemoPhotoCredit car={car} reference={car.photos[0]} />
+              </div>
+            )}
             <div className="flex flex-wrap items-center justify-between gap-3 p-6">
               <div>
                 <h1 className="text-2xl font-extrabold tracking-tight">
@@ -256,72 +268,80 @@ export default function Auction() {
                 {tr("Live")}
               </span>
             </div>
-            <ul className="mt-4 max-h-[420px] divide-y divide-line overflow-y-auto">
-              {tr(
-                history.length === 0 && (
-                  <li className="py-4 text-sm text-slate2">
-                    {tr("No customer bids yet. Opening price: ")}
-                    {tr(rm(car.startBid))}.
-                  </li>
-                ),
-              )}
-              {tr([...history].reverse().map((b, n) => (
-                  <li
-                    key={b.id}
-                    className={cx(
-                      "flex items-center justify-between py-3.5",
-                      n === 0 && "rounded-xl px-3 -mx-3",
-                      now - b.at < 6000 && "bid-new rounded-xl px-3 -mx-3",
-                    )}
-                  >
-                    <div className="flex items-center gap-3">
-                      <span
-                        className={cx(
-                          "grid h-9 w-9 place-items-center rounded-full text-sm font-bold",
-                          b.who === ME
-                            ? "bg-navy text-white"
-                            : "bg-navy-50 text-navy",
-                        )}
-                      >
-                        {tr((b.who === ME ? "Y" : b.who[0]).toUpperCase())}
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold">
-                          {tr(
-                            b.kind === "sample"
-                              ? "Sample bid history"
-                              : maskName(b.who, ME),
+            <PaginatedList
+              key={car.id}
+              items={history}
+              label={tr("Live bid history pages")}
+            >
+              {(pageBids) => (
+                <ul className="mt-4 divide-y divide-line">
+                  {pageBids.length === 0 && (
+                    <li className="py-4 text-sm text-slate2">
+                      {tr("No customer bids yet. Opening price: ")}
+                      {tr(rm(car.startBid))}.
+                    </li>
+                  )}
+                  {pageBids.map((b) => (
+                    <li
+                      key={b.id}
+                      className={cx(
+                        "flex items-center justify-between py-3.5",
+                        b === history[0] && "rounded-xl px-3 -mx-3",
+                        now - b.at < 6000 && "bid-new rounded-xl px-3 -mx-3",
+                      )}
+                    >
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={cx(
+                            "grid h-9 w-9 place-items-center rounded-full text-sm font-bold",
+                            b.who === ME
+                              ? "bg-navy text-white"
+                              : "bg-navy-50 text-navy",
                           )}
-                          {tr(
-                            n === 0 && (
-                              <span className="ml-2 rounded-full bg-fair-50 px-2 py-0.5 text-[11px] font-bold text-fair">
-                                {tr("HIGHEST")}
-                              </span>
-                            ),
-                          )}
-                          {tr(
-                            now - b.at < 6000 && (
-                              <span className="ml-2 rounded-full bg-hot px-2 py-0.5 text-[11px] font-bold text-white">
-                                {tr("NEW")}
-                              </span>
-                            ),
-                          )}
-                        </p>
-                        <p className="text-xs text-slate2">
-                          {tr(
-                            new Date(b.at).toLocaleTimeString(locale, {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                              second: "2-digit",
-                            }),
-                          )}
-                        </p>
+                        >
+                          {tr((b.who === ME ? "Y" : b.who[0]).toUpperCase())}
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold">
+                            {tr(
+                              b.kind === "sample"
+                                ? "Sample bid history"
+                                : maskName(b.who, ME),
+                            )}
+                            {tr(
+                              b === history[0] && (
+                                <span className="ml-2 rounded-full bg-fair-50 px-2 py-0.5 text-[11px] font-bold text-fair">
+                                  {tr("HIGHEST")}
+                                </span>
+                              ),
+                            )}
+                            {tr(
+                              now - b.at < 6000 && (
+                                <span className="ml-2 rounded-full bg-hot px-2 py-0.5 text-[11px] font-bold text-white">
+                                  {tr("NEW")}
+                                </span>
+                              ),
+                            )}
+                          </p>
+                          <p className="text-xs text-slate2">
+                            {tr(
+                              new Date(b.at).toLocaleTimeString(locale, {
+                                hour: "2-digit",
+                                minute: "2-digit",
+                                second: "2-digit",
+                              }),
+                            )}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <p className="font-bold tabular-nums">{tr(rm(b.amount))}</p>
-                  </li>
-                )))}
-            </ul>
+                      <p className="font-bold tabular-nums">
+                        {tr(rm(b.amount))}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </PaginatedList>
           </Card>
         </div>
 

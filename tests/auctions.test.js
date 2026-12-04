@@ -142,6 +142,7 @@ async function fixture(t, legacy) {
         await request("POST", `/admin/listing-reviews/${result.listing.id}`, {
           decision: "approved",
           expectedRevision: result.listing.moderation.revision,
+          photoDetailsConfirmed: true,
         })
       ).listing
     }
@@ -502,6 +503,96 @@ test("marketplace events reach multiple clients; reconnect and HTTP recover pers
   assert.equal(state.rooms[car.id].highBidder, f.id("alice"))
   assert.equal(state.rooms[car.id].genuineBidCount, 1)
   assert.equal(canBuyNow(state.listings[0], state.rooms[car.id]), false)
+  assert.equal(state.adminReport.totals.bidsToday, 1)
+  assert.equal(state.adminReport.auctions[0].bidCount, 1)
+})
+
+test("admin reports count customer bids at Malaysia midnight and preserve totals on relist", async (t) => {
+  const f = await fixture(
+    t,
+    JSON.stringify({
+      version: 1,
+      listings: [
+        {
+          ...input(),
+          id: "myvi-2021",
+          status: "live",
+          bids: 20,
+          currentBid: 44000,
+          endsAt: Date.now() + 2 * 86400000,
+        },
+      ],
+      photos: [],
+    }),
+  )
+  const csv = "/api/admin/reports/auctions.csv"
+  const { serverTime, adminReport: initial } = await f.snapshot()
+  const midnight = Date.parse(initial.date + "T00:00:00+08:00") + 86400000
+  f.advance(midnight - serverTime - 1)
+  assert.equal(initial.totals.users, 10)
+  assert.equal(
+    initial.days.reduce((total, day) => total + day.users, 0),
+    10,
+  )
+  assert.equal(initial.totals.bidsToday, 0)
+  assert.equal(initial.auctions[0].bidCount, 0)
+  assert.equal(initial.auctions[0].bidPrice, 40000)
+
+  const pending = await fetch(f.url + "/api/listings", {
+    method: "POST",
+    headers: await f.headers("owner"),
+    body: JSON.stringify(input({ variant: "Pending private variant" })),
+  })
+  assert.equal(pending.status, 201)
+  const car = await f.create({ variant: '=Sport, "AV"' })
+  await f.request("POST", `/auctions/${car.id}/bids`, { amount: 40100 })
+  const before = (await f.snapshot()).adminReport
+  assert.equal(before.totals.bidsToday, 1)
+  assert.equal(before.totals.activeAuctions, 2)
+  assert.equal(before.queues.moderation, 1)
+  assert.equal(before.auctions.length, 2)
+
+  const exported = await fetch(f.url + csv, {
+    headers: await f.headers("operator"),
+  })
+  assert.equal(exported.status, 200)
+  assert.match(exported.headers.get("content-type"), /^text\/csv\b/)
+  assert.equal(
+    exported.headers.get("content-disposition").replaceAll('"', ""),
+    `attachment; filename=ebidcar-auctions-${initial.date}.csv`,
+  )
+  const records = await exported.text()
+  assert.match(records, /"myvi-2021",.*50000,40000,0,"live"/)
+  assert.ok(
+    records.includes(
+      `"${car.id}",2021,"Perodua","Myvi","'=Sport, ""AV""",50000,40100,1,"live"`,
+    ),
+  )
+  assert.ok(!records.includes(f.id("you")))
+  assert.ok(!records.includes("Pending private variant"))
+
+  for (const [headers, expected] of [
+    [{}, 401],
+    [await f.headers("you"), 403],
+    [await f.headers("owner"), 403],
+  ]) {
+    assert.equal((await fetch(f.url + csv, { headers })).status, expected)
+    const response = await fetch(f.url + "/api/listings", { headers })
+    assert.ok(!Object.hasOwn(await response.json(), "adminReport"))
+  }
+
+  f.advance(1)
+  const afterMidnight = (await f.snapshot()).adminReport
+  assert.equal(afterMidnight.days.at(-2).date, initial.date)
+  assert.equal(afterMidnight.days.at(-2).bids, 1)
+  assert.equal(afterMidnight.totals.bidsToday, 0)
+  await f.request("POST", `/auctions/${car.id}/demo`, { action: "end" })
+  await f.request("POST", `/auctions/${car.id}/demo`, { action: "relist" })
+  await f.restart()
+  const relisted = (await f.snapshot()).adminReport
+  assert.equal(relisted.auctions.find((row) => row.id === car.id).bidCount, 0)
+  assert.equal(relisted.days.at(-2).bids, 1)
+  assert.equal(relisted.totals.bidsToday, 0)
 })
 
 test("version-one migration preserves listings/photos, backs up the original, and disables implicit Buy Now", async (t) => {

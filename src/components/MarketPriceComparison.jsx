@@ -1,7 +1,8 @@
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { useEffect, useId, useState } from "react"
-import { ExternalLink, RefreshCw, Scale } from "lucide-react"
+import { ExternalLink, LoaderCircle, RefreshCw, Scale } from "lucide-react"
 import { Card, btn, cx } from "./primitives.jsx"
+import { PaginatedList } from "./PaginatedList.jsx"
 import { getMarketComparisons } from "../services/api.js"
 import { MARKET_SOURCES, marketSearchUrl } from "../../shared/marketSources.js"
 
@@ -78,6 +79,7 @@ export function MarketComparisonOverview({
             .map((row) => row.recordedAt)
             .sort()
             .at(-1)
+          const includesSimilar = rows.some((row) => row.differences?.length)
           return (
             <div
               key={market.id}
@@ -107,9 +109,10 @@ export function MarketComparisonOverview({
                 <p className="text-lg font-extrabold tabular-nums tracking-tight text-ink">
                   {tr(
                     loading ? (
-                      <span className="animate-pulse text-base text-slate2">
-                        {tr("Loading…")}
-                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block h-4 w-19 rounded bg-navy-50 align-middle motion-safe:animate-pulse"
+                      />
                     ) : error ? (
                       <span className="text-sm text-slate2">
                         {tr("Unavailable")}
@@ -118,7 +121,11 @@ export function MarketComparisonOverview({
                       range(source.min, source.max)
                     ) : (
                       <span className="text-sm text-slate2">
-                        {tr("No saved match")}
+                        {tr(
+                          data?.feedStatus === "checked"
+                            ? "No matching reference"
+                            : "No saved match",
+                        )}
                       </span>
                     ),
                   )}
@@ -134,6 +141,11 @@ export function MarketComparisonOverview({
                 )}
                 {tr(captured ? ` · ${date(captured, locale)}` : "")}
               </p>
+              {includesSimilar && (
+                <p className="mt-1 text-[11px] font-medium text-navy">
+                  {tr("Includes similar cars")}
+                </p>
+              )}
               {tr(
                 status && (
                   <p className="mt-1 text-[11px] font-semibold leading-snug text-hot">
@@ -161,7 +173,7 @@ export function MarketComparisonOverview({
   )
 }
 
-export function ComparisonSources({ sources }) {
+function ComparisonSources({ sources }) {
   const { t: tr } = useI18n()
 
   return (
@@ -314,123 +326,128 @@ export function MarketComparisonResults({ data, prices = [] }) {
         data.listings.length > 0 && (
           <div>
             <h3 className="font-bold">{tr("Source listing details")}</h3>
-            <ul className="mt-3 divide-y divide-line">
-              {tr(
-                data.listings.map((row) => (
-                  <li key={row.id} className="py-4 first:pt-0">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold">
-                          {tr(row.year)} {row.brand} {row.model} {row.variant}
-                        </p>
-                        <p className="mt-1 text-xs text-slate2">
+            <PaginatedList
+              items={data.listings}
+              label={tr("Source listing pages")}
+            >
+              {(pageListings) => (
+                <ul className="mt-3 divide-y divide-line">
+                  {pageListings.map((row) => (
+                    <li key={row.id} className="py-4 first:pt-0">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-semibold">
+                            {tr(row.year)} {row.brand} {row.model} {row.variant}
+                          </p>
+                          <p className="mt-1 text-xs text-slate2">
+                            {tr(
+                              MARKET_SOURCES.find(
+                                (source) => source.id === row.source,
+                              )?.name,
+                            )}
+                            {tr(" ")}·{" "}
+                            {tr(row.transmission || "Transmission unknown")} ·
+                            {tr(" ")}
+                            {tr(row.fuel || "Fuel unknown")}
+                          </p>
+                          <p className="mt-1 text-xs text-slate2">
+                            {tr(
+                              row.mileageMin === null
+                                ? "Mileage not recorded"
+                                : row.mileageMin === row.mileageMax
+                                  ? `${row.mileageMin.toLocaleString("en-MY")} km`
+                                  : `${row.mileageMin.toLocaleString("en-MY")}–${row.mileageMax.toLocaleString("en-MY")} km`,
+                            )}
+                            {tr(row.location ? ` · ${row.location}` : "")}
+                          </p>
                           {tr(
-                            MARKET_SOURCES.find(
-                              (source) => source.id === row.source,
-                            )?.name,
+                            row.mileageDistance !== null &&
+                              row.mileageDistance > 0 && (
+                                <p className="mt-1 text-xs text-slate2">
+                                  {tr("At least ")}
+                                  {tr(
+                                    row.mileageDistance.toLocaleString("en-MY"),
+                                  )}
+                                  {tr(" ")}
+                                  {tr("km difference from this car")}
+                                </p>
+                              ),
                           )}
-                          {tr(" ")}·{" "}
-                          {tr(row.transmission || "Transmission unknown")} ·
-                          {tr(" ")}
-                          {tr(row.fuel || "Fuel unknown")}
-                        </p>
-                        <p className="mt-1 text-xs text-slate2">
-                          {tr(
-                            row.mileageMin === null
-                              ? "Mileage not recorded"
-                              : row.mileageMin === row.mileageMax
-                                ? `${row.mileageMin.toLocaleString("en-MY")} km`
-                                : `${row.mileageMin.toLocaleString("en-MY")}–${row.mileageMax.toLocaleString("en-MY")} km`,
+                        </div>
+                        <div className="text-right">
+                          <p className="text-lg font-extrabold tabular-nums text-navy">
+                            {tr(money(row.price))}
+                          </p>
+                          <p className="text-[11px] text-slate2">
+                            {tr("Advertised asking price")}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                        <span
+                          className={cx(
+                            "rounded-full px-2 py-1",
+                            row.availability === "listed"
+                              ? "bg-canvas text-slate2"
+                              : "bg-hot-50 text-hot",
                           )}
-                          {tr(row.location ? ` · ${row.location}` : "")}
-                        </p>
+                        >
+                          {tr(availability[row.availability])}
+                        </span>
                         {tr(
-                          row.mileageDistance !== null &&
-                            row.mileageDistance > 0 && (
-                              <p className="mt-1 text-xs text-slate2">
-                                {tr("At least ")}
-                                {tr(
-                                  row.mileageDistance.toLocaleString("en-MY"),
-                                )}
-                                {tr(" ")}
-                                {tr("km difference from this car")}
-                              </p>
-                            ),
+                          row.eligible && (
+                            <span className="rounded-full bg-navy-50 px-2 py-1 text-navy">
+                              {tr("Included in comparable summary")}
+                            </span>
+                          ),
+                        )}
+                        {tr(
+                          row.differences.map((difference) => (
+                            <span
+                              key={difference}
+                              className="rounded-full bg-hot-50 px-2 py-1 text-hot"
+                            >
+                              {tr(difference)}
+                            </span>
+                          )),
+                        )}
+                        {tr(
+                          row.stale && (
+                            <span className="rounded-full bg-hot-50 px-2 py-1 text-hot">
+                              {tr("Over 30 days old · excluded")}
+                            </span>
+                          ),
                         )}
                       </div>
-                      <div className="text-right">
-                        <p className="text-lg font-extrabold tabular-nums text-navy">
-                          {tr(money(row.price))}
+                      {row.notes && (
+                        <p className="mt-2 text-xs leading-relaxed text-slate2">
+                          {row.notes}
                         </p>
+                      )}
+                      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                         <p className="text-[11px] text-slate2">
-                          {tr("Advertised asking price")}
+                          {tr("Recorded ")}
+                          {tr(date(row.recordedAt, locale))}
+                          {tr(
+                            row.sourceUpdatedAt
+                              ? ` · Source updated ${date(row.sourceUpdatedAt, locale)}`
+                              : "",
+                          )}
                         </p>
+                        <a
+                          {...external}
+                          href={row.url}
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:underline"
+                        >
+                          {tr("View original listing")}
+                          <ExternalLink size={12} />
+                        </a>
                       </div>
-                    </div>
-                    <div className="mt-2 flex flex-wrap gap-1.5 text-[11px] font-semibold">
-                      <span
-                        className={cx(
-                          "rounded-full px-2 py-1",
-                          row.availability === "listed"
-                            ? "bg-canvas text-slate2"
-                            : "bg-hot-50 text-hot",
-                        )}
-                      >
-                        {tr(availability[row.availability])}
-                      </span>
-                      {tr(
-                        row.eligible && (
-                          <span className="rounded-full bg-navy-50 px-2 py-1 text-navy">
-                            {tr("Included in comparable summary")}
-                          </span>
-                        ),
-                      )}
-                      {tr(
-                        row.differences.map((difference) => (
-                          <span
-                            key={difference}
-                            className="rounded-full bg-hot-50 px-2 py-1 text-hot"
-                          >
-                            {tr(difference)}
-                          </span>
-                        )),
-                      )}
-                      {tr(
-                        row.stale && (
-                          <span className="rounded-full bg-hot-50 px-2 py-1 text-hot">
-                            {tr("Over 30 days old · excluded")}
-                          </span>
-                        ),
-                      )}
-                    </div>
-                    {row.notes && (
-                      <p className="mt-2 text-xs leading-relaxed text-slate2">
-                        {row.notes}
-                      </p>
-                    )}
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[11px] text-slate2">
-                        {tr("Recorded ")}
-                        {tr(date(row.recordedAt, locale))}
-                        {tr(
-                          row.sourceUpdatedAt
-                            ? ` · Source updated ${date(row.sourceUpdatedAt, locale)}`
-                            : "",
-                        )}
-                      </p>
-                      <a
-                        {...external}
-                        href={row.url}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-navy hover:underline"
-                      >
-                        {tr("View original listing")}
-                        <ExternalLink size={12} />
-                      </a>
-                    </div>
-                  </li>
-                )),
+                    </li>
+                  ))}
+                </ul>
               )}
-            </ul>
+            </PaginatedList>
             {tr(
               data.truncated && (
                 <p className="text-xs text-slate2">
@@ -490,25 +507,46 @@ export function MarketPriceComparison({
     if (!valid) return
     const controller = new AbortController()
     setState({ key, data: null, error: "" })
-    const timer = setTimeout(
-      () => {
-        getMarketComparisons(JSON.parse(key), { signal: controller.signal })
-          .then((data) => {
-            if (!controller.signal.aborted) setState({ key, data, error: "" })
-          })
-          .catch((error) => {
-            if (!controller.signal.aborted)
-              setState({ key, data: null, error: error.message })
-          })
-      },
-      prominent ? 0 : 250,
-    )
+    function load() {
+      getMarketComparisons(JSON.parse(key), { signal: controller.signal })
+        .then((data) => {
+          if (!controller.signal.aborted) setState({ key, data, error: "" })
+        })
+        .catch((error) => {
+          if (!controller.signal.aborted)
+            setState({ key, data: null, error: error.message })
+        })
+    }
+    // Buyer pages already have the complete vehicle. Debounce seller form edits.
+    const timer = prominent ? undefined : setTimeout(load, 250)
+    if (prominent) load()
     return () => {
       clearTimeout(timer)
       controller.abort()
     }
   }, [key, attempt, valid, prominent])
   const current = state.key === key ? state : { data: null, error: "" }
+  const loading = valid && !current.data && !current.error
+  const feedChecked = current.data?.feedStatus === "checked"
+  const referenceBadge = feedChecked ? "Price feed checked" : "Dated references"
+  const loadingStatus = (
+    <p
+      role="status"
+      className="mt-3 flex items-center gap-2 text-xs text-slate2"
+    >
+      <LoaderCircle
+        size={16}
+        aria-hidden="true"
+        className="text-navy motion-safe:animate-spin"
+      />
+      {tr("Checking price references…")}
+    </p>
+  )
+  const feedStatus = current.data?.feedStatus === "unavailable" && (
+    <p role="status" className="mt-3 text-xs text-slate2">
+      {tr("Price feed unavailable. Showing saved references when available.")}
+    </p>
+  )
   const controls = (
     <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-slate2">
       <label className="flex items-center gap-2">
@@ -530,12 +568,11 @@ export function MarketPriceComparison({
         {tr("Include other variants / specifications")}
       </label>
       <button
-        disabled={!valid}
+        type="button"
+        disabled={!valid || loading}
         onClick={() => setAttempt((value) => value + 1)}
         className={cx(btn.ghost, btn.sm)}
-        title={tr(
-          "Reload saved references; does not fetch the source websites",
-        )}
+        title={tr("Reload price references")}
       >
         <RefreshCw size={13} />
         {tr("Reload references")}
@@ -568,10 +605,8 @@ export function MarketPriceComparison({
       data={current.data}
       prices={comparisonPrices}
     />
-  ) : (
-    <p role="status" className="mt-5 text-sm text-slate2">
-      {tr("Loading saved price references…")}
-    </p>
+  ) : prominent ? null : (
+    loadingStatus
   )
   if (prominent)
     return (
@@ -592,27 +627,45 @@ export function MarketPriceComparison({
               </p>
             </div>
             <span className="rounded-full border border-navy/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-navy">
-              {tr("Dated references")}
+              {tr(referenceBadge)}
             </span>
           </div>
+          {loading && loadingStatus}
+          {feedStatus}
           <MarketComparisonOverview
             data={current.data}
             prices={comparisonPrices}
             vehicle={query}
-            loading={valid && !current.data && !current.error}
+            loading={loading}
             error={current.error}
           />
           <p className="mt-3 text-[11px] leading-relaxed text-slate2">
             {tr(
-              "Saved asking prices, not a live feed. Mileage, condition, availability and fees may differ.",
+              feedChecked
+                ? "Dated asking prices from the feed and saved references. Check the source for availability and fees."
+                : "Saved asking prices, not a live feed. Mileage, condition, availability and fees may differ.",
             )}
           </p>
-          {tr(
-            valid && !current.data && !current.error && (
-              <p role="status" className="sr-only">
-                {tr("Loading saved price references…")}
+          {current.data?.total === 0 && (
+            <div className="mt-3 rounded-xl border border-navy/10 bg-white p-3 text-xs text-slate2">
+              <p>
+                {tr(
+                  "No reference prices match these filters. Open a marketplace link to check current listings.",
+                )}
               </p>
-            ),
+              {!(includeNearbyYears && includeOtherVariants) && (
+                <button
+                  type="button"
+                  className="mt-2 font-bold text-navy hover:underline"
+                  onClick={() => {
+                    setNearby(true)
+                    setOther(true)
+                  }}
+                >
+                  {tr("Check similar cars")}
+                </button>
+              )}
+            </div>
           )}
           {tr(
             current.error && (
@@ -662,14 +715,17 @@ export function MarketPriceComparison({
             </p>
           </div>
           <span className="rounded-full bg-canvas px-2.5 py-1 text-xs font-semibold text-slate2">
-            {tr("Dated references")}
+            {tr(referenceBadge)}
           </span>
         </div>
         <p className="mt-3 rounded-xl bg-canvas px-3 py-2 text-xs leading-relaxed text-slate2">
           {tr(
-            "Saved Malaysian listing snapshots, not a live feed or completed sale prices. Open the source to check the latest price and availability. Current bids can rise; fees and on-road totals may differ.",
+            feedChecked
+              ? "Dated asking prices from the feed and saved references. Check the source for availability and fees."
+              : "Saved Malaysian listing snapshots, not a live feed or completed sale prices. Open the source to check the latest price and availability. Current bids can rise; fees and on-road totals may differ.",
           )}
         </p>
+        {feedStatus}
         {tr(controls)}
         {tr(results)}
       </Card>

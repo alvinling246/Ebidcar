@@ -3,6 +3,7 @@ import { Link } from "react-router"
 import { useApp } from "../hooks/useApp.js"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { Card, btn } from "./primitives.jsx"
+import { PaginatedList } from "./PaginatedList.jsx"
 import { Modal, fmtEnd } from "./trust.jsx"
 import { inspectionEvidenceUrl } from "../services/api.js"
 import { rm } from "../data/demo.js"
@@ -42,22 +43,33 @@ export function RefundHistory({ side }) {
   return (
     <section className="mt-8">
       <h2 className="mb-3 text-xl font-bold">{t("Demo refund history")}</h2>
-      <Card className="divide-y divide-line">
-        {list.map((refund) => (
-          <Link
-            key={refund.id}
-            to={refundLink(refund.carId, refund.id)}
-            className="flex flex-wrap items-center justify-between gap-2 py-3 hover:text-navy"
-          >
-            <span>
-              <span className="block font-bold">{refund.vehicle}</span>
-              <span className="text-sm text-slate2">
-                {fmtEnd(refund.at, locale)}
-              </span>
-            </span>
-            <b className="text-fair">{rm(refund.amount)}</b>
-          </Link>
-        ))}
+      <Card>
+        <PaginatedList
+          key={side}
+          items={list}
+          label={t("Refund history pages")}
+        >
+          {(pageRefunds) => (
+            <ul className="divide-y divide-line">
+              {pageRefunds.map((refund) => (
+                <li key={refund.id}>
+                  <Link
+                    to={refundLink(refund.carId, refund.id)}
+                    className="flex flex-wrap items-center justify-between gap-2 py-3 hover:text-navy"
+                  >
+                    <span>
+                      <span className="block font-bold">{refund.vehicle}</span>
+                      <span className="text-sm text-slate2">
+                        {fmtEnd(refund.at, locale)}
+                      </span>
+                    </span>
+                    <b className="text-fair">{rm(refund.amount)}</b>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </PaginatedList>
       </Card>
     </section>
   )

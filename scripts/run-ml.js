@@ -2,6 +2,7 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { spawn } from "node:child_process"
+import { MALAYSIAN_STATES, VEHICLE_MODELS } from "../shared/vehicles.js"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const executable =
@@ -19,15 +20,24 @@ const modules = {
   prepare: "ml.prepare",
   train: "ml.train",
   predict: "ml.predict",
+  coverage: "ml.coverage_audit",
+  synthetic: "ml.synthetic",
 }
+const catalogArgs =
+  task === "synthetic"
+    ? [
+        "--catalog",
+        JSON.stringify({ states: MALAYSIAN_STATES, models: VEHICLE_MODELS }),
+      ]
+    : []
 const pythonArgs =
   task === "test"
     ? ["-m", "unittest", "discover", "-s", "ml/tests", "-v"]
     : modules[task]
-      ? ["-m", modules[task], ...args]
+      ? ["-m", modules[task], ...catalogArgs, ...args]
       : null
 if (!pythonArgs) {
-  console.error("Choose prepare, train, predict, or test.")
+  console.error("Choose prepare, train, synthetic, predict, coverage, or test.")
   process.exit(1)
 }
 const child = spawn(executable, pythonArgs, {

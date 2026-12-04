@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { Search } from "lucide-react"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import { Card, Page, Title, btn, cx } from "../components/ui.jsx"
 import { fmtEnd } from "../components/trust.jsx"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { getAdminUsers, updateAdminUserStatus } from "../services/api.js"
 
-export function useAdminAccounts() {
+function useAdminAccounts() {
   const [data, setData] = useState(null)
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(true)
@@ -128,53 +129,61 @@ export default function AdminUsers() {
               onChange={setStatus}
             />
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-white">
-            <table
-              className="w-full min-w-[680px] text-left text-sm"
-              aria-label={t("Users")}
-            >
-              <thead className="bg-canvas text-xs uppercase tracking-wide text-slate2">
-                <tr>
-                  <th scope="col" className="p-4">
-                    {t("Account")}
-                  </th>
-                  <th scope="col" className="px-4">
-                    {t("Role")}
-                  </th>
-                  <th scope="col" className="px-4">
-                    {t("Joined")}
-                  </th>
-                  <th scope="col" className="px-4">
-                    {t("Account status")}
-                  </th>
-                  <th scope="col" className="px-4 text-right">
-                    {t("Actions")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {accounts.map((account) => (
-                  <AccountRow
-                    key={account.id}
-                    account={account}
-                    locale={locale}
-                    loading={loading}
-                    onSelect={() => {
-                      setNotice("")
-                      setTarget(account)
-                    }}
-                  />
-                ))}
-                {accounts.length === 0 && (
-                  <tr>
-                    <td colSpan={5} className="p-8 text-center text-slate2">
-                      {t("No accounts match your filters.")}
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+          <PaginatedList
+            key={JSON.stringify([search, role, status])}
+            items={accounts}
+            label={t("User accounts pages")}
+          >
+            {(pageAccounts) => (
+              <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                <table
+                  className="w-full min-w-[680px] text-left text-sm"
+                  aria-label={t("Users")}
+                >
+                  <thead className="bg-canvas text-xs uppercase tracking-wide text-slate2">
+                    <tr>
+                      <th scope="col" className="p-4">
+                        {t("Account")}
+                      </th>
+                      <th scope="col" className="px-4">
+                        {t("Role")}
+                      </th>
+                      <th scope="col" className="px-4">
+                        {t("Joined")}
+                      </th>
+                      <th scope="col" className="px-4">
+                        {t("Account status")}
+                      </th>
+                      <th scope="col" className="px-4 text-right">
+                        {t("Actions")}
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {pageAccounts.map((account) => (
+                      <AccountRow
+                        key={account.id}
+                        account={account}
+                        locale={locale}
+                        loading={loading}
+                        onSelect={() => {
+                          setNotice("")
+                          setTarget(account)
+                        }}
+                      />
+                    ))}
+                    {pageAccounts.length === 0 && (
+                      <tr>
+                        <td colSpan={5} className="p-8 text-center text-slate2">
+                          {t("No accounts match your filters.")}
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </PaginatedList>
           <section className="mt-8" aria-labelledby="account-decision-history">
             <h2
               id="account-decision-history"
@@ -281,34 +290,41 @@ function DecisionHistory({ history, locale }) {
       </Card>
     )
   return (
-    <ol className="divide-y divide-line rounded-2xl border border-line bg-white">
-      {[...history]
-        .sort((a, b) => b.at - a.at)
-        .map((entry) => (
-          <li key={entry.id} className="p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold">
-                {entry.accountName}{" "}
-                <span className="ml-1 text-sm font-normal text-slate2">
-                  {t(entry.action === "suspended" ? "Suspended" : "Reinstated")}
-                </span>
+    <PaginatedList
+      items={[...history].sort((a, b) => b.at - a.at)}
+      label={t("Account decision history pages")}
+    >
+      {(pageEntries) => (
+        <ol className="divide-y divide-line rounded-2xl border border-line bg-white">
+          {pageEntries.map((entry) => (
+            <li key={entry.id} className="p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-semibold">
+                  {entry.accountName}{" "}
+                  <span className="ml-1 text-sm font-normal text-slate2">
+                    {t(
+                      entry.action === "suspended" ? "Suspended" : "Reinstated",
+                    )}
+                  </span>
+                </p>
+                <time
+                  className="text-sm text-slate2"
+                  dateTime={new Date(entry.at).toISOString()}
+                >
+                  {fmtEnd(entry.at, locale)}
+                </time>
+              </div>
+              <p className="mt-1 text-sm text-slate2">
+                {t("Decided by")} {entry.reviewedBy.name}
               </p>
-              <time
-                className="text-sm text-slate2"
-                dateTime={new Date(entry.at).toISOString()}
-              >
-                {fmtEnd(entry.at, locale)}
-              </time>
-            </div>
-            <p className="mt-1 text-sm text-slate2">
-              {t("Decided by")} {entry.reviewedBy.name}
-            </p>
-            <p className="mt-2 whitespace-pre-wrap break-words text-sm">
-              {entry.reason}
-            </p>
-          </li>
-        ))}
-    </ol>
+              <p className="mt-2 whitespace-pre-wrap break-words text-sm">
+                {entry.reason}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </PaginatedList>
   )
 }
 

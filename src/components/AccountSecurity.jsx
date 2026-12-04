@@ -1,5 +1,11 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
+import {
+  isPasswordLengthValid,
+  MAX_PASSWORD_LENGTH,
+  MIN_PASSWORD_LENGTH,
+  PASSWORD_LENGTH_MESSAGE,
+} from "../../shared/accounts.js"
 import { changePassword } from "../services/api.js"
 import { useApp } from "../hooks/useApp.js"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
@@ -14,7 +20,12 @@ export function AccountSecurity() {
   const submit = async (event) => {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
-    if (fields.get("newPassword") !== fields.get("confirmPassword")) {
+    const newPassword = fields.get("newPassword")
+    if (!isPasswordLengthValid(newPassword)) {
+      setError(PASSWORD_LENGTH_MESSAGE)
+      return
+    }
+    if (newPassword !== fields.get("confirmPassword")) {
       setError("Passwords do not match.")
       return
     }
@@ -53,12 +64,15 @@ export function AccountSecurity() {
             name={name}
             autoComplete={autoComplete}
             required
-            minLength={name === "currentPassword" ? undefined : 15}
-            maxLength={128}
+            minLength={
+              name === "currentPassword" ? undefined : MIN_PASSWORD_LENGTH
+            }
+            maxLength={MAX_PASSWORD_LENGTH}
             className="mt-1.5 h-11 w-full rounded-xl border border-line px-3"
           />
         </label>
       ))}
+      <p className="mt-2 text-xs text-slate2">{t(PASSWORD_LENGTH_MESSAGE)}</p>
       {error && (
         <p role="alert" className="mt-3 text-sm text-danger">
           {t(error)}

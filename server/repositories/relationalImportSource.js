@@ -200,7 +200,7 @@ export async function readRelationalImportSource(directory) {
 }
 
 // Recheck the documents that select the file set. Each asset is verified as copied.
-export async function assertRelationalImportSourceUnchanged(source) {
+async function assertRelationalImportSourceUnchanged(source) {
   const document = await readDocument(source.sourceDirectory, stateFilename)
   const references = await readDocument(
     source.sourceDirectory,

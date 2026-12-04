@@ -36,6 +36,7 @@ export const estimatePrice = (vehicle) =>
   })
 
 export const getListings = (options) => apiRequest("/listings", options)
+export const auctionReportUrl = "/api/admin/reports/auctions.csv"
 export const startDepositCheckout = (carId, orderId) =>
   apiRequest(`/auctions/${encodeURIComponent(carId)}/checkout`, {
     method: "POST",
@@ -71,12 +72,28 @@ export const getMarketComparisons = (vehicle, options = {}) =>
     method: "POST",
     body: JSON.stringify(vehicle),
   })
+const listingCheckSignal = (signal) => {
+  const deadline = AbortSignal.timeout(55000)
+  return signal ? AbortSignal.any([signal, deadline]) : deadline
+}
 export const createListing = (listing) =>
-  apiRequest("/listings", { method: "POST", body: JSON.stringify(listing) })
+  apiRequest("/listings", {
+    method: "POST",
+    body: JSON.stringify(listing),
+    signal: listingCheckSignal(),
+  })
+export const checkListingPhotos = (listing, options = {}) =>
+  apiRequest("/listings/photo-check", {
+    ...options,
+    method: "POST",
+    body: JSON.stringify(listing),
+    signal: listingCheckSignal(options.signal),
+  })
 export const updateListing = (id, patch) =>
   apiRequest(`/listings/${encodeURIComponent(id)}`, {
     method: "PATCH",
     body: JSON.stringify(patch),
+    ...(patch.photos && { signal: listingCheckSignal() }),
   })
 export const removeListing = (id) =>
   apiRequest(`/listings/${encodeURIComponent(id)}`, { method: "DELETE" })
@@ -84,6 +101,7 @@ export const resubmitListing = (id, input) =>
   apiRequest(`/listings/${encodeURIComponent(id)}/resubmit`, {
     method: "POST",
     body: JSON.stringify(input),
+    signal: listingCheckSignal(),
   })
 export const getListingReviews = (options) =>
   apiRequest("/admin/listing-reviews", options)
@@ -174,6 +192,23 @@ export const reviewMessageReport = (id, status) =>
   })
 export const changePassword = (input) =>
   apiRequest("/auth/password", { method: "POST", body: JSON.stringify(input) })
+export const getContactOptions = (options) =>
+  apiRequest("/auth/contact-options", options)
+export const requestEmailVerification = () => postAuth("/email/request")
+export const verifyEmail = (token) => postAuth("/email/verify", { token })
+export const requestPasswordReset = (email) =>
+  postAuth("/password/request", { email })
+export const resetPassword = (input) => postAuth("/password/reset", input)
+export const requestPhoneCode = (number) =>
+  postAuth("/phone/request", { number })
+export const verifyPhoneCode = (input) => postAuth("/phone/verify", input)
+
+function postAuth(route, input) {
+  return apiRequest(`/auth${route}`, {
+    method: "POST",
+    body: JSON.stringify(input),
+  })
+}
 
 export const getSellerApplication = (options) =>
   apiRequest("/seller-applications/me", options)

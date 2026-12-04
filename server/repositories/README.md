@@ -49,11 +49,14 @@ Inspection decisions and evidence references are stored on the order. The associ
 
 Removing a photo from a gallery updates the listing's references. Unreferenced files are retained until explicitly removed through the unused-photo endpoint, so cancelling an edit does not destroy a previously uploaded image. Unused files from abandoned forms are also retained. A scheduled retention policy can be added later; no automatic age-based deletion is enabled.
 
+The optional `archivedBidCounts` field records totals by Malaysia calendar day. Relisting adds the finished round's customer bids to it in the same write that starts the new round. Admin activity charts combine these totals with customer bids in existing rooms.
+
 ## HTTP interface
 
 | Request | Behavior |
 | --- | --- |
-| `GET /api/listings` | Listings, managed IDs, rooms, orders, offers, restrictions, revision, server time, and `mode: "local-demo"` |
+| `GET /api/listings` | Listings, managed IDs, rooms, orders, offers, restrictions, revision, server time, and `mode: "local-demo"`. Admin sessions also receive `adminReport`. |
+| `GET /api/admin/reports/auctions.csv` | Admin-only report of published auctions, with no account identities |
 | `GET /api/listings/:id` | One listing |
 | `POST /api/listings` | Create a listing with 1–8 photo references |
 | `PATCH /api/listings/:id` | Update asking price, photos/cover order, reserve, end time, or sample sold status |

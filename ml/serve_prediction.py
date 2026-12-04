@@ -6,7 +6,7 @@ This is an executable module, not a public HTTP service or training workflow.
 import json
 import sys
 
-from .predict import predict
+from .predict import predict, predict_with_demo
 
 
 def main():
@@ -17,7 +17,8 @@ def main():
         request = json.loads(raw)
         if not isinstance(request, dict):
             raise ValueError("Prediction input must be an object.")
-        result = predict(request)
+        predictor = predict_with_demo if request.pop("allow_synthetic_demo", False) is True else predict
+        result = predictor(request)
         print(json.dumps(result, ensure_ascii=False, allow_nan=False))
         return 0
     except Exception:

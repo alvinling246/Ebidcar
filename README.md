@@ -2,7 +2,7 @@
 
 **Real-Time Bidding Car Marketplace Platform with AI Price Estimation** — final year project.
 
-The Figma-exported interface has been converted to a standalone JavaScript project. React components use JSX, and the frontend and backend use ES module imports. The existing screen designs and prototype workflows are preserved.
+Ebidcar uses React for the buyer, seller, and admin screens, with a Node.js API for listings, auctions, transactions, and price estimates.
 
 ## Technology
 
@@ -12,13 +12,11 @@ The Figma-exported interface has been converted to a standalone JavaScript proje
 | Frontend | React 19, React Router, Vite |
 | Styling | Tailwind CSS v4 |
 | Backend | Node.js 22.12+ and Express 5 |
-| Real-time transport | Socket.IO server and browser client foundation |
+| Real-time transport | Socket.IO marketplace updates and auction subscriptions |
 | Price estimation | Node.js API with local CatBoost inference and explicit formula/external providers |
-| Demo data storage | Local JSON by default, optional MySQL snapshot and relational trials, and uploaded image files |
+| Storage | Local JSON or MySQL, with files for photos and inspection evidence |
 | Package manager | npm with `package-lock.json` |
 | Tests | Node.js built-in test runner |
-
-JSX is JavaScript syntax for React UI. TypeScript source files, type annotations, the TypeScript build configuration, and the direct TypeScript dependency have been removed. Dependencies may still distribute their own types.
 
 ## Run locally
 
@@ -43,8 +41,8 @@ Configuration is optional. Copy `.env.example` to `.env` to change defaults (Pow
 | `npm run build` | Build frontend into `dist/` |
 | `npm start` | Serve API, Socket.IO, and built frontend on port 3001 |
 | `npm run preview` | Preview built frontend on port 8443; run API separately |
-| `npm test` | Pricing, HTTP API, configuration, and Socket.IO tests |
-| `npm run format` | Format application JavaScript and JSX |
+| `npm test` | Marketplace, account, storage, Socket.IO, and rendering tests |
+| `npm run format` | Format application and test source |
 | `npm run format:check` | Check application formatting |
 
 To run the production build locally, use `npm run build`, then `npm start`, and open **http://127.0.0.1:3001**. Set `API_HOST=0.0.0.0` when the server must listen beyond the local computer. No hosting provider is required for local development.
@@ -53,31 +51,36 @@ To run the production build locally, use `npm run build`, then `npm start`, and 
 
 ```text
 src/
-  app/          App composition and route definitions
-  components/   Reusable UI and trust/transaction components
-  context/      App context and browser prototype state
-  data/         Seed cars, sellers, messages, and demo state
-  hooks/        useApp and useCountdown
-  pages/        Existing marketplace screens
+  app/          App composition, routes, and navigation layout
+  components/   Reusable UI, pagination, and transaction controls
+  context/      Marketplace snapshots and account-scoped browser state
+  data/         Sample photo and seller lookups
+  hooks/        App, countdown, and draft hooks
+  i18n/         English, Chinese, and Malay interface text
+  pages/        Buyer and administrator screens
+    seller/     Dashboard, listing editor, and auction management
   services/     HTTP API and Socket.IO client adapters
   utils/        Auction helpers and account-scoped listing drafts
   main.jsx      React entrypoint
   index.css     Global styles and Tailwind theme
 server/
   config/       Validated runtime environment configuration
-  middleware/   JSON error responses
+  data/         Bundled price and photo reference records
+  middleware/   Session checks and JSON error responses
   realtime/     Socket.IO auction subscriptions
+  repositories/ Local JSON and MySQL persistence
   routes/       HTTP endpoint definitions
-  services/     Price estimation and external model adapter
+  services/     Marketplace rules and provider integrations
   utils/        HTTP error class
   app.js        Express application
   createServer.js HTTP and Socket.IO composition
   index.js      Server entrypoint
-shared/         Vehicle choices shared by browser and API
-tests/          JavaScript tests
+shared/         Vehicle choices, marketplace rules, and sample listings
+scripts/        Account operations, data imports, and ML commands
+ml/             Python training, evaluation, and local inference
+tests/          JavaScript tests using isolated state
+docs/           Setup, feature, and FYP acceptance guides
 ```
-
-Figma metadata and optional export scripts remain in `.figma/` for reference. Vite and the application no longer import or depend on them. The optional scripts now invoke npm.
 
 ## Price estimation
 
@@ -91,7 +94,7 @@ Sellers enter their own asking price, starting bid and reserve. Estimates never 
 
 ## Accounts
 
-Register a normal account through the top bar, then use **Become a seller** after login. Admins approve or reject applications in **Seller applications**. Approval adds selling access while keeping buying and bidding available; the server still prevents self-bids and self-purchases. Password login restores account permissions; sessions survive refresh/restart. Sellers manage their own listings and uploads, buyers act under their own IDs, and purchase details are visible only to participants and admins. Profile includes password changes with all-session revocation. Admin creation, local password recovery, and assigning legacy listings are documented in [docs/accounts.md](docs/accounts.md). Email and phone verification are not connected yet.
+Register a normal account through the top bar, then use **Become a seller** after login. Admins approve or reject applications in **Seller applications**. Approval adds selling access while keeping buying and bidding available; the server still prevents self-bids and self-purchases. Password login restores account permissions; sessions survive refresh/restart. Sellers manage their own listings and uploads, buyers act under their own IDs, and purchase details are visible only to participants and admins. **Account settings** includes password changes and contact verification. **Forgot password?** sends a one-time reset link to a verified address when email delivery is configured. See [account recovery and contact verification](docs/accounts.md) for local setup and live delivery.
 
 ## API and real-time foundation
 
@@ -109,6 +112,7 @@ Register a normal account through the top bar, then use **Become a seller** afte
 | `POST /api/auctions/:id/bids` | Validate and persist a customer bid atomically |
 | `POST /api/auctions/:id/buy-now` | Reserve an eligible car at its stored fixed price |
 | `POST /api/auctions/:id/demo` | Demo deposit, deadline, relisting, offer, and transaction actions |
+| `GET /api/admin/reports/auctions.csv` | Download an admin-only CSV of published auction rounds |
 | Socket.IO `platform:ready` | Identifies the service and `server-local-demo` bidding mode |
 | Socket.IO `marketplace:changed` | Tells connected screens to reload the authoritative snapshot |
 | Socket.IO `auction:subscribe` | Validates an auction ID and subscribes to one auction room per connection |
@@ -116,14 +120,13 @@ Register a normal account through the top bar, then use **Become a seller** afte
 
 `GET /api/listings` returns public listings/rooms, account-scoped managed IDs, orders, offers and restrictions, a revision, and server time. Screens load this snapshot initially, on Socket.IO changes/reconnection, and every five seconds as a fallback. Older revisions cannot replace newer state. Bids and purchases use HTTP with explicit error handling; disconnected sockets do not queue purchase/bid requests for later replay. See the official [Socket.IO offline behavior documentation](https://socket.io/docs/v4/client-offline-behavior/) and [Express error handling documentation](https://expressjs.com/en/5x/guide/error-handling/).
 
-## What remains prototype behavior
-
-This conversion establishes the requested language and structure. It does not turn all original Figma interactions into production services:
+## Marketplace and sandbox behavior
 
 - Buyer and seller accounts now use password authentication and server-side authorization with persistent cookie sessions. See [account setup and testing](docs/accounts.md).
-- Listings, photos, bids, reservations, deposit status, restrictions, transaction progress, chat, favourites and notifications persist through the local API. Private activity is scoped to the signed-in account. Admins can review listings and message reports and suspend or reinstate registered accounts. The overview charts and auction reports use sample data. See [accounts](docs/accounts.md), [listing review](docs/listing-reviews.md), and [messaging and notifications](docs/messaging.md).
+- Listings, photos, bids, reservations, deposit status, restrictions, transaction progress, chat, favourites and notifications persist through the local API. Private activity is scoped to the signed-in account. Admins can review listings and message reports and suspend or reinstate registered accounts. See [accounts](docs/accounts.md), [listing review](docs/listing-reviews.md), and [messaging and notifications](docs/messaging.md).
+- **Admin → Overview** shows account, auction and moderation totals and the last seven days of marketplace activity in Malaysia time. **Admin → Auctions** shows published rounds, open review queues, and a downloadable CSV. Bid totals count customer bids and preserve their original dates when auctions are relisted. Bids removed by older relists are unavailable. The CSV shows the current saved round per listing and uses UTC for end times.
 - Automatic competing bids and chat replies have been removed. Seed history is explicitly sample data and never creates a customer winner. Bids and messages require an authenticated participant; client-supplied identities cannot impersonate another account.
-- Deposits, phone verification, document uploads, promotions, and transaction steps do not contact real providers.
+- Deposits can use the local simulator or [Stripe Sandbox](docs/stripe-sandbox.md). Email and phone verification use the providers configured in [account settings](docs/accounts.md). Listing document checkboxes and promotions are demo selections.
 - Uploaded photos are saved to disk and preserved on published listings. Existing seeded listings and the explicit sample-photo option use Unsplash placeholders.
 - The trained price model is an experimental historical asking-price provider. The offline experiment remains reproducible. Demo transactions and archived orders persist in the configured repository.
 
@@ -185,14 +188,9 @@ The ML component uses an isolated Python environment; the marketplace remains Ja
 
 Read [the ML setup guide](ml/README.md) and [the generated experiment report](ml/reports/report.md). The `.env` price provider remains unchanged; experimental model output is not silently used in auctions.
 
-## Migration validation
+## Verification
 
-- Production build succeeds; Vite reports the existing large frontend bundle. Page-level code splitting remains a future optimization.
-- All 51 application/backend tests pass, covering auctions, quote changes/concurrency, persistence, pricing/photos, Socket.IO, dated market comparisons, reference imports, language preferences, and translated buyer/seller rendered panels. The offline ML workflow also has its own tests.
-- Application formatting checks pass.
-- HTTP checks through Vite confirm the HTML shell, API health, price-estimation proxy, and an upload → saved listing → served image round trip. Generated verification records and images are cleaned up after the check.
-- Browser automation was unavailable in the migration session, so rendered-screen verification was not performed.
-- npm audit reports 5 high-severity findings in the existing Vite development-tool dependency chain (picomatch, fdir, tinyglobby, Vite, and the React plugin). No forced major-version dependency changes were applied during this language conversion.
+Run `npm test`, `npm run build`, and `npm run format:check` for application changes. Run `npm run ml:test` for the offline modelling workflow. The [FYP acceptance worksheet](docs/fyp-acceptance-test.md) records the Chrome rehearsal and provides tasks for first-time testers.
 
 ## Listing drafts
 

@@ -6,6 +6,7 @@ import {
   validateVehicle,
 } from "../server/services/priceEstimation.js"
 import { readConfig } from "../server/config/env.js"
+import { VEHICLE_MODELS } from "../shared/vehicles.js"
 
 const vehicle = { brand: "Perodua", model: "Myvi", year: 2021, mileage: 38000 }
 
@@ -19,6 +20,20 @@ test("baseline preserves the prototype formula and uses the supplied reference y
     source: "baseline",
   })
   assert.ok(baselineEstimate(vehicle, 2027).high < estimate.high)
+})
+
+test("every selectable model has finite values in the illustrative baseline provider", async () => {
+  const estimate = createPriceEstimator({ provider: "baseline" })
+  for (const [brand, models] of Object.entries(VEHICLE_MODELS)) {
+    for (const model of models) {
+      const result = await estimate({ ...vehicle, brand, model })
+      assert.ok(
+        [result.low, result.high, result.start].every(Number.isFinite),
+        model,
+      )
+      assert.ok(result.low > 0 && result.high >= result.low, model)
+    }
+  }
 })
 
 test("vehicle validation rejects invalid values and brand/model combinations", () => {
@@ -92,6 +107,28 @@ test("ML is the default and passes exact supported inputs without inventing rang
   })
   for (const field of ["low", "high", "start"])
     assert.equal(field in result, false)
+})
+
+test("the demo fallback is only enabled by server configuration", async () => {
+  const input = {
+    ...vehicle,
+    engineLitres: 1.5,
+    state: "Selangor",
+    fuel: "Petrol",
+    transmission: "Auto",
+    allow_synthetic_demo: true,
+  }
+  const historical = await createPriceEstimator({
+    predictLocal: async (value) => value,
+  })(input)
+  assert.equal(historical.allow_synthetic_demo, undefined)
+  const demo = await createPriceEstimator({
+    provider: readConfig({ PRICE_ESTIMATION_PROVIDER: "ml-demo" }).pricing
+      .provider,
+    predictLocal: async (value) => value,
+  })(input)
+  assert.equal(demo.allow_synthetic_demo, true)
+  assert.equal(demo.fuel, "Petrol")
 })
 
 test("missing model inputs return insufficient data and never fall back to a formula", async () => {

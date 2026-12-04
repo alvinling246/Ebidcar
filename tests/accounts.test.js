@@ -2,17 +2,24 @@ import { createPriceEstimator } from "../server/services/priceEstimation.js"
 import assert from "node:assert/strict"
 import test from "node:test"
 import { once } from "node:events"
-import { mkdtemp, readFile, rm } from "node:fs/promises"
+import { mkdtemp, readdir, readFile, rm } from "node:fs/promises"
+import { setTimeout as delay } from "node:timers/promises"
 import { tmpdir } from "node:os"
 import path from "node:path"
 import sharp from "sharp"
 import { createEbidcarServer } from "../server/createServer.js"
 import { LocalMarketplaceRepository } from "../server/repositories/localMarketplace.js"
 import { AccountService } from "../server/services/accounts.js"
+import {
+  createAccountMailer,
+  createPhoneVerifier,
+} from "../server/services/accountDelivery.js"
+import { readConfig } from "../server/config/env.js"
 import { execFile } from "node:child_process"
 import { promisify } from "node:util"
 
 const PASSWORD = "correct horse battery staple"
+const SHORT_PASSWORD = "T9z-1p!Q"
 const vehicle = (extra = {}) => ({
   brand: "Perodua",
   model: "Myvi",
@@ -37,7 +44,7 @@ const vehicle = (extra = {}) => ({
   ...extra,
 })
 
-async function fixture(t, seeds = []) {
+async function fixture(t, seeds = [], options = {}) {
   const directory = await mkdtemp(path.join(tmpdir(), "ebidcar-account-test-"))
   let server,
     url,
@@ -48,6 +55,7 @@ async function fixture(t, seeds = []) {
     repository = new LocalMarketplaceRepository({ directory, seeds })
     accounts = new AccountService(repository, { now: () => time })
     server = createEbidcarServer({
+      ...options,
       repository,
       now: () => time,
       estimatePrice: createPriceEstimator({ provider: "baseline" }),
@@ -122,6 +130,7 @@ async function fixture(t, seeds = []) {
         {
           decision: "approved",
           expectedRevision: result.listing.moderation.revision,
+          photoDetailsConfirmed: true,
         },
         adminCookie,
       )
@@ -134,11 +143,11 @@ async function fixture(t, seeds = []) {
     }
   }
   let reviewer
-  const register = async (name, role = "buyer") => {
+  const register = async (name, role = "buyer", password = PASSWORD) => {
     const result = await request(
       "POST",
       "/auth/register",
-      { name, email: `${name}@example.test`, password: PASSWORD },
+      { name, email: `${name}@example.test`, password },
       null,
       201,
     )
@@ -208,6 +217,327 @@ async function fixture(t, seeds = []) {
   }
 }
 
+const outbox = {
+  accountEmail: { provider: "outbox", appOrigin: "http://localhost:8443" },
+}
+function outboxPath(f) {
+  return path.join(f.directory, "account-mail-outbox")
+}
+test("the account email outbox is available only on loopback development origins", () => {
+  const env = {
+    ACCOUNT_EMAIL_PROVIDER: "outbox",
+    ACCOUNT_APP_ORIGIN: "http://localhost:8443",
+  }
+  assert.equal(readConfig(env).accountEmail.provider, "outbox")
+  for (const unsafe of [
+    { NODE_ENV: "production" },
+    { API_HOST: "0.0.0.0" },
+    { ACCOUNT_APP_ORIGIN: "https://example.test" },
+  ])
+    assert.throws(() => readConfig({ ...env, ...unsafe }), /local development/)
+})
+async function mailFiles(f) {
+  return readdir(outboxPath(f)).catch((error) => {
+    if (error.code === "ENOENT") return []
+    throw error
+  })
+}
+async function newLink(f, knownFiles, expectedRoute) {
+  for (let attempt = 0; attempt < 70; attempt++) {
+    const file = (await mailFiles(f)).find(
+      (entry) => !knownFiles.includes(entry),
+    )
+    if (file) {
+      const message = await readFile(path.join(outboxPath(f), file), "utf8")
+      const link = message.match(/^http:\S+$/m)?.[0]
+      if (link) {
+        assert.equal(new URL(link).origin, "http://localhost:8443")
+        const [route, query] = new URL(link).hash.slice(1).split("?")
+        assert.equal(route, expectedRoute)
+        return new URLSearchParams(query).get("token")
+      }
+    }
+    await delay(20)
+  }
+  assert.fail("The simulated email did not arrive.")
+}
+
+test("verified email recovery uses one-time links, keeps account lookup private and revokes every session", async (t) => {
+  const f = await fixture(t, [], outbox)
+  const { cookie, user } = await f.register("recover")
+  const other = await f.register("other")
+  const original = { email: user.email, password: PASSWORD }
+  const newPassword = SHORT_PASSWORD
+  const post = (route, body, session, status) =>
+    f.request("POST", "/auth" + route, body, session, status)
+
+  for (const email of [user.email, "missing@example.test"]) {
+    const result = await post("/password/request", { email }, null, 202)
+    assert.deepEqual(result.result, { accepted: true })
+  }
+  await f.repository.snapshot()
+  assert.deepEqual(await mailFiles(f), [])
+
+  await post("/email/request", {}, null, 401)
+  await post("/email/request", {}, cookie, 202)
+  const token = await newLink(f, [], "/verify-email")
+  const stored = (await f.repository.snapshot()).accounts.find(
+    ({ id }) => id === user.id,
+  )
+  assert.match(stored.emailVerification.tokenHash, /^[a-f0-9]{64}$/)
+  assert.ok(!JSON.stringify(stored).includes(token))
+  const viewer = (await f.request("GET", "/listings", undefined, cookie)).result
+    .user
+  assert.ok(!Object.hasOwn(viewer, "emailVerification"))
+  await post("/email/verify", { token }, other.cookie, 400)
+  await post("/password/reset", { token, newPassword }, null, 400)
+  await post("/email/verify", { token }, cookie, 204)
+  await post("/email/verify", { token }, cookie, 400)
+  assert.ok(
+    (await f.request("GET", "/auth/session", undefined, cookie)).result.user
+      .emailVerifiedAt,
+  )
+  const second = await post("/login", original, null, 200)
+
+  let oldFiles = await mailFiles(f)
+  await post(
+    "/password/request",
+    { email: user.email.toUpperCase() },
+    null,
+    202,
+  )
+  const expired = await newLink(f, oldFiles, "/reset-password")
+  f.advance(30 * 60000)
+  await post("/password/reset", { token: expired, newPassword }, null, 400)
+
+  oldFiles = await mailFiles(f)
+  await post("/password/request", { email: user.email }, null, 202)
+  const live = await newLink(f, oldFiles, "/reset-password")
+  await f.restart()
+  const submissions = await Promise.all(
+    [1, 2].map(() =>
+      post("/password/reset", { token: live, newPassword }, null, [204, 400]),
+    ),
+  )
+  assert.deepEqual(
+    submissions.map(({ response }) => response.status).sort(),
+    [204, 400],
+  )
+  for (const retired of [cookie, second.cookie]) {
+    assert.equal(
+      (await f.request("GET", "/auth/session", undefined, retired)).result.user,
+      null,
+    )
+  }
+  await post("/login", original, null, 401)
+  assert.equal(
+    (
+      await post(
+        "/login",
+        { email: user.email, password: newPassword },
+        null,
+        200,
+      )
+    ).result.user.id,
+    user.id,
+  )
+  assert.equal(
+    (await f.request("GET", "/auth/session", undefined, other.cookie)).result
+      .user.id,
+    other.user.id,
+  )
+})
+
+test("signed-in verification identifies Resend's test recipient restriction without exposing provider details", async (t) => {
+  const providerMessage =
+    "You can only send testing emails to your own email address (owner@example.test)."
+  let message = providerMessage
+  const mailer = createAccountMailer(
+    {
+      provider: "resend",
+      appOrigin: "http://localhost:8443",
+      from: "onboarding@resend.dev",
+      apiKey: "test-sending-key",
+    },
+    undefined,
+    async () =>
+      Response.json({ name: "validation_error", message }, { status: 403 }),
+  )
+  const f = await fixture(t, [], { accountMailer: mailer })
+  const { cookie } = await f.register("resend-recipient")
+  await f.request("POST", "/auth/email/request", {}, null, 401)
+  const restricted = await f.request(
+    "POST",
+    "/auth/email/request",
+    {},
+    cookie,
+    403,
+  )
+  assert.deepEqual(restricted.result, {
+    error:
+      "Resend test mode can only send emails to the address on the Resend account.",
+  })
+  message = "This key cannot send email."
+  const unavailable = await f.request(
+    "POST",
+    "/auth/email/request",
+    {},
+    cookie,
+    503,
+  )
+  assert.deepEqual(unavailable.result, {
+    error: "Email delivery is unavailable. Try again later.",
+  })
+})
+
+test("a failed Resend send preserves the last delivered reset link", async (t) => {
+  const f = await fixture(t)
+  const { user } = await f.register("resend-recovery")
+  const appOrigin = "https://ebidcar.example.test"
+  const from = "accounts@example.test"
+  let now = Date.now()
+  let unavailable = false
+  const messages = []
+  const mailer = createAccountMailer(
+    { provider: "resend", appOrigin, from, apiKey: "test-sending-key" },
+    f.directory,
+    async (url, request) => {
+      assert.equal(url, "https://api.resend.com/emails")
+      assert.equal(request.method, "POST")
+      assert.equal(request.headers.Authorization, "Bearer test-sending-key")
+      if (unavailable) throw new Error("Simulated provider outage")
+      const message = JSON.parse(request.body)
+      assert.deepEqual(message.to, [user.email])
+      assert.equal(message.from, from)
+      const link = message.text.match(/^https:\S+$/m)?.[0]
+      assert.ok(link)
+      assert.ok(message.html.includes(`href="${link}"`))
+      assert.equal(new URL(link).origin, appOrigin)
+      messages.push({
+        subject: message.subject,
+        tag: message.tags[0].value,
+        route: new URL(link).hash.split("?")[0],
+        token: new URLSearchParams(link.split("?")[1]).get("token"),
+      })
+      return Response.json({ id: "test-message-id" })
+    },
+  )
+  const accounts = new AccountService(f.repository, { mailer, now: () => now })
+  await accounts.requestEmailVerification(user)
+  assert.equal(messages[0].route, "#/verify-email")
+  assert.equal(messages[0].tag, "email_verification")
+  await accounts.verifyEmail(user, messages[0].token)
+  const eligible = (account) =>
+    account.id === user.id && account.emailVerifiedAt != null
+  await accounts.sendEmailLink("passwordReset", eligible)
+  const reset = messages[1]
+  assert.equal(reset.subject, "Reset your Ebidcar password")
+  assert.equal(reset.route, "#/reset-password")
+  assert.equal(reset.tag, "password_reset")
+  now += 60_000
+  unavailable = true
+  await assert.rejects(
+    accounts.sendEmailLink("passwordReset", eligible),
+    /outage/,
+  )
+  assert.equal(messages.length, 2)
+  const newPassword = "password from the delivered reset email"
+  const deliveryDisabled = new AccountService(f.repository, { now: () => now })
+  await deliveryDisabled.completePasswordReset({
+    token: reset.token,
+    newPassword,
+  })
+  assert.equal(
+    (await deliveryDisabled.login({ email: user.email, password: newPassword }))
+      .user.id,
+    user.id,
+  )
+})
+
+test("phone verification uses the provider confirmation for the signed-in account and preserves verified contact privacy", async (t) => {
+  const serviceSid = "VA" + "a".repeat(32)
+  const sid = "VE" + "b".repeat(32)
+  const number = "+60123456789"
+  let sends = 0
+  let checks = 0
+  const phoneVerifier = createPhoneVerifier(
+    {
+      serviceSid,
+      keySid: "test-key",
+      keySecret: "test-secret",
+    },
+    async (url, request) => {
+      assert.match(url, /^https:\/\/verify\.twilio\.com\//)
+      if (url.endsWith("/Verifications")) {
+        sends++
+        assert.equal(request.body.get("To"), number)
+        assert.equal(request.body.get("Channel"), "sms")
+        return Response.json({
+          to: number,
+          sid,
+          service_sid: serviceSid,
+          status: "pending",
+        })
+      }
+      checks++
+      assert.equal(request.body.get("VerificationSid"), sid)
+      const code = request.body.get("Code")
+      const valid = code === "123456" || code === "999999"
+      return Response.json({
+        to: code === "999999" ? "+60123456780" : number,
+        sid,
+        service_sid: serviceSid,
+        valid,
+        status: valid ? "approved" : "pending",
+      })
+    },
+  )
+  const f = await fixture(t, [], { ...outbox, phoneVerifier })
+  const { cookie } = await f.register("phone")
+  const other = await f.register("other-phone")
+  const post = (route, body, session, status) =>
+    f.request("POST", "/auth" + route, body, session, status)
+  await post("/phone/request", { number: "0123456789" }, cookie, 403)
+  await post("/email/request", {}, cookie, 202)
+  await post(
+    "/email/verify",
+    { token: await newLink(f, [], "/verify-email") },
+    cookie,
+    204,
+  )
+  await post("/phone/request", { number: "011" }, cookie, 400)
+  const started = (
+    await post("/phone/request", { number: "012-345 6789" }, cookie, 202)
+  ).result
+  assert.equal(sends, 1)
+  assert.equal(started.number, number)
+  assert.ok(!Object.hasOwn(started, "sid"))
+  await post("/phone/request", { number }, cookie, 429)
+  await post(
+    "/phone/verify",
+    { id: started.id, code: "123456" },
+    other.cookie,
+    400,
+  )
+  assert.equal(checks, 0)
+  await f.restart()
+  const options = (
+    await f.request("GET", "/auth/contact-options", undefined, cookie)
+  ).result
+  assert.deepEqual(options.pendingPhone, started)
+  await post("/phone/verify", { id: started.id, code: "000000" }, cookie, 400)
+  await post("/phone/verify", { id: started.id, code: "999999" }, cookie, 400)
+  await post("/phone/verify", { id: started.id, code: "123456" }, cookie, 204)
+  await post("/phone/verify", { id: started.id, code: "123456" }, cookie, 400)
+  assert.equal(checks, 3)
+  const mine = (await f.request("GET", "/listings", undefined, cookie)).result
+  assert.equal(mine.user.verifiedPhone.number, number)
+  assert.ok(!JSON.stringify(mine).includes(sid))
+  const theirs = (await f.request("GET", "/listings", undefined, other.cookie))
+    .result
+  assert.ok(!JSON.stringify(theirs).includes(number))
+})
+
 test("operator CLI refuses a running server and creates an admin safely while offline", async (t) => {
   const f = await fixture(t)
   const run = (args) =>
@@ -247,7 +577,7 @@ test("accounts persist, normalize email, hash credentials, rotate and expire coo
   for (const patch of [
     { role: "admin" },
     { role: "seller" },
-    { password: "short" },
+    { password: SHORT_PASSWORD.slice(1) },
     { name: {} },
     { email: "invalid" },
   ])
@@ -264,7 +594,7 @@ test("accounts persist, normalize email, hash credentials, rotate and expire coo
       null,
       400,
     )
-  const alice = await f.register("alice")
+  const alice = await f.register("alice", "buyer", SHORT_PASSWORD)
   assert.match(
     alice.response.headers.get("set-cookie"),
     /HttpOnly; SameSite=Strict; Max-Age=604800/,
@@ -283,7 +613,7 @@ test("accounts persist, normalize email, hash credentials, rotate and expire coo
     409,
   )
   const saved = await readFile(f.repository.file, "utf8")
-  assert.equal(saved.includes(PASSWORD), false)
+  assert.equal(saved.includes(SHORT_PASSWORD), false)
   assert.equal(saved.includes(alice.cookie.split("=")[1]), false)
   const stored = JSON.parse(saved)
   assert.equal(stored.accounts[0].password.hash.length, 128)
@@ -306,7 +636,7 @@ test("accounts persist, normalize email, hash credentials, rotate and expire coo
   const login = await f.request(
     "POST",
     "/auth/login",
-    { email: " ALICE@example.test ", password: PASSWORD, role: "admin" },
+    { email: " ALICE@example.test ", password: SHORT_PASSWORD, role: "admin" },
     alice.cookie,
   )
   assert.equal(login.result.user.role, "buyer")
@@ -335,7 +665,7 @@ test("accounts persist, normalize email, hash credentials, rotate and expire coo
   )
   const another = await f.request("POST", "/auth/login", {
     email: alice.user.email,
-    password: PASSWORD,
+    password: SHORT_PASSWORD,
   })
   f.advance(7 * 86400000)
   assert.equal(
@@ -693,7 +1023,7 @@ test("password change and operator recovery revoke every session; legacy ownersh
   await f.request(
     "POST",
     "/auth/password",
-    { currentPassword: PASSWORD, newPassword: "a different secure password" },
+    { currentPassword: PASSWORD, newPassword: SHORT_PASSWORD },
     seller.cookie,
     204,
   )
@@ -711,7 +1041,7 @@ test("password change and operator recovery revoke every session; legacy ownersh
   )
   const next = await f.request("POST", "/auth/login", {
     email: seller.user.email,
-    password: "a different secure password",
+    password: SHORT_PASSWORD,
   })
   await f.accounts.resetPassword(
     seller.user.email,

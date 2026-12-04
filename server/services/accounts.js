@@ -7,17 +7,31 @@ import {
 } from "node:crypto"
 import { promisify } from "node:util"
 import { HttpError } from "../utils/HttpError.js"
-import { canSell, hasAccountRole } from "../../shared/accounts.js"
+import {
+  canSell,
+  hasAccountRole,
+  isPasswordLengthValid,
+  MAX_PASSWORD_LENGTH,
+  PASSWORD_LENGTH_MESSAGE,
+} from "../../shared/accounts.js"
 
 const derive = promisify(scrypt)
 const TTL = 7 * 86400000
+const EMAIL_LINK_TTL = 30 * 60000
+const EMAIL_LINK_COOLDOWN = 60000
 const digest = (token) => createHash("sha256").update(token).digest("hex")
 const emailKey = (value) =>
   typeof value === "string" ? value.trim().toLowerCase() : ""
+const validEmail = (email) =>
+  email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+const validToken = (token) =>
+  typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token)
 export const publicAccount = (account) => ({
   id: account.id,
   name: account.name,
   email: account.email,
+  emailVerifiedAt: account.emailVerifiedAt ?? null,
+  verifiedPhone: account.verifiedPhone ?? null,
   role: account.role,
   createdAt: account.createdAt,
   sellerApproved: canSell(account),
@@ -74,12 +88,8 @@ function moderationView(state) {
   }
 }
 function passwordInput(password) {
-  if (
-    typeof password !== "string" ||
-    [...password].length < 15 ||
-    password.length > 128
-  )
-    throw new HttpError(400, "Use a password between 15 and 128 characters.")
+  if (!isPasswordLengthValid(password))
+    throw new HttpError(400, PASSWORD_LENGTH_MESSAGE)
 }
 async function passwordHash(password, salt = randomBytes(16).toString("hex")) {
   const key = await derive(password, salt, 64, {
@@ -91,7 +101,8 @@ async function passwordHash(password, salt = randomBytes(16).toString("hex")) {
   return { salt, hash: key.toString("hex") }
 }
 async function matches(password, record) {
-  if (typeof password !== "string" || password.length > 128) return false
+  if (typeof password !== "string" || password.length > MAX_PASSWORD_LENGTH)
+    return false
   const result = await passwordHash(
     password,
     record?.salt ?? "00000000000000000000000000000000",
@@ -104,11 +115,38 @@ async function matches(password, record) {
   )
 }
 
+function replacePassword(state, account, password) {
+  account.password = password
+  delete account.passwordReset
+  delete account.emailVerification
+  delete account.phoneVerification
+  state.sessions = (state.sessions ?? []).filter(
+    (row) => row.userId !== account.id,
+  )
+}
+
+function emailLinkError() {
+  return new HttpError(
+    400,
+    "This email link is invalid or expired. Request a new one.",
+  )
+}
+
+function matchesEmailLink(account, purpose, tokenHash, now) {
+  const link = account?.[purpose]
+  return (
+    link?.tokenHash === tokenHash &&
+    link.email === account.email &&
+    link.expiresAt > now
+  )
+}
+
 // Shares the marketplace's serialized repository; credentials never enter its public snapshot.
 export class AccountService {
-  constructor(repository, { now = () => Date.now() } = {}) {
+  constructor(repository, { now = () => Date.now(), mailer } = {}) {
     this.repository = repository
     this.now = now
+    this.mailer = mailer
   }
   async listForAdmin(user) {
     requireRole(user, "admin")
@@ -172,7 +210,7 @@ export class AccountService {
     const email = emailKey(input?.email),
       name = typeof input?.name === "string" ? input.name.trim() : "",
       role = input?.role ?? "buyer"
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254)
+    if (!validEmail(email))
       throw new HttpError(400, "Enter a valid email address.")
     if (typeof name !== "string" || !name || name.length > 100)
       throw new HttpError(400, "Enter a name of at most 100 characters.")
@@ -234,8 +272,7 @@ export class AccountService {
     return { user: result, token }
   }
   async resolve(token) {
-    if (typeof token !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(token))
-      return null
+    if (!validToken(token)) return null
     const state = await this.repository.snapshot()
     const session = state.sessions?.find(
       (row) => row.tokenHash === digest(token) && row.expiresAt > this.now(),
@@ -265,10 +302,109 @@ export class AccountService {
       const current = state.accounts.find((row) => row.id === user.id)
       if (current.password.hash !== account.password.hash)
         throw new HttpError(409, "Password changed. Please log in again.")
-      current.password = password
-      state.sessions = (state.sessions ?? []).filter(
-        (row) => row.userId !== user.id,
+      replacePassword(state, current, password)
+    })
+  }
+  requestPasswordReset(value) {
+    this.requireEmailDelivery()
+    const email = emailKey(value)
+    if (!validEmail(email))
+      throw new HttpError(400, "Enter a valid email address.")
+    // Respond before looking up an address or contacting the mail provider.
+    void this.sendEmailLink(
+      "passwordReset",
+      (account) => account.email === email && account.emailVerifiedAt != null,
+    ).catch(() =>
+      console.error("Ebidcar could not send a password recovery email."),
+    )
+  }
+  async requestEmailVerification(user) {
+    requireRole(user)
+    this.requireEmailDelivery()
+    try {
+      await this.sendEmailLink(
+        "emailVerification",
+        (account) => account.id === user.id && account.emailVerifiedAt == null,
       )
+    } catch (error) {
+      if (error instanceof HttpError) throw error
+      throw new HttpError(
+        503,
+        "Email delivery is unavailable. Try again later.",
+      )
+    }
+  }
+  requireEmailDelivery() {
+    if (!this.mailer)
+      throw new HttpError(
+        503,
+        "Email delivery is unavailable. Try again later.",
+      )
+  }
+  async sendEmailLink(purpose, eligible) {
+    const token = randomBytes(32).toString("base64url")
+    const tokenHash = digest(token)
+    const account = await this.repository.mutate((state) => {
+      const account = state.accounts?.find(eligible)
+      if (!account) return null
+      const now = this.now()
+      const previous = account[purpose]
+      if (previous?.issuedAt > now - EMAIL_LINK_COOLDOWN) return null
+      account[purpose] = {
+        email: account.email,
+        tokenHash,
+        issuedAt: now,
+        expiresAt: now + EMAIL_LINK_TTL,
+      }
+      return { id: account.id, email: account.email, previous }
+    })
+    if (!account) return
+    try {
+      await this.mailer.send({ email: account.email, purpose, token })
+    } catch (error) {
+      await this.repository.mutate((state) => {
+        const current = state.accounts?.find((row) => row.id === account.id)
+        if (current?.[purpose]?.tokenHash !== tokenHash) return
+        const previous = account.previous
+        if (
+          previous?.email === current.email &&
+          previous.expiresAt > this.now()
+        )
+          current[purpose] = previous
+        else delete current[purpose]
+      })
+      throw error
+    }
+  }
+  async verifyEmail(user, token) {
+    requireRole(user)
+    if (!validToken(token)) throw emailLinkError()
+    const tokenHash = digest(token)
+    await this.repository.mutate((state) => {
+      const account = state.accounts?.find((row) => row.id === user.id)
+      const now = this.now()
+      if (!matchesEmailLink(account, "emailVerification", tokenHash, now))
+        throw emailLinkError()
+      account.emailVerifiedAt = now
+      delete account.emailVerification
+    })
+  }
+  async completePasswordReset(input) {
+    if (!validToken(input?.token)) throw emailLinkError()
+    passwordInput(input.newPassword)
+    const tokenHash = digest(input.token)
+    const state = await this.repository.snapshot()
+    const now = this.now()
+    const account = state.accounts?.find((row) =>
+      matchesEmailLink(row, "passwordReset", tokenHash, now),
+    )
+    if (!account) throw emailLinkError()
+    const password = await passwordHash(input.newPassword)
+    await this.repository.mutate((state) => {
+      const current = state.accounts?.find((row) => row.id === account.id)
+      if (!matchesEmailLink(current, "passwordReset", tokenHash, this.now()))
+        throw emailLinkError()
+      replacePassword(state, current, password)
     })
   }
   // Local operator recovery, never exposed through HTTP.
@@ -280,10 +416,7 @@ export class AccountService {
         (row) => row.email === emailKey(email),
       )
       if (!account) throw new HttpError(404, "Account not found.")
-      account.password = next
-      state.sessions = (state.sessions ?? []).filter(
-        (row) => row.userId !== account.id,
-      )
+      replacePassword(state, account, next)
     })
   }
   async claimLegacy(email) {

@@ -16,7 +16,7 @@ export function assertReviewEditable(state, listing) {
       "A listing with customer bids or an active purchase cannot be revised for review.",
     )
 }
-export function queueListingReview(state, listing, now) {
+export function queueListingReview(state, listing, now, photoCheck) {
   assertReviewEditable(state, listing)
   if (state.orders[listing.id]) {
     state.orderHistory.push({
@@ -34,6 +34,7 @@ export function queueListingReview(state, listing, now) {
     reviewedAt: null,
     reviewedBy: null,
     reason: "",
+    ...(photoCheck && { photoCheck }),
   }
   listing.status = "pending_review"
   listing.endsAt = null
@@ -103,8 +104,15 @@ export class ListingReviewService {
           409,
           "Reinstate the seller before approving this listing.",
         )
+      const approved = input.decision === "approved"
+      if (approved && input.photoDetailsConfirmed !== true)
+        throw new HttpError(
+          400,
+          "Confirm that the photos match the vehicle make, model and colour before approving.",
+        )
       const now = this.now(),
         reviewedBy = { id: user.id, name: user.name }
+      const photoConfirmation = approved ? { photoDetailsConfirmed: true } : {}
       state.listingReviewHistory ??= []
       state.listingReviewHistory.push({
         id: randomUUID(),
@@ -116,6 +124,7 @@ export class ListingReviewService {
         reviewedBy,
         decision: input.decision,
         reason,
+        ...photoConfirmation,
         vehicle: `${car.year} ${car.brand} ${car.model} ${car.variant}`,
       })
       car.moderation = {
@@ -125,11 +134,11 @@ export class ListingReviewService {
         reviewedAt: now,
         reviewedBy,
         reason,
+        ...photoConfirmation,
       }
-      car.status = input.decision === "approved" ? "live" : "rejected"
-      car.startedAt = input.decision === "approved" ? now : null
-      car.endsAt =
-        input.decision === "approved" ? now + car.endsIn * 1000 : null
+      car.status = approved ? "live" : "rejected"
+      car.startedAt = approved ? now : null
+      car.endsAt = approved ? now + car.endsIn * 1000 : null
       car.updatedAt = now
       state.auctions[id] = {
         ...initialAuction(car, { now }),

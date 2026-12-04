@@ -5,9 +5,15 @@ import SellerApplication, {
 } from "../pages/SellerApplication.jsx"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { createHashRouter, Link } from "react-router"
-import { Layout, Page, btn, cx } from "../components/ui.jsx"
+import { Page, btn, cx } from "../components/ui.jsx"
+import { Layout } from "./Layout.jsx"
 import Landing from "../pages/Landing.jsx"
 import Auth from "../pages/Auth.jsx"
+import {
+  ForgotPassword,
+  ResetPassword,
+  VerifyEmail,
+} from "../pages/AccountRecovery.jsx"
 import Browse from "../pages/Browse.jsx"
 import Detail from "../pages/Detail.jsx"
 import Auction from "../pages/Auction.jsx"
@@ -15,6 +21,8 @@ import { Compare, Favourites, Notifications, Profile } from "../pages/Buyer.jsx"
 import Messages from "../pages/Messages.jsx"
 import AdminMessageReports from "../pages/AdminMessageReports.jsx"
 import AdminInspectionDisputes from "../pages/AdminInspectionDisputes.jsx"
+import AdminListingReviews from "../pages/AdminListingReviews.jsx"
+import AdminUsers from "../pages/AdminUsers.jsx"
 import Transaction from "../pages/Transaction.jsx"
 import {
   SellerDashboard,
@@ -22,12 +30,7 @@ import {
   EditListing,
   ManageAuction,
 } from "../pages/Seller.jsx"
-import {
-  AdminDashboard,
-  AdminUsers,
-  AdminModeration,
-  AdminAuctions,
-} from "../pages/Admin.jsx"
+import { AdminDashboard, AdminAuctions } from "../pages/Admin.jsx"
 const NotFound = () => {
   const { t: tr } = useI18n()
   return (
@@ -55,6 +58,9 @@ export const router = createHashRouter([
     children: [
       { index: true, Component: Landing },
       { path: "auth", Component: Auth },
+      { path: "forgot-password", Component: ForgotPassword },
+      { path: "reset-password", Component: ResetPassword },
+      { path: "verify-email", Component: VerifyEmail },
       {
         path: "seller/apply",
         Component: protectedPage(SellerApplication, ["buyer"]),
@@ -120,7 +126,7 @@ export const router = createHashRouter([
       },
       {
         path: "admin/moderation",
-        Component: protectedPage(AdminModeration, ["admin"]),
+        Component: protectedPage(AdminListingReviews, ["admin"]),
       },
       {
         path: "admin/auctions",

@@ -3,10 +3,6 @@ import { VEHICLE_MODELS } from "../../shared/vehicles.js"
 import { MARKET_SOURCES, marketSearchUrl } from "../../shared/marketSources.js"
 
 export const REFERENCE_MAX_AGE = 30 * 86400000
-const models = {
-  ...VEHICLE_MODELS,
-  Toyota: [...VEHICLE_MODELS.Toyota, "Corolla Altis"],
-}
 const normalize = (value) => value.toLowerCase().replace(/[^a-z0-9]/g, "")
 const invalid = (message) => {
   throw new HttpError(400, message)
@@ -25,12 +21,12 @@ const text = (value, name, optional = false) => {
 function vehicleFields(input, now) {
   if (!input || typeof input !== "object" || Array.isArray(input))
     invalid("Provide a vehicle object.")
-  const brand = Object.keys(models).find(
+  const brand = Object.keys(VEHICLE_MODELS).find(
     (key) => normalize(key) === normalize(text(input.brand, "Brand")),
   )
   const model =
     brand &&
-    models[brand].find(
+    VEHICLE_MODELS[brand].find(
       (key) => normalize(key) === normalize(text(input.model, "Model")),
     )
   if (!model) invalid("Choose a supported brand and model for comparison.")
@@ -50,7 +46,7 @@ function vehicleFields(input, now) {
   return { brand, model, year: input.year, variant, transmission, fuel }
 }
 
-export function variantKey(vehicle) {
+function variantKey(vehicle) {
   let value = vehicle.variant.toLowerCase()
   // Only known naming aliases are equated. Unknown trims remain distinct.
   if (vehicle.brand === "Perodua" && ["Myvi", "Axia"].includes(vehicle.model))
@@ -89,7 +85,7 @@ export function validateComparison(input, now = Date.now()) {
   return { vehicle: { ...vehicle, mileage: input.mileage ?? null }, filters }
 }
 
-export function referenceUrl(sourceId, value) {
+function referenceUrl(sourceId, value) {
   const source = MARKET_SOURCES.find((row) => row.id === sourceId)
   let url
   try {
@@ -302,12 +298,13 @@ export function compareReferences(records, input, now = Date.now()) {
 }
 
 export class MarketComparisonService {
-  constructor(repository, { now = () => Date.now() } = {}) {
+  constructor(repository, { now = Date.now, feed } = {}) {
     this.repository = repository
     this.now = now
+    this.feed = feed
   }
   async compare(input) {
-    // Reject malformed queries before touching storage. No request fetches a third-party URL.
+    // Reject malformed queries before reading saved observations or the configured feed.
     validateComparison(input, this.now())
     let records
     try {
@@ -321,6 +318,17 @@ export class MarketComparisonService {
         "Saved market references could not be loaded. Check the reference data file.",
       )
     }
-    return compareReferences(records, input, this.now())
+    if (!this.feed) return compareReferences(records, input, this.now())
+
+    const { status, observations } = await this.feed()
+    const newest = new Map(records.map((row) => [row.id, row]))
+    for (const row of observations) {
+      const saved = newest.get(row.id)
+      if (!saved || row.recordedAt >= saved.recordedAt) newest.set(row.id, row)
+    }
+    return {
+      ...compareReferences([...newest.values()], input, this.now()),
+      feedStatus: status,
+    }
   }
 }

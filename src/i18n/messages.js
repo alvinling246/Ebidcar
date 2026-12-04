@@ -1,5 +1,181 @@
 // English UI keys with [Simplified Chinese, Malay] translations.
 export const messages = {
+  "Forgot password?": ["忘记密码？", "Lupa kata laluan?"],
+  "Forgot your password?": ["忘记了密码？", "Lupa kata laluan anda?"],
+  "Enter the address you verified on your Ebidcar account.": [
+    "请输入您在 Ebidcar 账户中已验证的邮箱地址。",
+    "Masukkan alamat e-mel yang telah anda sahkan untuk akaun Ebidcar anda.",
+  ],
+  "If the address belongs to a verified account, you will receive a password reset link.":
+    [
+      "如果该地址已在账户中验证，您将收到密码重置链接。",
+      "Jika alamat itu telah disahkan untuk akaun, anda akan menerima pautan tetapan semula kata laluan.",
+    ],
+  "Check your inbox and spam folder. Wait a minute before requesting another link.":
+    [
+      "请检查收件箱和垃圾邮件文件夹。等待一分钟后再申请新链接。",
+      "Semak peti masuk dan folder spam anda. Tunggu satu minit sebelum meminta pautan baharu.",
+    ],
+  "Send reset link": ["发送重置链接", "Hantar pautan tetapan semula"],
+  "Back to login": ["返回登录", "Kembali ke log masuk"],
+  "Reset your password": ["重置密码", "Tetapkan semula kata laluan"],
+  "Save new password": ["保存新密码", "Simpan kata laluan baharu"],
+  "Request a new reset link": [
+    "申请新的重置链接",
+    "Minta pautan tetapan semula baharu",
+  ],
+  "Password reset. Log in with your new password.": [
+    "密码已重置，请使用新密码登录。",
+    "Kata laluan telah ditetapkan semula. Log masuk dengan kata laluan baharu anda.",
+  ],
+  "Verify your email": ["验证邮箱", "Sahkan e-mel anda"],
+  "Log in to the account that requested this link, then confirm your email.": [
+    "请登录申请此链接的账户，然后确认验证邮箱。",
+    "Log masuk ke akaun yang meminta pautan ini, kemudian sahkan e-mel anda.",
+  ],
+  "Confirm email verification": ["确认验证邮箱", "Sahkan alamat e-mel"],
+  "This email link is invalid or expired. Request a new one.": [
+    "此电子邮件链接无效或已过期，请重新申请。",
+    "Pautan e-mel ini tidak sah atau telah tamat tempoh. Minta pautan baharu.",
+  ],
+  "Email delivery is unavailable. Try again later.": [
+    "邮件发送服务暂不可用，请稍后重试。",
+    "Penghantaran e-mel tidak tersedia. Cuba lagi kemudian.",
+  ],
+  "Resend test mode can only send emails to the address on the Resend account.":
+    [
+      "Resend 测试模式只能向 Resend 账户绑定的邮箱地址发送邮件。",
+      "Mod ujian Resend hanya boleh menghantar e-mel ke alamat yang didaftarkan pada akaun Resend.",
+    ],
+  "Contact verification": ["联系方式验证", "Pengesahan maklumat hubungan"],
+  "Email verified": ["邮箱已验证", "E-mel disahkan"],
+  "Verify your email to enable password recovery.": [
+    "验证邮箱后即可使用密码找回功能。",
+    "Sahkan e-mel anda untuk mengaktifkan pemulihan kata laluan.",
+  ],
+  "Send verification link": ["发送验证链接", "Hantar pautan pengesahan"],
+  "Check your email for the verification link.": [
+    "请查看电子邮件中的验证链接。",
+    "Semak e-mel anda untuk mendapatkan pautan pengesahan.",
+  ],
+  "Mobile phone": ["手机", "Telefon bimbit"],
+  "Verified phone: {0}": ["已验证手机：{0}", "Telefon disahkan: {0}"],
+  "Verify your email before requesting an SMS code.": [
+    "请先验证邮箱，再申请短信验证码。",
+    "Sahkan e-mel anda sebelum meminta kod SMS.",
+  ],
+  "SMS verification is unavailable. Try again later.": [
+    "短信验证暂不可用，请稍后重试。",
+    "Pengesahan SMS tidak tersedia. Cuba lagi kemudian.",
+  ],
+  "Malaysian mobile number": ["马来西亚手机号码", "Nombor mudah alih Malaysia"],
+  "New mobile number": ["新手机号码", "Nombor mudah alih baharu"],
+  "Send SMS code": ["发送短信验证码", "Hantar kod SMS"],
+  "Enter the code sent to {0}.": [
+    "请输入发送到 {0} 的验证码。",
+    "Masukkan kod yang dihantar ke {0}.",
+  ],
+  "SMS code": ["短信验证码", "Kod SMS"],
+  "Verify phone": ["验证手机", "Sahkan telefon"],
+  "Enter a Malaysian mobile number, such as 0123456789.": [
+    "请输入马来西亚手机号码，例如 0123456789。",
+    "Masukkan nombor mudah alih Malaysia, seperti 0123456789.",
+  ],
+  "This SMS code is invalid or expired. Request a new code.": [
+    "此短信验证码无效或已过期，请重新申请。",
+    "Kod SMS ini tidak sah atau telah tamat tempoh. Minta kod baharu.",
+  ],
+  "This phone number is already verified.": [
+    "此手机号码已验证。",
+    "Nombor telefon ini sudah disahkan.",
+  ],
+  "Wait one minute before requesting another SMS code.": [
+    "请等待一分钟后再申请验证码。",
+    "Tunggu satu minit sebelum meminta kod SMS yang lain.",
+  ],
+  "Too many SMS requests. Try again later.": [
+    "短信请求过多，请稍后重试。",
+    "Terlalu banyak permintaan SMS. Cuba lagi kemudian.",
+  ],
+  "Enter the code from your SMS.": [
+    "请输入短信中的验证码。",
+    "Masukkan kod daripada SMS anda.",
+  ],
+  "Checking price references…": [
+    "正在查询价格参考……",
+    "Menyemak rujukan harga…",
+  ],
+  "Price feed checked": ["已查询价格数据源", "Suapan harga disemak"],
+  "Price feed unavailable. Showing saved references when available.": [
+    "价格数据源暂时无法连接。系统将显示已有的价格参考。",
+    "Suapan harga tidak tersedia. Rujukan tersimpan dipaparkan jika ada.",
+  ],
+  "Dated asking prices from the feed and saved references. Check the source for availability and fees.":
+    [
+      "挂牌价来自数据源和已保存的参考，并注明记录日期。请在原网站确认车辆状态和费用。",
+      "Harga tawaran bertarikh daripada suapan dan rujukan tersimpan. Semak ketersediaan dan caj di laman sumber.",
+    ],
+  "No reference prices match these filters. Open a marketplace link to check current listings.":
+    [
+      "没有符合此筛选条件的参考价格。请打开平台链接查看当前车源。",
+      "Tiada harga rujukan yang sepadan dengan penapis ini. Buka pautan platform untuk menyemak iklan semasa.",
+    ],
+  "Check similar cars": ["查看相似车辆", "Semak kereta serupa"],
+  "Includes similar cars": ["包含相似车辆", "Termasuk kereta serupa"],
+  "Reload price references": ["重新加载价格参考", "Muat semula rujukan harga"],
+  "Malaysia’s used car marketplace": [
+    "马来西亚二手车交易平台",
+    "Platform jual beli kereta terpakai di Malaysia",
+  ],
+  "Find your next car.": ["找到您的下一辆车。", "Cari kereta idaman anda."],
+  "Bid live.": ["实时竞拍。", "Bida secara langsung."],
+  "Follow live auctions, compare asking prices, and bid on used cars across Malaysia.":
+    [
+      "关注实时拍卖、比较挂牌价，并竞拍马来西亚各地的二手车。",
+      "Ikuti lelongan langsung, bandingkan harga tawaran dan bida kereta terpakai di seluruh Malaysia.",
+    ],
+  "Sell a car": ["出售车辆", "Jual kereta"],
+  "Live auction": ["实时拍卖", "Lelongan langsung"],
+  "{0} auction live right now": [
+    "目前有 {0} 场拍卖进行中",
+    "{0} lelongan sedang berlangsung",
+  ],
+  "{0} auctions live right now": [
+    "目前有 {0} 场拍卖进行中",
+    "{0} lelongan sedang berlangsung",
+  ],
+  "Browse by brand": ["按品牌浏览", "Lihat mengikut jenama"],
+  "Up to {0}": ["不超过 {0}", "Sehingga {0}"],
+  "Ending soonest first": [
+    "优先显示即将结束的拍卖",
+    "Lelongan yang tamat dahulu dipaparkan dahulu",
+  ],
+  "Price guidance and selling": [
+    "价格参考和车辆出售",
+    "Panduan harga dan jualan kereta",
+  ],
+  "Compare prices before you bid": [
+    "出价前先比较价格",
+    "Bandingkan harga sebelum membida",
+  ],
+  "Check dated asking prices from other Malaysian marketplaces and see an experimental AI estimate when historical data supports it.":
+    [
+      "查看马来西亚其他平台注明采集日期的挂牌价，并在历史数据充足时查看实验性 AI 估价。",
+      "Semak harga tawaran bertarikh daripada platform lain di Malaysia dan lihat anggaran AI eksperimen apabila data sejarah mencukupi.",
+    ],
+  "See vehicle price details": [
+    "查看车辆价格详情",
+    "Lihat butiran harga kenderaan",
+  ],
+  "Sell your car on Ebidcar": [
+    "在 Ebidcar 出售您的车辆",
+    "Jual kereta anda di Ebidcar",
+  ],
+  "Add your car’s details and photos, set your asking and auction prices, and submit it for review.":
+    [
+      "添加车辆资料和照片，设置挂牌价和拍卖价格，然后提交审核。",
+      "Masukkan butiran dan gambar kereta, tetapkan harga tawaran dan lelongan, kemudian hantar iklan untuk semakan.",
+    ],
   "Inspection appointment": ["验车预约", "Janji temu pemeriksaan"],
   "Confirmed appointment": ["已确认的预约", "Janji temu disahkan"],
   "The scheduled time has passed.": [
@@ -303,9 +479,48 @@ export const messages = {
       "Bidaan, pembelian, perubahan penyenaraian dan mesej baharu dihentikan sementara. Anda masih boleh mengurus urus niaga sedia ada dan melihat sejarah anda.",
     ],
   "View transactions": ["查看交易", "Lihat urus niaga"],
-  "The overview charts and auction reports use sample data.": [
-    "概览图表和拍卖报告使用示例数据。",
-    "Carta ringkasan dan laporan lelongan menggunakan data contoh.",
+  "Platform overview": ["平台概览", "Gambaran keseluruhan platform"],
+  "Last 7 days · Malaysia time": [
+    "最近 7 天 · 马来西亚时间",
+    "7 hari terakhir · Waktu Malaysia",
+  ],
+  "Bids today": ["今日出价", "Bidaan hari ini"],
+  "Customer bids": ["买家出价次数", "Bidaan pembeli"],
+  "Customer bids per day": ["每日买家出价次数", "Bidaan pembeli harian"],
+  "New accounts": ["新账户", "Akaun baharu"],
+  "New accounts per day": ["每日新增账户", "Akaun baharu harian"],
+  "Auction monitoring & reports": [
+    "拍卖监控与报告",
+    "Pemantauan dan laporan lelongan",
+  ],
+  "Published auctions and open review queues.": [
+    "已发布的拍卖及待处理审核事项。",
+    "Lelongan yang diterbitkan dan semakan yang belum selesai.",
+  ],
+  "Export report (CSV)": ["导出报告（CSV）", "Eksport laporan (CSV)"],
+  "Highest customer bid / opening price": [
+    "最高买家出价 / 起拍价",
+    "Bidaan tertinggi pembeli / harga pembukaan",
+  ],
+  "Auction status": ["拍卖状态", "Status lelongan"],
+  "Reserve not met": ["未达保留价", "Harga rizab belum dicapai"],
+  "Published auctions": ["已发布的拍卖", "Lelongan yang diterbitkan"],
+  "No published auctions yet.": [
+    "暂无已发布的拍卖。",
+    "Tiada lelongan diterbitkan lagi.",
+  ],
+  "Review queues": ["待处理审核事项", "Semakan yang belum selesai"],
+  "Loading admin report…": [
+    "正在加载管理报告…",
+    "Memuatkan laporan pentadbir…",
+  ],
+  "Could not load the admin report.": [
+    "无法加载管理报告。",
+    "Laporan pentadbir tidak dapat dimuatkan.",
+  ],
+  "Showing the last saved report view. Refresh failed.": [
+    "刷新失败，正在显示上次加载的报告。",
+    "Muat semula gagal. Laporan terakhir yang dimuatkan sedang dipaparkan.",
   ],
   "Your account was suspended.": [
     "您的账户已被暂停。",
@@ -431,6 +646,96 @@ export const messages = {
     "Luluskan dan mulakan lelongan",
   ],
   "Reject listing": ["拒绝车源", "Tolak penyenaraian"],
+  "Declared make and model": [
+    "申报的品牌和车型",
+    "Jenama dan model yang dinyatakan",
+  ],
+  "Declared colour": ["申报的车身颜色", "Warna badan yang dinyatakan"],
+  "Include a clear exterior photo showing the badge and body colour.": [
+    "请上传一张能清楚看到车标和车身颜色的外观照片。",
+    "Sertakan foto luaran yang jelas menunjukkan lencana dan warna badan kereta.",
+  ],
+  "Check photo details": [
+    "核对照片与车辆资料",
+    "Semak foto dan butiran kereta",
+  ],
+  "Checking photo details…": [
+    "正在核对照片与车辆资料……",
+    "Sedang menyemak foto dan butiran kereta…",
+  ],
+  "Photo mismatch found": [
+    "照片与车辆资料不符",
+    "Foto tidak sepadan dengan butiran kereta",
+  ],
+  "Possible photo mismatch": [
+    "照片可能与车辆资料不符",
+    "Foto mungkin tidak sepadan dengan butiran kereta",
+  ],
+  "No obvious mismatch found": [
+    "未发现明显不符",
+    "Tiada perbezaan ketara dikesan",
+  ],
+  "Admin photo review needed": [
+    "照片须由管理员核对",
+    "Foto memerlukan semakan pentadbir",
+  ],
+  "Photo {0} matches a reference for {1}.": [
+    "第{0}张照片与{1}的参考照片相符。",
+    "Foto {0} sepadan dengan foto rujukan bagi {1}.",
+  ],
+  "Photo {0} appears to show {1}.": [
+    "第{0}张照片看起来是{1}。",
+    "Foto {0} kelihatan menunjukkan {1}.",
+  ],
+  "Photo {0} matches a reference with {1} body paint.": [
+    "第{0}张照片与车身颜色为{1}的参考照片相符。",
+    "Foto {0} sepadan dengan foto rujukan yang menunjukkan warna badan {1}.",
+  ],
+  "Photo {0} appears to have {1} body paint.": [
+    "第{0}张照片中的车身颜色看起来是{1}。",
+    "Warna badan dalam foto {0} kelihatan {1}.",
+  ],
+  black: ["黑色", "hitam"],
+  white: ["白色", "putih"],
+  grey: ["灰色", "kelabu"],
+  gray: ["灰色", "kelabu"],
+  silver: ["银色", "perak"],
+  red: ["红色", "merah"],
+  maroon: ["栗红色", "merah manggis"],
+  blue: ["蓝色", "biru"],
+  green: ["绿色", "hijau"],
+  yellow: ["黄色", "kuning"],
+  orange: ["橙色", "jingga"],
+  brown: ["棕色", "coklat"],
+  beige: ["米色", "kuning air"],
+  gold: ["金色", "emas"],
+  purple: ["紫色", "ungu"],
+  "Correct the listed details or replace the photo before submitting.": [
+    "请更正车源资料或更换照片后再提交。",
+    "Betulkan butiran penyenaraian atau ganti foto sebelum menghantar.",
+  ],
+  "Review the flagged photos and correct any differences before submitting.": [
+    "请检查标记的照片，并在提交前更正任何不符之处。",
+    "Semak foto yang ditandakan dan betulkan sebarang perbezaan sebelum menghantar.",
+  ],
+  "An admin will compare your photos and vehicle details before approval.": [
+    "管理员会在批准前核对照片与车辆资料。",
+    "Pentadbir akan membandingkan foto dan butiran kenderaan anda sebelum meluluskan penyenaraian.",
+  ],
+  "I confirm the photos match the declared make, model and colour.": [
+    "我确认照片与申报的品牌、车型和车身颜色相符。",
+    "Saya mengesahkan foto sepadan dengan jenama, model dan warna yang dinyatakan.",
+  ],
+  "A reference photo conflicts with the car details. Correct the details or replace the photo.":
+    [
+      "参考照片与车辆资料不符。请更正资料或更换照片。",
+      "Foto rujukan bercanggah dengan butiran kereta. Betulkan butiran atau ganti foto.",
+    ],
+  "Confirm that the photos match the vehicle make, model and colour before approving.":
+    [
+      "请先确认照片与车辆的品牌、车型和车身颜色相符，再批准车源。",
+      "Sahkan foto sepadan dengan jenama, model dan warna kenderaan sebelum meluluskan penyenaraian.",
+    ],
   "Approval starts the full selected auction duration. Listing approval does not verify vehicle ownership or condition.":
     [
       "批准后将开始完整的所选拍卖时长。车源批准并不代表已核实车辆所有权或车况。",
@@ -449,6 +754,49 @@ export const messages = {
   "Listing rejected": ["车源未通过审核", "Penyenaraian ditolak"],
   "Rejection reason": ["拒绝原因", "Sebab penolakan"],
   "Review history": ["审核记录", "Sejarah semakan"],
+  "Review history pages": ["审核记录分页", "Halaman sejarah semakan"],
+  "Review queue pages": ["车源审核分页", "Halaman barisan semakan"],
+  "User accounts pages": ["用户账户分页", "Halaman akaun pengguna"],
+  "Account decision history pages": [
+    "账户处理记录分页",
+    "Halaman sejarah keputusan akaun",
+  ],
+  "Seller applications pages": ["卖家申请分页", "Halaman permohonan penjual"],
+  "Message reports pages": ["消息举报分页", "Halaman laporan mesej"],
+  "Inspection disputes pages": [
+    "验车争议分页",
+    "Halaman pertikaian pemeriksaan",
+  ],
+  "Published auctions pages": [
+    "已发布拍卖分页",
+    "Halaman lelongan diterbitkan",
+  ],
+  "Browse results pages": ["找车结果分页", "Halaman hasil carian kereta"],
+  "Saved cars pages": ["收藏车辆分页", "Halaman kereta disimpan"],
+  "Notifications pages": ["通知分页", "Halaman pemberitahuan"],
+  "Purchases and deposits pages": [
+    "购车与订金分页",
+    "Halaman pembelian dan deposit",
+  ],
+  "Active bids pages": ["进行中出价分页", "Halaman bidaan aktif"],
+  "Bidding history pages": ["出价记录分页", "Halaman sejarah bidaan"],
+  "Seller attention pages": ["卖家待处理事项分页", "Halaman tindakan penjual"],
+  "Seller listings pages": ["卖家车源分页", "Halaman penyenaraian penjual"],
+  "Transaction progress pages": ["交易进度分页", "Halaman kemajuan urus niaga"],
+  "Completed sales pages": ["已完成销售分页", "Halaman jualan selesai"],
+  "Live bid monitor pages": ["实时出价记录分页", "Halaman pemantauan bidaan"],
+  "Buyer messages pages": ["买家消息分页", "Halaman mesej pembeli"],
+  "Conversation pages": ["会话分页", "Halaman perbualan"],
+  "Chat history pages": ["聊天记录分页", "Halaman sejarah sembang"],
+  "Live bid history pages": [
+    "实时出价记录分页",
+    "Halaman sejarah bidaan langsung",
+  ],
+  "Refund history pages": ["退款记录分页", "Halaman sejarah bayaran balik"],
+  "Source listing pages": ["来源车源分页", "Halaman penyenaraian sumber"],
+  "Previous page": ["上一页", "Halaman sebelumnya"],
+  "Next page": ["下一页", "Halaman seterusnya"],
+  "Go to page {0}": ["转到第 {0} 页", "Pergi ke halaman {0}"],
   "Delete listing": ["删除车源", "Padam penyenaraian"],
   "Listing deleted": ["车源已删除", "Penyenaraian dipadam"],
   "No listing decisions yet.": [
@@ -1672,6 +2020,12 @@ export const messages = {
   "Select a conversation": ["选择聊天", "Pilih perbualan"],
   "Seller dashboard": ["卖家控制面板", "Papan pemuka penjual"],
   "Seller notes": ["卖家备注", "Nota penjual"],
+  "Demo listing": ["演示车源", "Iklan demo"],
+  "Demo listing. Photos illustrate the model.": [
+    "演示车源。照片仅供车型参考。",
+    "Iklan demo. Foto ini menunjukkan contoh model.",
+  ],
+  Resized: ["已调整尺寸", "Saiz diubah"],
   "Seller phone numbers stay private. Use Contact Seller to chat on Ebidcar; contact details can be shared after the deposit is paid, with both sides&rsquo; consent.":
     [
       "卖家的电话号码保持保密。请使用“联系卖家”在Ebidcar沟通；支付订金且双方同意后，可分享联系方式。",
@@ -2411,9 +2765,9 @@ export const messages = {
     "Log masuk dengan e-mel dan kata laluan berdaftar anda.",
   ],
   "Account type": ["账户类型", "Jenis akaun"],
-  "Use a password between 15 and 128 characters.": [
-    "请使用15至128个字符的密码。",
-    "Gunakan kata laluan antara 15 hingga 128 aksara.",
+  "Use a password between {0} and {1} characters.": [
+    "请使用{0}至{1}个字符的密码。",
+    "Gunakan kata laluan antara {0} hingga {1} aksara.",
   ],
   "Please wait…": ["请稍候…", "Sila tunggu…"],
   "Loading your account…": ["正在加载您的账户…", "Memuatkan akaun anda…"],
@@ -2422,6 +2776,7 @@ export const messages = {
     "Akaun anda tidak boleh mengakses halaman ini.",
   ],
   "Account security": ["账户安全", "Keselamatan akaun"],
+  "Account settings": ["账户设置", "Tetapan akaun"],
   "Changing your password signs out every session. Log in again with your new password.":
     [
       "更改密码后所有会话将退出。请使用新密码重新登录。",
@@ -2539,14 +2894,9 @@ export const messages = {
   ],
   "Accept offer": ["接受报价", "Terima tawaran"],
   "Decline offer": ["拒绝报价", "Tolak tawaran"],
-  "These are sample contact numbers. Phone verification is not connected yet.":
-    [
-      "这些是示例电话号码，手机验证服务尚未接入。",
-      "Ini ialah nombor hubungan contoh. Pengesahan telefon belum disambungkan.",
-    ],
-  "Admin charts and moderation controls still use sample data.": [
-    "管理员图表和审核控件仍使用示例数据。",
-    "Carta pentadbir dan kawalan moderasi masih menggunakan data contoh.",
+  "These are sample contact numbers for this demo.": [
+    "这些是演示用的示例电话号码。",
+    "Ini ialah nombor hubungan contoh untuk demo ini.",
   ],
   "Register once to buy and bid. Apply for a seller profile after login.": [
     "注册账户即可购买和竞拍，登录后可申请卖家资料。",
@@ -2708,11 +3058,6 @@ export const messages = {
   Rejected: ["已拒绝", "Ditolak"],
   All: ["全部", "Semua"],
   "Continue browsing": ["继续浏览", "Teruskan menyemak imbas"],
-  "Other admin screens use sample data. Seller application reviews are saved.":
-    [
-      "其他管理页面使用示例数据，卖家申请的审核结果会保存。",
-      "Skrin pentadbir lain menggunakan data contoh. Semakan permohonan penjual disimpan.",
-    ],
   "Experimental AI estimate": ["实验性AI估价", "Anggaran AI eksperimen"],
   "Sample or legacy price range": [
     "示例或旧有价格范围",
@@ -2721,6 +3066,39 @@ export const messages = {
   "Formula price range": ["公式价格范围", "Julat harga formula"],
   "External price range": ["外部服务价格范围", "Julat harga perkhidmatan luar"],
   "Insufficient data": ["数据不足", "Data tidak mencukupi"],
+  "Synthetic demo estimate": ["合成数据演示估价", "Anggaran demo sintetik"],
+  "Trained on simulated asking prices for demonstration.": [
+    "使用模拟要价训练，仅供演示。",
+    "Dilatih menggunakan harga diminta simulasi untuk demonstrasi.",
+  ],
+  "Assumptions dated": ["假设参考日期", "Tarikh andaian"],
+  "Performance on real Malaysian listings has not been verified.": [
+    "尚未使用马来西亚真实车源验证其表现。",
+    "Prestasinya pada penyenaraian sebenar di Malaysia belum disahkan.",
+  ],
+  "This vehicle is outside the simulated dataset's coverage.": [
+    "这辆车超出模拟数据集的覆盖范围。",
+    "Kenderaan ini di luar liputan set data simulasi.",
+  ],
+  "The synthetic demo covers petrol vehicles.": [
+    "合成数据演示涵盖汽油车。",
+    "Demo sintetik meliputi kenderaan petrol.",
+  ],
+  "This year, engine and transmission combination is outside the synthetic demo's coverage.":
+    [
+      "演示数据未涵盖此年份、发动机与变速箱的组合。",
+      "Gabungan tahun, enjin dan transmisi ini di luar liputan demo sintetik.",
+    ],
+  "Mileage is outside the synthetic demo's range for this vehicle specification.":
+    [
+      "此车型规格的行驶里程超出合成数据演示范围。",
+      "Perbatuan di luar julat demo sintetik bagi spesifikasi kenderaan ini.",
+    ],
+  "You can still submit with your own prices. Check the dated asking prices below if comparable listings are available.":
+    [
+      "您仍可自行定价并提交车源。如果有可比车源，请参考下方标有记录日期的要价。",
+      "Anda masih boleh menghantar penyenaraian dengan harga anda sendiri. Semak harga diminta berserta tarikh di bawah jika penyenaraian setanding tersedia.",
+    ],
   "Estimate unavailable": ["暂无估价", "Anggaran tidak tersedia"],
   "Historical asking-price estimate, not a current valuation.": [
     "基于历史要价的估计，并非当前市场估值。",

@@ -41,7 +41,8 @@ test(
         "export { InspectionAppointment } from '../../../src/components/InspectionAppointment.jsx';",
         "export { default as Landing } from '../../../src/pages/Landing.jsx';",
         "export { AppContext } from '../../../src/context/AppContext.js';",
-        "export { BuyNowButton, DepositPanel, Layout, CarCard } from '../../../src/components/ui.jsx';",
+        "export { BuyNowButton, DepositPanel, CarCard } from '../../../src/components/ui.jsx';",
+        "export { Layout } from '../../../src/app/Layout.jsx';",
         "export { BuyNowSettings } from '../../../src/components/BuyNowSettings.jsx';",
         "export { default as Auction } from '../../../src/pages/Auction.jsx';",
         "export { MarketComparisonResults, MarketPriceComparison, MarketComparisonOverview } from '../../../src/components/MarketPriceComparison.jsx';",
@@ -49,6 +50,8 @@ test(
         "export { ManageAuction, CreateListing, ListingDraftCard } from '../../../src/pages/Seller.jsx';",
         "export { default as Browse } from '../../../src/pages/Browse.jsx';",
         "export { default as Auth } from '../../../src/pages/Auth.jsx';",
+        "export { default as Account } from '../../../src/pages/Account.jsx';",
+        "export { ForgotPassword, ResetPassword, VerifyEmail } from '../../../src/pages/AccountRecovery.jsx';",
         "export { default as Messages } from '../../../src/pages/Messages.jsx';",
         "export { Notifications } from '../../../src/pages/Buyer.jsx';",
         "export { LanguageProvider } from '../../../src/i18n/LanguageProvider.jsx';",
@@ -60,6 +63,7 @@ test(
         "export { PriceEstimate } from '../../../src/components/PriceEstimate.jsx';",
         "export { SellerApplicationForm, ApplicationStatus, SellerApplicationQueue } from '../../../src/pages/SellerApplication.jsx';",
         "export { ListingReviewQueue } from '../../../src/pages/AdminListingReviews.jsx';",
+        "export { AdminDashboard, AdminAuctions } from '../../../src/pages/Admin.jsx';",
         "export { SellerPendingListing, ListingReviewStatus } from '../../../src/components/ListingReviewStatus.jsx';",
       ].join("\n"),
     )
@@ -95,6 +99,10 @@ test(
       ListingDraftCard,
       Browse,
       Auth,
+      Account,
+      ForgotPassword,
+      ResetPassword,
+      VerifyEmail,
       Messages,
       Notifications,
       LanguageProvider,
@@ -110,6 +118,8 @@ test(
       ApplicationStatus,
       SellerApplicationQueue,
       ListingReviewQueue,
+      AdminDashboard,
+      AdminAuctions,
       SellerPendingListing,
       ListingReviewStatus,
     } = await import(pathToFileURL(path.join(directory, output.fileName)).href)
@@ -164,6 +174,94 @@ test(
           ),
         ),
       )
+
+    await t.test(
+      "admin reporting renders saved prices, counts and the CSV download",
+      () => {
+        const value = {
+          ...context,
+          role: "admin",
+          adminReport: {
+            totals: { users: 26, activeAuctions: 1, bidsToday: 4 },
+            days: [{ date: "2026-11-23", bids: 4, users: 2 }],
+            auctions: [
+              {
+                ...car,
+                askingPrice: 48000,
+                bidPrice: 40100,
+                bidCount: 4,
+                status: "live",
+              },
+            ],
+            queues: {
+              moderation: 1,
+              sellerApplications: 2,
+              messageReports: 3,
+              inspectionDisputes: 0,
+            },
+          },
+        }
+        const overview = render(React.createElement(AdminDashboard), value)
+        assert.match(overview, /Bids today<\/p>/)
+        assert.match(overview, />4<\/p>/)
+        const auctions = render(React.createElement(AdminAuctions), value)
+        assert.match(
+          auctions,
+          /href="\/api\/admin\/reports\/auctions.csv" download=""/,
+        )
+        assert.match(auctions, /RM[\s\u00a0]*48,000/)
+        assert.match(auctions, /RM[\s\u00a0]*40,100/)
+        assert.match(auctions, /href="\/admin\/inspection-disputes"/)
+        assert.match(
+          render(React.createElement(AdminAuctions), value, null, "ms"),
+          /Eksport laporan \(CSV\)/,
+        )
+      },
+    )
+
+    await t.test(
+      "login and recovery forms render with translated labels and keep the token out of form fields",
+      () => {
+        const token = "a".repeat(43)
+        const login = render(React.createElement(Auth), context, "/auth", "ms")
+        assert.match(login, /href="\/forgot-password"[^>]*>Lupa kata laluan\?/)
+        const register = render(
+          React.createElement(Auth),
+          context,
+          "/auth?mode=register",
+          "ms",
+        )
+        assert.match(register, /minLength="8"/i)
+        assert.match(
+          register,
+          /Gunakan kata laluan antara 8 hingga 128 aksara\./,
+        )
+        const forgot = render(
+          React.createElement(ForgotPassword),
+          context,
+          "/forgot-password",
+          "zh-Hans",
+        )
+        assert.match(forgot, /发送重置链接/)
+        const reset = render(
+          React.createElement(ResetPassword),
+          context,
+          `/reset-password?token=${token}`,
+          "ms",
+        )
+        assert.match(reset, /Simpan kata laluan baharu/)
+        assert.match(reset, /autoComplete="new-password"/i)
+        assert.match(reset, /minLength="8"/i)
+        assert.ok(!reset.includes(token))
+        const verify = render(
+          React.createElement(VerifyEmail),
+          context,
+          `/verify-email?token=${token}`,
+        )
+        assert.match(verify, /href="\/auth\?from=%2Fverify-email%3Ftoken%3D/)
+        assert.ok(verify.includes(token))
+      },
+    )
 
     await t.test(
       "inspection rescheduling keeps the confirmed appointment visible and lets only the recipient accept",
@@ -228,6 +326,17 @@ test(
             revision: 1,
             submittedAt: now,
             history: [],
+            photoCheck: {
+              status: "possible_mismatch",
+              findings: [
+                {
+                  photoIndex: 0,
+                  field: "vehicle",
+                  observed: "Proton Saga",
+                  evidence: "vision",
+                },
+              ],
+            },
           },
         }
         const value = {
@@ -257,6 +366,22 @@ test(
             language,
           )
           assert.ok(queue.includes("<textarea"))
+          assert.match(queue, /type="checkbox"/)
+          assert.ok(queue.includes("Proton Saga"))
+          assert.ok(
+            queue.includes(
+              {
+                en: "Possible photo mismatch",
+                "zh-Hans": "照片可能与车辆资料不符",
+                ms: "Foto mungkin tidak sepadan dengan butiran kereta",
+              }[language],
+            ),
+          )
+          if (language === "en")
+            assert.match(
+              queue,
+              /<button\b[^>]*disabled=""[^>]*>Approve and start auction<\/button>/,
+            )
           assert.ok(
             queue.includes('maxLength="1000"') ||
               queue.includes('maxlength="1000"'),
@@ -293,6 +418,86 @@ test(
           )
           assert.ok(!browse.includes(`/car/${car.id}`))
         }
+      },
+    )
+    await t.test(
+      "moderation paginates the queue and history independently",
+      () => {
+        const history = Array.from({ length: 23 }, (_, index) => ({
+          id: `decision-${index + 1}`,
+          listingId: car.id,
+          revision: index + 1,
+          vehicle: `Review vehicle ${index + 1}`,
+          decision: "approved",
+          reviewedAt: now + index,
+          reviewedBy: { name: "Moderator" },
+        }))
+        const reviewQueue = (decisions, listings = []) =>
+          render(
+            React.createElement(ListingReviewQueue, {
+              listings,
+              history: decisions,
+              busy: null,
+              onReview: () => {},
+            }),
+            { ...context, role: "admin" },
+          )
+        const renderedDecisions = (html) =>
+          Array.from(html.matchAll(/Review vehicle (\d+)</g), ([, number]) =>
+            Number(number),
+          )
+
+        const fullHistory = reviewQueue(history)
+        assert.deepEqual(
+          renderedDecisions(fullHistory),
+          [23, 22, 21, 20, 19, 18, 17, 16, 15, 14],
+        )
+        assert.match(
+          fullHistory,
+          /<\/ul><nav\b[^>]*aria-label="Review history pages"/,
+        )
+        assert.match(
+          fullHistory,
+          /<button\b[^>]*\bdisabled=""[^>]*>Previous page<\/button>/,
+        )
+        assert.match(fullHistory, /<button\b[^>]*>Next page<\/button>/)
+        assert.deepEqual(
+          Array.from(
+            fullHistory.matchAll(
+              /<button\b[^>]*aria-label="Go to page (\d+)"[^>]*>/g,
+            ),
+            ([button, page]) => [
+              Number(page),
+              button.includes('aria-current="page"'),
+            ],
+          ),
+          [
+            [1, true],
+            [2, false],
+            [3, false],
+          ],
+        )
+
+        const singlePage = reviewQueue(history.slice(0, 10))
+        assert.equal(renderedDecisions(singlePage).length, 10)
+        assert.doesNotMatch(singlePage, /aria-label="Review history pages"/)
+
+        const pendingListings = Array.from({ length: 12 }, (_, index) => ({
+          ...car,
+          id: `pending-${index + 1}`,
+          status: "pending_review",
+          moderation: { status: "pending", revision: 1, submittedAt: now },
+        }))
+        const bothSections = reviewQueue(history, pendingListings)
+        assert.equal((bothSections.match(/<textarea\b/g) ?? []).length, 10)
+        assert.match(
+          bothSections,
+          /<nav\b[^>]*aria-label="Review queue pages"[^>]*class="[^"]*\bjustify-center\b/,
+        )
+        assert.deepEqual(
+          renderedDecisions(bothSections),
+          renderedDecisions(fullHistory),
+        )
       },
     )
     await t.test(
@@ -381,9 +586,9 @@ test(
     await t.test(
       "top bar language choices and buyer/seller navigation render in Chinese and Malay",
       () => {
-        for (const [language, buyerNav, sellerNav] of [
-          ["zh-Hans", "我的出价", "发布车源"],
-          ["ms", "Bidaan saya", "Cipta iklan"],
+        for (const [language, buyerNav, sellerNav, settings] of [
+          ["zh-Hans", "我的出价", "发布车源", "账户设置"],
+          ["ms", "Bidaan saya", "Cipta iklan", "Tetapan akaun"],
         ]) {
           const selector = render(
             React.createElement(LanguageSelector),
@@ -404,11 +609,13 @@ test(
             const html = render(
               React.createElement(Layout),
               { ...context, role, notifs: [], unreadFor: () => 0 },
-              undefined,
+              "/account",
               language,
             )
             assert.ok(html.includes(label), `${role}: ${language}`)
             assert.ok(html.indexOf("<select") < html.indexOf("</header>"))
+            assert.ok(html.includes(`aria-label="${settings}"`))
+            assert.match(html, /aria-current="page"[^>]*href="\/account"/)
           }
         }
       },
@@ -496,6 +703,8 @@ test(
           assert.ok(seller.includes('value="1.5 AV"'))
           assert.ok(seller.includes('value="2021"'))
           assert.ok(seller.includes('value="Perodua"'))
+          for (const make of ["Nissan", "Mazda", "Mitsubishi", "Hyundai"])
+            assert.ok(seller.includes(`value="${make}"`))
         }
         const auth = render(
           React.createElement(Auth),
@@ -525,7 +734,7 @@ test(
         assert.ok(registration.includes("登录后可申请卖家资料"))
         assert.ok(!registration.includes('name="role"'))
         assert.ok(!registration.includes('value="admin"'))
-        assert.match(registration, /minlength="15"/i)
+        assert.match(registration, /minlength="8"/i)
         const content = React.createElement("span", null, "PRIVATE CONTENT")
         const gate = React.createElement(
           RequireAccount,
@@ -564,17 +773,26 @@ test(
         )
         assert.ok(security.includes("账户安全"))
         assert.ok(security.includes('name="currentPassword"'))
-        const profile = render(React.createElement(Profile), {
+        const buyer = {
           ...context,
           user: { name: "Actual Buyer", email: "actual@example.test" },
           favs: [],
           mine: [],
           logout: () => {},
-        })
-        assert.ok(profile.includes("Actual Buyer"))
-        assert.ok(profile.includes("actual@example.test"))
+        }
+        const profile = render(React.createElement(Profile), buyer)
+        assert.ok(profile.includes("My bids"))
+        assert.ok(profile.includes("Bidding history"))
+        assert.ok(!profile.includes('name="currentPassword"'))
+        assert.ok(!profile.includes("Contact verification"))
         assert.ok(!profile.includes("Aiman Hakim"))
         assert.ok(!profile.includes("2019 Perodua Bezza"))
+        const account = render(React.createElement(Account), buyer)
+        assert.ok(account.includes("Account settings"))
+        assert.ok(account.includes("Actual Buyer"))
+        assert.ok(account.includes("actual@example.test"))
+        assert.ok(account.includes('name="currentPassword"'))
+        assert.ok(account.includes("Contact verification"))
         const own = {
           ...context,
           offers: {
@@ -1081,6 +1299,8 @@ test(
               sidebar.includes("Compare other website prices"),
               "Comparison is in the pricing sidebar",
             )
+            assert.ok(sidebar.includes("Checking price references…"))
+            assert.ok(sidebar.includes("motion-safe:animate-pulse"))
             if (Component === Auction) {
               const comparisonStart = sidebar.indexOf(
                 "Compare other website prices",

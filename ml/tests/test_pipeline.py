@@ -1,5 +1,6 @@
 import csv
 import hashlib
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,7 +8,9 @@ from pathlib import Path
 import pandas as pd
 
 from ml.prepare import FEATURES, RAW_COLUMNS, assign_groups, clean_record, parse_description, parse_mileage, prepare
-from ml.predict import check_coverage
+from ml.predict import check_coverage, normalize_demo_displacement
+from ml.coverage_audit import audit_coverage
+from ml.synthetic import ASSUMPTIONS_FILE, REFERENCE_CATALOG, generate, read_body_types
 from ml.train import fresh_model, make_models, make_splits
 
 
@@ -72,6 +75,37 @@ class PreparationTests(unittest.TestCase):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_demo_normalizes_verified_exact_displacements_without_guessing(self):
+        samples = [
+            ("Perodua", "Axia", 2022, .998, 1.0),
+            ("Perodua", "Bezza", 2022, 1.329, 1.3),
+            ("Perodua", "Myvi", 2021, 1.496, 1.5),
+            ("Proton", "Saga", 2020, 1.332, 1.3),
+            ("Honda", "City", 2023, 1.498, 1.5),
+            ("Toyota", "Vios", 2022, 1.496, 1.5),
+        ]
+        for brand, model, year, exact, nominal in samples:
+            with self.subTest(model=model):
+                request = {"brand": brand, "model": model, "year": year, "engine_litres": exact}
+                self.assertEqual(normalize_demo_displacement(request), {**request, "engine_litres": nominal})
+                self.assertEqual(request["engine_litres"], exact)
+                for change in [{"year": 1900}, {"engine_litres": exact + .0004}, {"model": "Unknown"}]:
+                    unsupported = {**request, **change}
+                    self.assertIs(normalize_demo_displacement(unsupported), unsupported)
+
+    def test_synthetic_generation_uses_catalogue_body_types(self):
+        catalogue = read_body_types(REFERENCE_CATALOG)
+        self.assertEqual(len(catalogue), 354)
+        assumptions = json.loads(ASSUMPTIONS_FILE.read_text(encoding="utf-8"))
+        assumptions["models"] = [row for row in assumptions["models"] if row["model"] == "Xpander"]
+        selected = {"models": {"Mitsubishi": ["Xpander"]}, "states": ["Selangor", "Sarawak"]}
+        rows = generate(assumptions, selected, catalogue)
+        self.assertEqual(set(rows.body_type), {catalogue[("mitsubishi", "xpander")]})
+        self.assertEqual(set(rows.record_source), {"synthetic_market_scenario"})
+        self.assertNotIn("body_type", FEATURES)
+        with self.assertRaisesRegex(ValueError, "absent from the reference catalogue"):
+            generate(assumptions, selected, {})
+
     def test_holdout_and_folds_keep_groups_disjoint(self):
         data = pd.DataFrame({"group_id": [f"group-{i // 2}" for i in range(50)], "price_rm": range(50)})
         development, test, folds = make_splits(data)
@@ -104,6 +138,34 @@ class EvaluationTests(unittest.TestCase):
             self.assertIsNone(features)
             self.assertTrue(reasons)
         self.assertTrue(check_coverage(request, [{**entry, "training_listings": 3}], 10)[1])
+
+        features, reasons = check_coverage(
+            {**request, "year": 2026}, [{**entry, "training_listings": 3}], 10,
+        )
+        self.assertIsNone(features)
+        self.assertTrue(any("3 development-training listings" in reason for reason in reasons))
+        self.assertTrue(any("Year is outside" in reason for reason in reasons))
+
+    def test_coverage_audit_keeps_test_records_out_of_training_counts(self):
+        data = pd.DataFrame([
+            {"record_id": "a", "group_id": "repeat", "brand": "Proton", "model": "saga", "listing_year": 2019},
+            {"record_id": "b", "group_id": "repeat", "brand": "Proton", "model": "saga", "listing_year": 2019},
+            {"record_id": "c", "group_id": "held", "brand": "Proton", "model": "saga", "listing_year": 2020},
+        ])
+        splits = data[["record_id", "group_id"]].assign(
+            partition=["development", "development", "test"],
+        )
+        report = audit_coverage(data, splits, " proton ", "Saga", 10, 2020)
+        self.assertEqual(report["development"]["listings"], 2)
+        self.assertEqual(report["development"]["candidate_vehicle_groups"], 1)
+        self.assertEqual(report["development_listing_shortfall"], 8)
+        self.assertEqual(report["requested_listing_year"], {
+            "year": 2020, "development_listings": 0, "held_out_test_listings": 1,
+        })
+        with self.assertRaisesRegex(ValueError, "match the saved split"):
+            audit_coverage(data, splits.iloc[:2], "Proton", "Saga", 10)
+        with self.assertRaisesRegex(ValueError, "overlapping candidate groups"):
+            audit_coverage(data, splits.assign(partition=["development", "test", "test"]), "Proton", "Saga", 10)
 
 
 if __name__ == "__main__":

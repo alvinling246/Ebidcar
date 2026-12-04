@@ -161,6 +161,7 @@ async function fixture(t) {
   await json("admin", `/admin/listing-reviews/${id}`, {
     decision: "approved",
     expectedRevision: listing.moderation.revision,
+    photoDetailsConfirmed: true,
   })
   const route = `/auctions/${id}`
   const { orders } = await json("buyer", `${route}/buy-now`, {

@@ -5,7 +5,7 @@ import { checkMessage, REPORT_REASONS } from "../../shared/chat.js"
 import { listingView } from "./listings.js"
 import { isPublishedListing } from "../../shared/listingReviews.js"
 
-export function activityState(state) {
+function activityState(state) {
   state.activity ??= {
     threads: {},
     favourites: {},
@@ -16,7 +16,7 @@ export function activityState(state) {
   }
   return state.activity
 }
-export function notifyAccount(state, userId, key, fields) {
+function notifyAccount(state, userId, key, fields) {
   if (!state.accounts?.some((row) => row.id === userId)) return
   const activity = activityState(state)
   if (

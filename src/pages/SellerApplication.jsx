@@ -11,6 +11,7 @@ import {
   reviewSellerApplication,
 } from "../services/api.js"
 import { subscribeToMarketplace } from "../services/realtime.js"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import { btn, cx, Card } from "../components/primitives.jsx"
 
 function useApplications(read, userId) {
@@ -242,8 +243,8 @@ export default function SellerApplication() {
   }
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-8">
-      <Link to="/profile" className="text-sm font-semibold text-navy">
-        {t("My profile")}
+      <Link to="/account" className="text-sm font-semibold text-navy">
+        {t("Account settings")}
       </Link>
       <div className="mb-7 mt-4 flex items-start gap-4">
         <Store className="mt-1 text-navy" size={28} />
@@ -319,120 +320,143 @@ export default function SellerApplication() {
   )
 }
 
-export function SellerApplicationQueue({ applications, onReview, busyId }) {
+export function SellerApplicationQueue({
+  applications,
+  onReview,
+  busyId,
+  status,
+}) {
   const { t, locale } = useI18n()
   const [rejectId, setRejectId] = useState(null)
+  const [rejectReason, setRejectReason] = useState("")
   return (
-    <div className="space-y-5">
-      {!applications.length && (
-        <Card className="py-10 text-center text-slate2">
-          {t("No applications in this view.")}
-        </Card>
-      )}
-      {applications.map((row) => (
-        <article
-          key={row.id}
-          className="rounded-2xl border border-line bg-white p-6"
-        >
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="text-xl font-bold">{row.name}</h2>
-              <p className="mt-1 text-sm text-slate2">
-                {row.applicant.name} · {row.applicant.email}
-              </p>
-            </div>
-            <span className="rounded-full bg-canvas px-3 py-1 text-sm font-semibold">
-              {t(statusLabel[row.status])}
-            </span>
-          </div>
-          <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
-            {[
-              [
-                "Seller type",
-                t(row.type === "dealer" ? "Car dealer" : "Individual owner"),
-              ],
-              ["City and state", row.city],
-              ["Contact phone (+60)", row.phone],
-              ["Submitted", new Date(row.submittedAt).toLocaleString(locale)],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-slate2">{t(label)}</dt>
-                <dd className="mt-0.5 font-semibold">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas p-4 text-sm">
-            {row.description}
-          </p>
-          {row.status === "pending" ? (
-            <div className="mt-5">
-              <div className="flex flex-wrap gap-3">
-                <button
-                  disabled={!!busyId}
-                  onClick={() => onReview(row.id, "approved")}
-                  className={btn.green}
-                >
-                  {t(
-                    busyId === row.id
-                      ? "Please wait…"
-                      : "Approve seller profile",
-                  )}
-                </button>
-                <button
-                  disabled={!!busyId}
-                  onClick={() =>
-                    setRejectId(rejectId === row.id ? null : row.id)
-                  }
-                  className={btn.ghost}
-                >
-                  {t("Reject application")}
-                </button>
-              </div>
-              {rejectId === row.id && (
-                <form
-                  className="mt-4"
-                  onSubmit={(event) => {
-                    event.preventDefault()
-                    onReview(
-                      row.id,
-                      "rejected",
-                      new FormData(event.currentTarget).get("reason"),
-                    )
-                  }}
-                >
-                  <label className="block text-sm font-semibold">
-                    {t("Reason for rejection")}
-                    <textarea
-                      name="reason"
-                      required
-                      maxLength={1000}
-                      rows={3}
-                      className={inputClass}
-                    />
-                  </label>
-                  <button disabled={!!busyId} className={`${btn.primary} mt-3`}>
-                    {t("Confirm rejection")}
-                  </button>
-                </form>
-              )}
-            </div>
-          ) : (
-            <div className="mt-4 text-sm text-slate2">
-              <p>
-                {t("Reviewed")}:{" "}
-                {new Date(row.reviewedAt).toLocaleString(locale)} ·{" "}
-                {row.reviewedBy?.name}
-              </p>
-              {row.reason && (
-                <p className="mt-2 whitespace-pre-wrap text-danger">
-                  {row.reason}
-                </p>
-              )}
-            </div>
+    <PaginatedList
+      key={status}
+      items={applications}
+      label={t("Seller applications pages")}
+    >
+      {(pageApplications) => (
+        <div className="space-y-5">
+          {!pageApplications.length && (
+            <Card className="py-10 text-center text-slate2">
+              {t("No applications in this view.")}
+            </Card>
           )}
-        </article>
-      ))}
-    </div>
+          {pageApplications.map((row) => (
+            <article
+              key={row.id}
+              className="rounded-2xl border border-line bg-white p-6"
+            >
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-xl font-bold">{row.name}</h2>
+                  <p className="mt-1 text-sm text-slate2">
+                    {row.applicant.name} · {row.applicant.email}
+                  </p>
+                </div>
+                <span className="rounded-full bg-canvas px-3 py-1 text-sm font-semibold">
+                  {t(statusLabel[row.status])}
+                </span>
+              </div>
+              <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+                {[
+                  [
+                    "Seller type",
+                    t(
+                      row.type === "dealer" ? "Car dealer" : "Individual owner",
+                    ),
+                  ],
+                  ["City and state", row.city],
+                  ["Contact phone (+60)", row.phone],
+                  [
+                    "Submitted",
+                    new Date(row.submittedAt).toLocaleString(locale),
+                  ],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-slate2">{t(label)}</dt>
+                    <dd className="mt-0.5 font-semibold">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 whitespace-pre-wrap rounded-xl bg-canvas p-4 text-sm">
+                {row.description}
+              </p>
+              {row.status === "pending" ? (
+                <div className="mt-5">
+                  <div className="flex flex-wrap gap-3">
+                    <button
+                      disabled={!!busyId}
+                      onClick={() => onReview(row.id, "approved")}
+                      className={btn.green}
+                    >
+                      {t(
+                        busyId === row.id
+                          ? "Please wait…"
+                          : "Approve seller profile",
+                      )}
+                    </button>
+                    <button
+                      disabled={!!busyId}
+                      onClick={() => {
+                        setRejectId(rejectId === row.id ? null : row.id)
+                        setRejectReason("")
+                      }}
+                      className={btn.ghost}
+                    >
+                      {t("Reject application")}
+                    </button>
+                  </div>
+                  {rejectId === row.id && (
+                    <form
+                      className="mt-4"
+                      onSubmit={(event) => {
+                        event.preventDefault()
+                        onReview(row.id, "rejected", rejectReason)
+                      }}
+                    >
+                      <label className="block text-sm font-semibold">
+                        {t("Reason for rejection")}
+                        <textarea
+                          name="reason"
+                          required
+                          maxLength={1000}
+                          rows={3}
+                          value={rejectReason}
+                          onChange={(event) =>
+                            setRejectReason(event.target.value)
+                          }
+                          className={inputClass}
+                        />
+                      </label>
+                      <button
+                        disabled={!!busyId}
+                        className={`${btn.primary} mt-3`}
+                      >
+                        {t("Confirm rejection")}
+                      </button>
+                    </form>
+                  )}
+                </div>
+              ) : (
+                <div className="mt-4 text-sm text-slate2">
+                  <p>
+                    {t("Reviewed")}:{" "}
+                    {new Date(row.reviewedAt).toLocaleString(locale)} ·{" "}
+                    {row.reviewedBy?.name}
+                  </p>
+                  {row.reason && (
+                    <p className="mt-2 whitespace-pre-wrap text-danger">
+                      {row.reason}
+                    </p>
+                  )}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+    </PaginatedList>
   )
 }
 
@@ -524,6 +548,7 @@ export function AdminSellerApplications() {
           )}
           onReview={review}
           busyId={busyId}
+          status={status}
         />
       )}
     </div>

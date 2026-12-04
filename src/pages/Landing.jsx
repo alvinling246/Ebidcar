@@ -1,311 +1,362 @@
-import { PriceEstimate } from "../components/PriceEstimate.jsx"
-import { isPublishedListing } from "../../shared/listingReviews.js"
-import { useI18n } from "../i18n/LanguageProvider.jsx"
-import { Link, useNavigate } from "react-router"
 import { useState } from "react"
-import {
-  Search,
-  ClipboardList,
-  Sparkles,
-  Gavel,
-  ShieldCheck,
-  FileCheck2,
-  BadgeCheck,
-  Ban,
-} from "lucide-react"
-import { useApp } from "../hooks/useApp.js"
-import { CarCard, VerdictBadge, btn, cx } from "../components/ui.jsx"
-import { img } from "../data/demo.js"
+import { Link, useNavigate } from "react-router"
+import { ArrowRight, ArrowUpRight, CarFront, Scale, Search } from "lucide-react"
 import { canSell } from "../../shared/accounts.js"
-export default function Landing() {
-  const { t: tr } = useI18n()
+import { isPublishedListing } from "../../shared/listingReviews.js"
+import { VEHICLE_MODELS } from "../../shared/vehicles.js"
+import { PriceEstimate } from "../components/PriceEstimate.jsx"
+import { CarCard, Countdown, btn, cx } from "../components/ui.jsx"
+import { img, rm } from "../data/demo.js"
+import { useApp } from "../hooks/useApp.js"
+import { useI18n } from "../i18n/LanguageProvider.jsx"
 
-  const { cars, rooms, user } = useApp()
-  const nav = useNavigate()
+const brands = Object.keys(VEHICLE_MODELS)
+const priceLimits = [30000, 50000, 70000, 90000, 120000]
+
+export default function Landing() {
+  const { t } = useI18n()
+  const { cars, rooms, user, now = Date.now(), listingsLoading } = useApp()
+  const navigate = useNavigate()
   const [brand, setBrand] = useState("")
   const [budget, setBudget] = useState("")
-  const liveCars = cars.filter(
-    (car) =>
-      isPublishedListing(car) &&
-      rooms[car.id] &&
-      !rooms[car.id].ended &&
-      rooms[car.id].endsAt > Date.now(),
-  )
-  const featured = [...liveCars]
+  const liveCars = cars.filter((car) => {
+    const room = rooms[car.id]
+    return isPublishedListing(car) && room && !room.ended && room.endsAt > now
+  })
+  const featured = liveCars
     .sort((a, b) => rooms[a.id].endsAt - rooms[b.id].endsAt)
     .slice(0, 3)
-  const steps = [
-    [
-      ClipboardList,
-      "List",
-      "Sellers add photos, specs and grant / road tax documents in a few minutes.",
-    ],
-    [
-      Sparkles,
-      "Review price estimate",
-      "Review an indicative price estimate before setting your asking and starting prices.",
-    ],
-    [
-      Gavel,
-      "Bid",
-      "Buyers bid live with a transparent history. Highest bid at the countdown wins the right to deal.",
-    ],
-  ]
-  const sel =
-    "h-12 w-full rounded-xl border border-line bg-white px-4 text-sm font-medium text-ink"
+  const singleAuction = featured.length === 1
+  const featuredCar = featured[0]
+  const featuredRoom = featuredCar && rooms[featuredCar.id]
+  const latestBid = featuredRoom?.bids.at(-1)
+  const auctionCount = t(
+    liveCars.length === 1
+      ? `${liveCars.length} auction live right now`
+      : `${liveCars.length} auctions live right now`,
+  )
+  const sellerPath = user
+    ? canSell(user)
+      ? "/seller/new"
+      : "/seller/apply"
+    : "/auth?mode=register&from=%2Fseller%2Fapply"
+  const sellerAction =
+    user && !canSell(user) ? "Become a seller" : "List your car"
+  const showSeller = user?.role !== "admin"
+  const selectClass =
+    "h-10 min-w-0 w-full rounded-lg border border-line bg-white px-2.5 text-sm font-semibold text-ink sm:px-3"
+
+  function searchCars(event) {
+    event.preventDefault()
+    const params = new URLSearchParams()
+    if (brand) params.set("brand", brand)
+    if (budget) params.set("max", budget)
+    navigate({ pathname: "/browse", search: params.toString() })
+  }
+
   return (
-    <>
-      <section className="relative overflow-hidden bg-navy">
+    <main>
+      <section
+        aria-labelledby="home-hero-title"
+        className="relative isolate overflow-hidden bg-[#091625] text-white"
+      >
         <img
-          src={img("b", 1800, 900)}
+          src="/images/ebidcar-marketplace-hero.webp"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover opacity-25"
+          fetchPriority="high"
+          className="absolute inset-x-0 top-0 h-56 w-full object-cover object-[82%_55%] sm:h-72 lg:inset-0 lg:h-full lg:object-[center_53%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-navy/30" />
-        <div className="relative mx-auto grid max-w-[1360px] gap-10 px-4 py-16 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:py-28">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-linear-to-b from-[#091625]/5 via-[#091625] via-[14rem] to-[#091625] sm:via-[18rem] lg:bg-linear-to-r lg:from-[#091625] lg:via-[#091625]/72 lg:via-40% lg:to-[#091625]/0"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 hidden bg-linear-to-t from-[#091625]/65 to-transparent to-42% lg:block"
+        />
+        <div className="relative mx-auto grid max-w-[1360px] items-end gap-6 px-4 pb-9 pt-44 sm:px-8 sm:pb-12 sm:pt-58 lg:min-h-[28rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,.8fr)] lg:items-center lg:pb-19 lg:pt-16">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-semibold text-white">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-hot" />
-              {tr(liveCars.length)}
-              {tr(" auctions live right now")}
-            </span>
-            <h1 className="mt-6 text-[40px] font-extrabold leading-[1.05] tracking-tight text-white sm:text-[60px]">
-              {tr("Bid on used cars")}
+            <p className="text-sm font-semibold text-[#a8cffa]">
+              {t("Malaysia’s used car marketplace")}
+            </p>
+            <h1
+              id="home-hero-title"
+              className="mt-3 text-[clamp(2.35rem,5.1vw,4.6rem)] leading-[1.06] font-extrabold tracking-[-.045em]"
+            >
+              {t("Find your next car.")}
               <br />
-              {tr("at a ")}
-              <span className="text-[#5be3a5]">{tr("fair price.")}</span>
+              <span className="text-[#65b6ff]">{t("Bid live.")}</span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg text-white/80">
-              {tr(
-                "Explore Malaysian car auctions, compare asking prices and view experimental estimates from historical listings.",
+            <p className="mt-4 max-w-[32rem] text-base leading-relaxed text-slate-200 sm:text-lg">
+              {t(
+                "Follow live auctions, compare asking prices, and bid on used cars across Malaysia.",
               )}
             </p>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                nav(`/browse?brand=${brand}&max=${budget}`)
-              }}
-              className="mt-9 grid gap-3 rounded-2xl bg-white p-3 shadow-2xl sm:grid-cols-[1fr_1fr_auto]"
-            >
-              <select
-                aria-label={tr("Brand")}
-                className={sel}
-                value={brand}
-                onChange={(e) => setBrand(e.target.value)}
-              >
-                <option value="">{tr("All brands")}</option>
-                {tr(
-                  ["Perodua", "Proton", "Honda", "Toyota"].map((b) => (
-                    <option key={b} value={b}>
-                      {tr(b)}
-                    </option>
-                  )),
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/browse"
+                className={cx(
+                  btn.primary,
+                  "!bg-[#1264d7] hover:!bg-[#0d54ba] focus-visible:!outline-[#65b6ff]",
                 )}
-              </select>
-              <select
-                aria-label={tr("Budget")}
-                className={sel}
-                value={budget}
-                onChange={(e) => setBudget(e.target.value)}
               >
-                <option value="">{tr("Any budget")}</option>
-                {tr(
-                  [40000, 60000, 80000, 100000, 150000].map((b) => (
-                    <option key={b} value={b}>
-                      {tr("Up to RM ")}
-                      {tr(b.toLocaleString())}
-                    </option>
-                  )),
-                )}
-              </select>
-              <button className={cx(btn.primary, "h-12 px-7")}>
-                <Search size={17} />
-                {tr("Search cars")}
-              </button>
-            </form>
-            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/75">
-              {tr(
-                ["Perodua Myvi", "Proton X50", "Honda City", "Toyota Vios"].map(
-                  (m) => (
-                    <Link
-                      key={m}
-                      to={`/browse?brand=${m.split(" ")[0]}`}
-                      className="underline-offset-4 hover:text-white hover:underline"
-                    >
-                      {tr(m)}
-                    </Link>
-                  ),
-                ),
+                {t("Browse live auctions")}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+              {showSeller && (
+                <Link
+                  to={sellerPath}
+                  className={cx(
+                    btn.ghost,
+                    "!border-white/35 !bg-white/8 !text-white hover:!border-white/65 hover:!bg-white/15 focus-visible:!outline-[#65b6ff]",
+                  )}
+                >
+                  {t("Sell a car")}
+                </Link>
               )}
             </div>
           </div>
-          <div className="hidden items-center lg:flex">
-            {tr(
-              featured[0] ? (
-                <div className="w-full rounded-3xl bg-white p-5 shadow-2xl">
-                  <img
-                    src={img(featured[0].photos[0], 700, 420)}
-                    alt=""
-                    className="aspect-[5/3] w-full rounded-2xl object-cover"
-                  />
-                  <div className="mt-4 flex items-center justify-between">
-                    <div>
-                      <p className="font-bold">
-                        {tr(featured[0].year)} {featured[0].brand}{" "}
-                        {featured[0].model}
-                      </p>
-                      <PriceEstimate
-                        car={featured[0]}
-                        compact
-                        className="mt-2"
-                      />
-                    </div>
-                    <VerdictBadge car={featured[0]} />
-                  </div>
-                </div>
-              ) : (
-                <div className="w-full rounded-3xl bg-white/10 p-8 text-white">
-                  <h2 className="text-2xl font-bold">
-                    {tr("No live auctions yet")}
-                  </h2>
-                  <p className="mt-2 text-white/80">
-                    {tr(
-                      "New listings will appear here when they are published.",
+          {featuredCar && (
+            <Link
+              to={`/auction/${featuredCar.id}`}
+              className="hidden w-full max-w-[338px] self-end justify-self-end rounded-2xl border border-white/20 bg-[#091625]/90 p-4 text-white shadow-xl backdrop-blur-sm hover:border-[#65b6ff] focus-visible:!outline-[#65b6ff] lg:block"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold text-slate-200">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  {t("Live auction")}
+                </span>
+                <Countdown endsAt={featuredRoom.endsAt} />
+              </div>
+              <div className="mt-2.5 flex items-center gap-3">
+                <img
+                  src={img(featuredCar.photos[0], 140, 100)}
+                  alt=""
+                  className="h-11 w-14 shrink-0 rounded-md bg-navy-50 object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="font-bold leading-snug">
+                    {featuredCar.year} {featuredCar.brand} {featuredCar.model}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-300">
+                    {t(
+                      latestBid && latestBid.kind !== "opening"
+                        ? "Current bid"
+                        : "Starting bid",
                     )}
+                    {" · "}
+                    <span className="font-semibold text-white">
+                      {rm(latestBid?.amount ?? featuredCar.startBid)}
+                    </span>
                   </p>
                 </div>
-              ),
-            )}
-          </div>
+                <ArrowUpRight
+                  size={18}
+                  aria-hidden="true"
+                  className="shrink-0 text-[#65b6ff]"
+                />
+              </div>
+            </Link>
+          )}
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-4 py-16 sm:px-8">
-        <div className="mb-8 flex items-end justify-between">
+      <div className="relative z-10 mx-auto -mt-4 max-w-[1360px] px-4 sm:-mt-7 sm:px-8">
+        <form
+          aria-label={t("Search cars")}
+          onSubmit={searchCars}
+          className="grid grid-cols-2 items-end gap-3 rounded-2xl border border-line bg-white p-4 shadow-[0_12px_32px_-22px_#0b2a6b] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:gap-4"
+        >
+          <label className="block min-w-0">
+            <span className="mb-1 block text-xs font-semibold text-slate2">
+              {t("Brand")}
+            </span>
+            <select
+              className={selectClass}
+              value={brand}
+              onChange={(event) => setBrand(event.target.value)}
+            >
+              <option value="">{t("All brands")}</option>
+              {brands.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block min-w-0">
+            <span className="mb-1 block text-xs font-semibold text-slate2">
+              {t("Max price")}
+            </span>
+            <select
+              className={selectClass}
+              value={budget}
+              onChange={(event) => setBudget(event.target.value)}
+            >
+              <option value="">{t("Any budget")}</option>
+              {priceLimits.map((limit) => (
+                <option key={limit} value={limit}>
+                  {t(`Up to ${rm(limit)}`)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="submit"
+            className={cx(btn.primary, "col-span-2 h-10 !py-0 sm:col-span-1")}
+          >
+            <Search size={17} aria-hidden="true" />
+            {t("Search cars")}
+          </button>
+        </form>
+        <nav
+          aria-label={t("Browse by brand")}
+          className="mt-5 flex flex-wrap items-center gap-2 sm:gap-2.5"
+        >
+          <span className="mr-1 basis-full text-xs font-semibold text-slate2 sm:basis-auto">
+            {t("Browse by brand")}
+          </span>
+          {brands.map((name) => (
+            <Link
+              key={name}
+              to={`/browse?brand=${name}`}
+              className="rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-navy hover:border-navy/30 hover:bg-navy-50"
+            >
+              {name}
+            </Link>
+          ))}
+        </nav>
+      </div>
+
+      <div className="mx-auto max-w-[1360px] px-4 pt-9 pb-12 sm:px-8 sm:pt-12 sm:pb-16">
+        <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
           <div>
-            <p className="text-sm font-bold uppercase tracking-wider text-hot">
-              {tr("Ending soon")}
-            </p>
-            <h2 className="mt-1 text-3xl font-extrabold tracking-tight">
-              {tr("Featured live auctions")}
+            <h2
+              id="home-auctions-title"
+              className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl"
+            >
+              {t("Featured live auctions")}
             </h2>
+            {!listingsLoading && (
+              <p className="mt-1.5 text-sm text-slate2">
+                {auctionCount}
+                {featured.length > 1 && <> · {t("Ending soonest first")}</>}
+              </p>
+            )}
           </div>
           <Link to="/browse" className={cx(btn.ghost, btn.sm)}>
-            {tr("View all")}
+            {t("View all")}
+            <ArrowRight size={15} aria-hidden="true" />
           </Link>
         </div>
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {tr(
-            !featured.length && (
-              <p className="text-slate2 md:col-span-2 xl:col-span-3">
-                {tr(
-                  "No live auctions are available. Check back for new listings.",
-                )}
-              </p>
-            ),
+        <div
+          className={cx(
+            "grid items-start gap-6",
+            singleAuction && "lg:grid-cols-3",
           )}
-          {featured.map((c) => (
-            <CarCard key={c.id} car={c} />
-          ))}
-        </div>
-      </section>
-
-      <section id="how" className="bg-white py-16">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-8">
-          <h2 className="text-3xl font-extrabold tracking-tight">
-            {tr("How Ebidcar works")}
-          </h2>
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {tr(
-              steps.map(([I, t, d], i) => (
-                <div key={t} className="rounded-2xl bg-canvas p-7">
-                  <div className="flex items-center justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-navy text-white">
-                      <I size={22} />
-                    </span>
-                    <span className="text-5xl font-extrabold text-navy/10">
-                      0{tr(i + 1)}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-xl font-bold">{tr(t)}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate2">
-                    {tr(d)}
-                  </p>
-                </div>
-              )),
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1360px] px-4 py-16 sm:px-8">
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {tr(
-            [
-              [
-                ShieldCheck,
-                "Verified sellers",
-                "Identity and business checks before listing.",
-              ],
-              [
-                FileCheck2,
-                "Document checks",
-                "Grant and road tax reviewed by our team.",
-              ],
-              [
-                BadgeCheck,
-                "Historical price guide",
-                "View an experimental asking-price estimate when training data supports your car.",
-              ],
-              [
-                Ban,
-                "Deposit-secured deals",
-                "Bid or buy now, then pay a deposit within 24 hours. Financing, inspection and transfer stay with you.",
-              ],
-            ].map(([I, t, d]) => (
+        >
+          <section aria-labelledby="home-auctions-title">
+            {featuredCar ? (
               <div
-                key={t}
-                className="flex gap-4 rounded-2xl border border-line bg-white p-6"
+                className={cx(
+                  "grid gap-5",
+                  singleAuction
+                    ? "sm:max-w-md lg:max-w-none"
+                    : "sm:grid-cols-2",
+                  featured.length === 3 && "lg:grid-cols-3",
+                )}
               >
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-fair-50 text-fair">
-                  <I size={20} />
-                </span>
-                <div>
-                  <p className="font-bold">{tr(t)}</p>
-                  <p className="mt-1 text-sm text-slate2">{tr(d)}</p>
-                </div>
+                {featured.map((car) => (
+                  <CarCard key={car.id} car={car} />
+                ))}
               </div>
-            )),
-          )}
-        </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 rounded-3xl bg-navy p-8 text-white sm:flex-row sm:items-center sm:p-12">
-          <div>
-            <h3 className="text-2xl font-extrabold sm:text-3xl">
-              {tr("Selling a car? Set your own price.")}
-            </h3>
-            <p className="mt-2 text-white/75">
-              {tr(
-                "Create a listing, review available historical estimates and choose your own sale prices.",
-              )}
-            </p>
-          </div>
-          <Link
-            to={
-              user
-                ? canSell(user)
-                  ? "/seller/new"
-                  : "/seller/apply"
-                : "/auth?mode=register&from=%2Fseller%2Fapply"
-            }
+            ) : (
+              <div className="rounded-2xl border border-line bg-white px-5 py-8 sm:px-7">
+                {listingsLoading ? (
+                  <p role="status" className="text-sm text-slate2">
+                    {t("Loading listings...")}
+                  </p>
+                ) : (
+                  <>
+                    <p className="font-bold text-ink">
+                      {t("No live auctions yet")}
+                    </p>
+                    <p className="mt-1 text-sm text-slate2">
+                      {t(
+                        "New listings will appear here when they are published.",
+                      )}
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+          </section>
+          <section
+            aria-label={t("Price guidance and selling")}
             className={cx(
-              btn.primary,
-              "!bg-white !text-navy hover:!bg-navy-50",
+              "grid gap-5",
+              showSeller && "md:grid-cols-2",
+              singleAuction && "lg:col-span-2",
             )}
           >
-            {tr("List your car")}
-          </Link>
+            <article className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+              <Scale size={25} className="mb-3 text-navy" aria-hidden="true" />
+              <h2 className="text-2xl font-extrabold tracking-tight">
+                {t("Compare prices before you bid")}
+              </h2>
+              <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate2">
+                {t(
+                  "Check dated asking prices from other Malaysian marketplaces and see an experimental AI estimate when historical data supports it.",
+                )}
+              </p>
+              {featuredCar && (
+                <>
+                  <div className="mt-4 rounded-xl bg-navy-50 px-4 py-3">
+                    <p className="mb-1 text-sm font-semibold">
+                      {featuredCar.year} {featuredCar.brand} {featuredCar.model}
+                    </p>
+                    <PriceEstimate car={featuredCar} compact />
+                  </div>
+                  <Link
+                    to={`/car/${featuredCar.id}`}
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-navy hover:underline"
+                  >
+                    {t("See vehicle price details")}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </>
+              )}
+            </article>
+            {showSeller && (
+              <article className="flex flex-col items-start rounded-2xl bg-navy p-6 text-white sm:p-8">
+                <CarFront
+                  size={25}
+                  className="mb-3 text-[#96c9ff]"
+                  aria-hidden="true"
+                />
+                <h2 className="text-2xl font-extrabold tracking-tight">
+                  {t("Sell your car on Ebidcar")}
+                </h2>
+                <p className="mt-2 max-w-lg text-sm leading-relaxed text-slate-200">
+                  {t(
+                    "Add your car’s details and photos, set your asking and auction prices, and submit it for review.",
+                  )}
+                </p>
+                <Link
+                  to={sellerPath}
+                  className={cx(
+                    btn.ghost,
+                    "mt-5 !border-white !text-navy hover:!bg-navy-50",
+                  )}
+                >
+                  {t(sellerAction)}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </article>
+            )}
+          </section>
         </div>
-      </section>
-    </>
+      </div>
+    </main>
   )
 }

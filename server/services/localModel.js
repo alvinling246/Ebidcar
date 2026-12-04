@@ -2,6 +2,7 @@ import { spawn } from "node:child_process"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
 import { HttpError } from "../utils/HttpError.js"
+import { SYNTHETIC_ESTIMATE_SOURCE } from "../../shared/priceEstimates.js"
 
 export const MODEL_SOURCE = "historical_listing_experiment"
 const root = fileURLToPath(new URL("../../", import.meta.url))
@@ -16,12 +17,13 @@ const unavailable = () =>
     "The price estimation service is unavailable. Please try again.",
   )
 
-export function normalizeModelResult(result) {
+export function normalizeModelResult(result, allowSyntheticDemo = false) {
   if (
     !result ||
     typeof result !== "object" ||
     Array.isArray(result) ||
-    result.source !== MODEL_SOURCE ||
+    (result.source !== MODEL_SOURCE &&
+      !(allowSyntheticDemo && result.source === SYNTHETIC_ESTIMATE_SOURCE)) ||
     result.currency !== "MYR" ||
     typeof result.model !== "string" ||
     !/^[a-z][a-z0-9_-]{0,63}$/.test(result.model) ||
@@ -35,7 +37,7 @@ export function normalizeModelResult(result) {
   )
     throw unavailable()
   const common = {
-    source: MODEL_SOURCE,
+    source: result.source,
     currency: "MYR",
     model: result.model,
     datasetLastUpdated: new Date(result.dataset_last_updated)
@@ -142,6 +144,7 @@ export function createLocalModelRunner({
               null,
               normalizeModelResult(
                 JSON.parse(Buffer.concat(stdout).toString("utf8")),
+                vehicle.allow_synthetic_demo === true,
               ),
             )
           } catch {

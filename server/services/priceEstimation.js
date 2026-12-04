@@ -18,6 +18,38 @@ const BASE_PRICES = Object.freeze({
   Civic: 130000,
   Vios: 76000,
   Yaris: 72000,
+  Alza: 62500,
+  Aruz: 72900,
+  Ativa: 61500,
+  Persona: 47800,
+  Iriz: 42800,
+  Exora: 62900,
+  "HR-V": 115900,
+  "CR-V": 159900,
+  Jazz: 75000,
+  "Corolla Altis": 139800,
+  "Corolla Cross": 133800,
+  Camry: 200000,
+  Viva: 32000,
+  Kelisa: 35000,
+  Wira: 45000,
+  S70: 83000,
+  Harrier: 275000,
+  Avanza: 78000,
+  Accord: 175000,
+  "BR-V": 90000,
+  Almera: 85000,
+  "X-Trail": 140000,
+  "Grand Livina": 89000,
+  Mazda2: 100000,
+  Mazda3: 150000,
+  "CX-5": 150000,
+  ASX: 116000,
+  Outlander: 137000,
+  Xpander: 100000,
+  Elantra: 115000,
+  Tucson: 135000,
+  Sonata: 150000,
 })
 
 export function validateVehicle(input, currentYear = new Date().getFullYear()) {
@@ -121,12 +153,12 @@ export function createPriceEstimator({
   fetchImpl = fetch,
   predictLocal = runLocalModel,
 } = {}) {
-  if (!["ml", "baseline", "api"].includes(provider))
+  if (!["ml", "ml-demo", "baseline", "api"].includes(provider))
     throw new Error("Unknown price estimation provider.")
   return async (input) => {
     const vehicle = validateVehicle(input)
     if (provider === "baseline") return baselineEstimate(vehicle)
-    if (provider === "ml") {
+    if (provider === "ml" || provider === "ml-demo") {
       const transmissions = {
         Auto: "Automatic",
         Automatic: "Automatic",
@@ -165,6 +197,10 @@ export function createPriceEstimator({
         engine_litres: vehicle.engineLitres,
         transmission,
         state: vehicle.state,
+        ...(provider === "ml-demo" && {
+          allow_synthetic_demo: true,
+          fuel: vehicle.fuel,
+        }),
       })
     }
 

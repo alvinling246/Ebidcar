@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { Card, Page, Title, btn } from "../components/ui.jsx"
 import { EvidenceLinks } from "../components/InspectionControls.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
 import { fmtEnd } from "../components/trust.jsx"
 import { useI18n } from "../i18n/LanguageProvider.jsx"
 import { getInspectionCases, reviewInspectionCase } from "../services/api.js"
@@ -11,6 +12,13 @@ export default function AdminInspectionDisputes() {
   const { t } = useI18n()
   const [cases, setCases] = useState(null)
   const [error, setError] = useState("")
+  const [reviewStates, setReviewStates] = useState({})
+  const updateReview = (id, changes) => {
+    setReviewStates((previous) => ({
+      ...previous,
+      [id]: { ...previous[id], ...changes },
+    }))
+  }
   useEffect(() => {
     let current
     const refresh = async () => {
@@ -54,24 +62,33 @@ export default function AdminInspectionDisputes() {
       )}
       {!cases && !error && <p role="status">{t("Loading disputes…")}</p>}
       {cases?.length === 0 && <Card>{t("No inspection disputes.")}</Card>}
-      <div className="space-y-4">
-        {cases?.map((entry) => (
-          <DisputeCard key={entry.id} entry={entry} onReviewed={setCases} />
-        ))}
-      </div>
+      {cases?.length > 0 && (
+        <PaginatedList items={cases} label={t("Inspection disputes pages")}>
+          {(pageCases) => (
+            <div className="space-y-4">
+              {pageCases.map((entry) => (
+                <DisputeCard
+                  key={entry.id}
+                  entry={entry}
+                  reviewState={reviewStates[entry.id]}
+                  onReviewChange={(changes) => updateReview(entry.id, changes)}
+                  onReviewed={setCases}
+                />
+              ))}
+            </div>
+          )}
+        </PaginatedList>
+      )}
     </Page>
   )
 }
 
-function DisputeCard({ entry, onReviewed }) {
+function DisputeCard({ entry, reviewState = {}, onReviewChange, onReviewed }) {
   const { t, locale } = useI18n()
-  const [reason, setReason] = useState("")
-  const [pending, setPending] = useState(false)
-  const [error, setError] = useState("")
+  const { reason = "", pending = false, error = "" } = reviewState
   const { dispute } = entry
   const review = async (decision) => {
-    setPending(true)
-    setError("")
+    onReviewChange({ pending: true, error: "" })
     try {
       const data = await reviewInspectionCase(entry.carId, {
         orderId: entry.id,
@@ -79,10 +96,11 @@ function DisputeCard({ entry, onReviewed }) {
         reason,
       })
       onReviewed(data.cases)
+      onReviewChange({ reason: "" })
     } catch (failure) {
-      setError(failure.message)
+      onReviewChange({ error: failure.message })
     } finally {
-      setPending(false)
+      onReviewChange({ pending: false })
     }
   }
   return (
@@ -121,7 +139,9 @@ function DisputeCard({ entry, onReviewed }) {
               rows={3}
               maxLength={2000}
               value={reason}
-              onChange={(event) => setReason(event.target.value)}
+              onChange={(event) =>
+                onReviewChange({ reason: event.target.value })
+              }
               className="mt-2 w-full rounded-xl border border-line p-3"
             />
           </label>

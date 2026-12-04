@@ -5,6 +5,11 @@ import { getListingReviews, reviewListing } from "../services/api.js"
 import { subscribeToMarketplace } from "../services/realtime.js"
 import { Card, Page, Title, btn, cx } from "../components/ui.jsx"
 import { PriceEstimate } from "../components/PriceEstimate.jsx"
+import { PaginatedList } from "../components/PaginatedList.jsx"
+import {
+  DeclaredPhotoDetails,
+  ListingPhotoCheckResult,
+} from "../components/ListingPhotoCheck.jsx"
 import { img, rm, getSeller } from "../data/demo.js"
 
 export default function AdminListingReviews() {
@@ -38,7 +43,7 @@ export default function AdminListingReviews() {
       clearInterval(interval)
     }
   }, [refresh])
-  const review = async (car, decision, reason) => {
+  const review = async (car, decision, reason, photoDetailsConfirmed) => {
     setBusy(car.id)
     setError("")
     try {
@@ -46,6 +51,7 @@ export default function AdminListingReviews() {
         expectedRevision: car.moderation.revision,
         decision,
         reason,
+        ...(decision === "approved" && { photoDetailsConfirmed }),
       })
       await refreshAccount()
     } catch (failure) {
@@ -91,8 +97,9 @@ export default function AdminListingReviews() {
   )
 }
 export function ListingReviewQueue({ listings, history, onReview, busy }) {
-  const { t, locale } = useI18n()
+  const { t } = useI18n()
   const [tab, setTab] = useState("pending")
+  const [drafts, setDrafts] = useState({})
   const visible = listings.filter(
     (car) => tab === "all" || car.moderation.status === tab,
   )
@@ -124,57 +131,88 @@ export function ListingReviewQueue({ listings, history, onReview, busy }) {
           </button>
         ))}
       </div>
-      <div className="space-y-5">
-        {visible.length ? (
-          visible.map((car) => (
-            <ListingReviewCard
-              key={`${car.id}:${car.moderation.revision}`}
-              car={car}
-              onReview={onReview}
-              busy={busy}
-            />
-          ))
-        ) : (
-          <Card className="py-12 text-center text-slate2">
-            {t("No listings in this review queue.")}
-          </Card>
+      <PaginatedList key={tab} items={visible} label={t("Review queue pages")}>
+        {(pageItems) => (
+          <div className="space-y-5">
+            {pageItems.length ? (
+              pageItems.map((car) => {
+                const reviewKey = `${car.id}:${car.moderation.revision}`
+                return (
+                  <ListingReviewCard
+                    key={reviewKey}
+                    car={car}
+                    onReview={onReview}
+                    busy={busy}
+                    draft={drafts[reviewKey]}
+                    onDraftChange={(changes) =>
+                      setDrafts((current) => ({
+                        ...current,
+                        [reviewKey]: { ...current[reviewKey], ...changes },
+                      }))
+                    }
+                  />
+                )
+              })
+            ) : (
+              <Card className="py-12 text-center text-slate2">
+                {t("No listings in this review queue.")}
+              </Card>
+            )}
+          </div>
         )}
-      </div>
-      <h2 className="mb-4 mt-10 text-xl font-bold">{t("Review history")}</h2>
-      <Card>
-        {history.length ? (
-          <ul className="divide-y divide-line">
-            {[...history].reverse().map((row) => (
-              <li key={row.id} className="py-4">
-                <p className="font-bold">{row.vehicle}</p>
-                <p className="mt-1 text-sm">
-                  {t(row.decision === "approved" ? "Approved" : "Rejected")} ·{" "}
-                  {new Date(row.reviewedAt).toLocaleString(locale)} ·{" "}
-                  {row.reviewedBy.name}
-                </p>
-                <p className="text-xs text-slate2">
-                  {t(`Revision ${row.revision}`)}
-                  {!listings.some((car) => car.id === row.listingId) &&
-                    ` · ${t("Listing deleted")}`}
-                </p>
-                {row.reason && (
-                  <p className="mt-2 whitespace-pre-wrap break-words text-sm">
-                    {row.reason}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-slate2">{t("No listing decisions yet.")}</p>
-        )}
-      </Card>
+      </PaginatedList>
+      <ListingReviewHistory listings={listings} history={history} />
     </>
   )
 }
-function ListingReviewCard({ car, onReview, busy }) {
+
+function ListingReviewHistory({ listings, history }) {
   const { t, locale } = useI18n()
-  const [reason, setReason] = useState("")
+
+  return (
+    <section aria-label={t("Review history")}>
+      <h2 className="mb-4 mt-10 text-xl font-bold">{t("Review history")}</h2>
+      <Card>
+        <PaginatedList
+          items={history.slice().reverse()}
+          label={t("Review history pages")}
+        >
+          {(rows) =>
+            rows.length ? (
+              <ul className="divide-y divide-line">
+                {rows.map((row) => (
+                  <li key={row.id} className="py-4">
+                    <p className="font-bold">{row.vehicle}</p>
+                    <p className="mt-1 text-sm">
+                      {t(row.decision === "approved" ? "Approved" : "Rejected")}{" "}
+                      · {new Date(row.reviewedAt).toLocaleString(locale)} ·{" "}
+                      {row.reviewedBy.name}
+                    </p>
+                    <p className="text-xs text-slate2">
+                      {t(`Revision ${row.revision}`)}
+                      {!listings.some((car) => car.id === row.listingId) &&
+                        ` · ${t("Listing deleted")}`}
+                    </p>
+                    {row.reason && (
+                      <p className="mt-2 whitespace-pre-wrap break-words text-sm">
+                        {row.reason}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-slate2">{t("No listing decisions yet.")}</p>
+            )
+          }
+        </PaginatedList>
+      </Card>
+    </section>
+  )
+}
+function ListingReviewCard({ car, onReview, busy, draft, onDraftChange }) {
+  const { t, locale } = useI18n()
+  const { reason = "", photoDetailsConfirmed = false } = draft ?? {}
   const pending = car.moderation.status === "pending"
   return (
     <Card>
@@ -199,6 +237,13 @@ function ListingReviewCard({ car, onReview, busy }) {
           )}
         </span>
       </div>
+      <div className="mt-4">
+        <DeclaredPhotoDetails
+          brand={car.brand}
+          model={car.model}
+          colour={car.colour}
+        />
+      </div>
       <div className="mt-4 flex gap-3 overflow-x-auto pb-2">
         {car.photos.map((photo, index) => (
           <a
@@ -216,6 +261,11 @@ function ListingReviewCard({ car, onReview, busy }) {
           </a>
         ))}
       </div>
+      {(pending || car.moderation.photoCheck) && (
+        <div className="mt-3">
+          <ListingPhotoCheckResult check={car.moderation.photoCheck} />
+        </div>
+      )}
       <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
           ["Asking price", rm(car.price)],
@@ -229,7 +279,6 @@ function ListingReviewCard({ car, onReview, busy }) {
           ["Engine size", `${car.engineLitres} L`],
           ["State", car.state],
           ["Location", car.location],
-          ["Colour", car.colour],
           ["Condition", t(car.condition)],
           ["Accident-free", t(car.accidentFree ? "Yes" : "No")],
         ].map(([label, value]) => (
@@ -265,6 +314,20 @@ function ListingReviewCard({ car, onReview, busy }) {
       <PriceEstimate estimate={car.priceEstimate} className="mt-5" />
       {pending ? (
         <div className="mt-5 border-t border-line pt-4">
+          <label className="mb-4 flex items-start gap-2 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="mt-0.5 size-4 shrink-0 accent-navy"
+              checked={photoDetailsConfirmed}
+              disabled={busy !== null}
+              onChange={(event) =>
+                onDraftChange({ photoDetailsConfirmed: event.target.checked })
+              }
+            />
+            {t(
+              "I confirm the photos match the declared make, model and colour.",
+            )}
+          </label>
           <label
             className="block text-sm font-semibold"
             htmlFor={`reason-${car.id}`}
@@ -274,7 +337,7 @@ function ListingReviewCard({ car, onReview, busy }) {
           <textarea
             id={`reason-${car.id}`}
             value={reason}
-            onChange={(event) => setReason(event.target.value)}
+            onChange={(event) => onDraftChange({ reason: event.target.value })}
             disabled={busy !== null}
             maxLength={1000}
             rows={3}
@@ -282,10 +345,10 @@ function ListingReviewCard({ car, onReview, busy }) {
           />
           <div className="mt-3 flex flex-wrap gap-2">
             <button
-              disabled={busy !== null}
+              disabled={busy !== null || !photoDetailsConfirmed}
               className={btn.green}
               onClick={() => {
-                void onReview(car, "approved", "")
+                void onReview(car, "approved", "", photoDetailsConfirmed)
               }}
             >
               {t(busy === car.id ? "Saving..." : "Approve and start auction")}

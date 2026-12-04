@@ -20,6 +20,8 @@ import { MarketReferenceRepository } from "../server/repositories/marketReferenc
 import { LocalMarketplaceRepository } from "../server/repositories/localMarketplace.js"
 import { importMarketReferences } from "../server/services/marketReferenceImport.js"
 import { createEbidcarServer } from "../server/createServer.js"
+import { createMarketReferenceFeed } from "../server/services/marketReferenceFeed.js"
+import { readConfig } from "../server/config/env.js"
 
 const NOW = Date.parse("2026-11-18T06:00:00.000Z")
 const PREFIX = "ebidcar-market-test-"
@@ -76,6 +78,72 @@ test("dated references compare the same model/specification and preserve all sou
     assert.equal(row.brand, query.brand)
     assert.equal(row.model, query.model)
   }
+})
+
+test("the configured feed reuses simultaneous checks, keeps newer observations and falls back to saved prices", async () => {
+  const env = {
+    MARKET_REFERENCE_FEED_URL: "https://feed.example.test/references",
+    MARKET_REFERENCE_FEED_API_KEY: "test-feed-key",
+  }
+  assert.equal(readConfig({}).marketReferenceFeed, undefined)
+  assert.throws(
+    () =>
+      readConfig({
+        ...env,
+        MARKET_REFERENCE_FEED_URL: "http://feed.example.test",
+      }),
+    /HTTPS feed URL/,
+  )
+  let clock = NOW
+  let calls = 0
+  let feedRows = [
+    {
+      ...marketReferences[0],
+      price: 25000,
+      recordedAt: "2026-11-17T05:50:00.000Z",
+    },
+    {
+      ...marketReferences[1],
+      price: 40000,
+      recordedAt: "2026-11-18T05:55:00.000Z",
+    },
+  ]
+  const now = () => clock
+  const feed = createMarketReferenceFeed(readConfig(env).marketReferenceFeed, {
+    now,
+    fetcher: async (url, options) => {
+      calls++
+      assert.equal(url, env.MARKET_REFERENCE_FEED_URL)
+      assert.equal(options.headers.Authorization, "Bearer test-feed-key")
+      assert.equal(options.redirect, "error")
+      assert.ok(options.signal instanceof AbortSignal)
+      return Response.json({ version: 1, listings: feedRows })
+    },
+  })
+  const service = new MarketComparisonService(
+    { list: async () => structuredClone(marketReferences) },
+    { now, feed },
+  )
+  const results = await Promise.all([
+    service.compare(query),
+    service.compare(query),
+  ])
+  assert.equal(calls, 1)
+  for (const result of results) {
+    assert.equal(result.feedStatus, "checked")
+    assert.equal(result.summary.median, 38350)
+    assert.equal(result.total, 3)
+    const updated = result.listings.find((row) => row.source === "carlist")
+    assert.equal(updated.recordedAt, feedRows[1].recordedAt)
+  }
+
+  clock += 61000
+  feedRows = [{ ...marketReferences[0], priceType: "installment" }]
+  const fallback = await service.compare(query)
+  assert.equal(fallback.feedStatus, "unavailable")
+  assert.equal(fallback.summary.median, 37750)
+  assert.equal((await service.compare(query)).feedStatus, "unavailable")
+  assert.equal(calls, 2)
 })
 
 test("broader year/variant matches are explicitly separate from the comparable median", () => {

@@ -24,6 +24,7 @@ import {
   Page,
   Verified,
   BuyNowButton,
+  DemoPhotoCredit,
   btn,
   cx,
 } from "../components/ui.jsx"
@@ -67,6 +68,7 @@ export default function Detail() {
     cur = room.bids.at(-1).amount,
     s = getSeller(car)
   const isOwner = managedIds?.includes(car.id)
+  const selectedPhoto = car.photos[Math.min(i, car.photos.length - 1)]
   const specs = [
     ["Year", String(car.year)],
     ["Mileage", km(car.mileage)],
@@ -101,11 +103,7 @@ export default function Detail() {
         <div className="min-w-0 space-y-8">
           <div>
             <img
-              src={img(
-                car.photos[Math.min(i, car.photos.length - 1)],
-                1200,
-                800,
-              )}
+              src={img(selectedPhoto, 1200, 800)}
               alt={tr(`${car.brand} ${car.model}`)}
               className="aspect-[3/2] w-full rounded-3xl bg-navy-50 object-cover"
             />
@@ -132,6 +130,11 @@ export default function Detail() {
                 )),
               )}
             </div>
+            {car.demoListing && (
+              <div className="mt-3">
+                <DemoPhotoCredit car={car} reference={selectedPhoto} />
+              </div>
+            )}
           </div>
           <Card>
             <h2 className="text-lg font-bold">{tr("Specifications")}</h2>

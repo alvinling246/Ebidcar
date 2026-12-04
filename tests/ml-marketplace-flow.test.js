@@ -93,6 +93,7 @@ async function fixture(t, estimatePrice) {
           {
             decision: "approved",
             expectedRevision: result.listing.moderation.revision,
+            photoDetailsConfirmed: true,
           },
           adminCookie,
         )
@@ -333,6 +334,9 @@ const interpreter =
 const modelAvailable =
   existsSync(interpreter) &&
   existsSync(path.join(root, "ml", "models", "price_model.joblib"))
+const demoModelAvailable =
+  modelAvailable &&
+  existsSync(path.join(root, "ml", "models", "synthetic_price_model.joblib"))
 test(
   "the trusted saved model serves a covered HTTP estimate and persists it on a listing",
   {
@@ -370,5 +374,43 @@ test(
     const persisted = (await f.request("GET", `/listings/${listing.id}`)).result
       .listing
     assert.deepEqual(persisted.priceEstimate, listing.priceEstimate)
+  },
+)
+
+test(
+  "a reviewed Saga listing persists its synthetic fallback and the seller's own prices",
+  { timeout: 60000, skip: !demoModelAvailable },
+  async (t) => {
+    const f = await fixture(t, createPriceEstimator({ provider: "ml-demo" }))
+    const seller = await f.register("seller")
+    await f.approve(seller)
+    const saga = vehicle({
+      brand: "Proton",
+      model: "Saga",
+      variant: "1.3 Premium",
+      year: 2020,
+      engineLitres: 1.3,
+      price: 23000,
+      startBid: 19000,
+      reserve: 21000,
+    })
+    const estimate = (
+      await f.request("POST", "/price-estimates", saga, seller.cookie)
+    ).result
+    assert.equal(estimate.source, "synthetic_demo")
+    assert.ok(estimate.estimatedPrice > 0)
+    const listing = (
+      await f.request("POST", "/listings", saga, seller.cookie, 201)
+    ).result.listing
+    assert.deepEqual(listing.priceEstimate, estimate)
+    await f.restart()
+    const { listing: saved } = (
+      await f.request("GET", `/listings/${listing.id}`)
+    ).result
+    assert.deepEqual(saved.priceEstimate, estimate)
+    assert.deepEqual(
+      [saved.price, saved.startBid, saved.reserve],
+      [23000, 19000, 21000],
+    )
   },
 )

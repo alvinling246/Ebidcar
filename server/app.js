@@ -10,11 +10,18 @@ import {
 } from "./repositories/localMarketplace.js"
 import { ListingService } from "./services/listings.js"
 import { PhotoService } from "./services/photos.js"
+import { createListingPhotoCheck } from "./services/listingPhotoCheck.js"
 import { HttpError } from "./utils/HttpError.js"
 import { AuctionService } from "./services/auctions.js"
 import { MarketComparisonService } from "./services/marketComparisons.js"
+import { createMarketReferenceFeed } from "./services/marketReferenceFeed.js"
 import { MarketReferenceRepository } from "./repositories/marketReferences.js"
 import { AccountService } from "./services/accounts.js"
+import {
+  createAccountMailer,
+  createPhoneVerifier,
+} from "./services/accountDelivery.js"
+import { PhoneVerificationService } from "./services/phoneVerification.js"
 import { SellerApplicationService } from "./services/sellerApplications.js"
 import { ActivityService } from "./services/activity.js"
 import { ListingReviewService } from "./services/listingReviews.js"
@@ -24,6 +31,8 @@ export function createApp({
   staticDirectory,
   repository = new LocalMarketplaceRepository(),
   photoDirectory,
+  photoVision,
+  checkPhotoDetails,
   onMarketplaceChange = () => {},
   now,
   stripePayments,
@@ -33,6 +42,11 @@ export function createApp({
     paymentProvider: stripePayments ? "stripe-sandbox" : "demo",
   }),
   marketReferenceRepository,
+  marketReferenceFeed,
+  accountEmail,
+  accountSms,
+  accountMailer = createAccountMailer(accountEmail, repository.directory),
+  phoneVerifier = createPhoneVerifier(accountSms),
   secureCookies = process.env.NODE_ENV === "production",
 } = {}) {
   const app = express()
@@ -48,17 +62,31 @@ export function createApp({
     )
   }
   app.use(express.json({ limit: "16kb" }))
-  const listingService = new ListingService(repository, { estimatePrice, now })
   const marketComparisonService = new MarketComparisonService(
     marketReferenceRepository ??
       new MarketReferenceRepository({ directory: repository.directory }),
-    { now },
+    {
+      now,
+      feed:
+        marketReferenceFeed &&
+        createMarketReferenceFeed(marketReferenceFeed, { now }),
+    },
   )
   const photoService = new PhotoService(
     repository,
     photoDirectory ??
       path.join(repository.directory ?? DEFAULT_DATA_DIRECTORY, "photos"),
   )
+  const listingService = new ListingService(repository, {
+    estimatePrice,
+    now,
+    checkPhotoDetails:
+      checkPhotoDetails ??
+      createListingPhotoCheck({
+        directory: photoService.directory,
+        useOllama: photoVision === "ollama",
+      }),
+  })
   app.use(
     "/api",
     createApiRouter({
@@ -74,7 +102,14 @@ export function createApp({
       stripePayments,
       marketComparisonService,
       onMarketplaceChange,
-      accountService: new AccountService(repository, { now }),
+      accountService: new AccountService(repository, {
+        now,
+        mailer: accountMailer,
+      }),
+      phoneVerification: new PhoneVerificationService(repository, {
+        now,
+        verifier: phoneVerifier,
+      }),
       activityService: new ActivityService(repository, {
         now,
         onChange: onMarketplaceChange,
@@ -105,11 +140,8 @@ export function createApp({
   )
 
   if (staticDirectory && existsSync(path.join(staticDirectory, "index.html"))) {
+    // The static index serves React's hash routes from the root URL.
     app.use(express.static(staticDirectory))
-    // React uses hash routing, so its pages are served through this document.
-    app.get("/", (_req, res) =>
-      res.sendFile(path.join(staticDirectory, "index.html")),
-    )
   }
 
   app.use((_req, res) => res.status(404).json({ error: "Resource not found." }))

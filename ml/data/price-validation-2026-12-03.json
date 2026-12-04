@@ -1,0 +1,545 @@
+{
+  "observedOn": "2026-12-03",
+  "observations": [
+    {
+      "partition": "diagnostic",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/myvi/2023-perodua-myvi-av-1.5/cvhx700",
+      "askingPriceRM": 46800,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Myvi",
+        "variant": "AV",
+        "year": 2023,
+        "mileage": 63277,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Kuala Lumpur"
+      }
+    },
+    {
+      "partition": "diagnostic",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/bezza/2024-perodua-bezza-g-1.0/c95z700",
+      "askingPriceRM": 35000,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Bezza",
+        "variant": "G",
+        "year": 2024,
+        "mileage": 42986,
+        "engineLitres": 1,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sarawak"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/axia/2022-perodua-axia-gxtra-1.0/cl0q700",
+      "askingPriceRM": 28500,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Axia",
+        "variant": "GXtra",
+        "year": 2022,
+        "mileage": 60308,
+        "engineLitres": 1,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sabah"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/bezza/2022-perodua-bezza-x-1.3/ca3w700",
+      "askingPriceRM": 38000,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Bezza",
+        "variant": "X",
+        "year": 2022,
+        "mileage": 61284,
+        "engineLitres": 1.3,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sarawak"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2023-perodua-ativa-1-0-x-full-perodua-service-115864225.htm",
+      "askingPriceRM": 42800,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Ativa",
+        "variant": "X",
+        "year": 2023,
+        "mileage": 47000,
+        "engineLitres": 1,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Johor"
+      },
+      "mileageRangeKm": [
+        45000,
+        49000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/myvi/2022-perodua-myvi-h-1.5/c7bp700",
+      "askingPriceRM": 43200,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Myvi",
+        "variant": "H",
+        "year": 2022,
+        "mileage": 42500,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sabah"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/perodua/alza/2024-perodua-alza-av-1.5/cmlx700",
+      "askingPriceRM": 69000,
+      "vehicle": {
+        "brand": "Perodua",
+        "model": "Alza",
+        "variant": "AV",
+        "year": 2024,
+        "mileage": 18183,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Johor"
+      },
+      "notes": "Individual detail price matched the more recent category snapshot."
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/proton-saga-1-3-premium-fl-serv-38kkm-yr2023-wrnty-115932189.htm",
+      "askingPriceRM": 22500,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "Saga",
+        "variant": "Premium AT",
+        "year": 2023,
+        "mileage": 37000,
+        "engineLitres": 1.3,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        35000,
+        39000
+      ]
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Carro",
+      "url": "https://carro.co/my/en/buy/proton/persona/2025-proton-persona-premium-1-6-at/7PRLRX2LPK",
+      "askingPriceRM": 45800,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "Persona",
+        "variant": "Premium",
+        "year": 2025,
+        "mileage": 7791,
+        "engineLitres": 1.6,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Penang"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/proton/saga/2024-proton-saga-premium-1.3/cewy700",
+      "askingPriceRM": 36500,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "Saga",
+        "variant": "Premium",
+        "year": 2024,
+        "mileage": 38144,
+        "engineLitres": 1.3,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sarawak"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/proton/persona/2023-proton-persona-premium-1.6/c6t7800",
+      "askingPriceRM": 44200,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "Persona",
+        "variant": "Premium",
+        "year": 2023,
+        "mileage": 65501,
+        "engineLitres": 1.6,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sabah"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/proton/iriz/2021-proton-iriz-active-1.6/ckrt700",
+      "askingPriceRM": 36000,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "Iriz",
+        "variant": "Active",
+        "year": 2021,
+        "mileage": 122256,
+        "engineLitres": 1.6,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Kuala Lumpur"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "CARSOME",
+      "url": "https://www.carsome.my/buy-car/proton/x50/2022-proton-x50-flagship-1.5/cvvt700",
+      "askingPriceRM": 60200,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "X50",
+        "variant": "Flagship",
+        "year": 2022,
+        "mileage": 65227,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Pahang"
+      }
+    },
+    {
+      "partition": "holdout",
+      "source": "Carro",
+      "url": "https://carro.co/my/en/buy/proton/x70/2020-proton-x70-tgdi-premium-1-8-at/39K7R25NPM",
+      "askingPriceRM": 46800,
+      "vehicle": {
+        "brand": "Proton",
+        "model": "X70",
+        "variant": "TGDI Premium",
+        "year": 2020,
+        "mileage": 90326,
+        "engineLitres": 1.8,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Johor"
+      },
+      "notes": "Discounted asking price."
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2020-toyota-yaris-1-5-e-a-116135283.htm",
+      "askingPriceRM": 47800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Yaris",
+        "variant": "1.5 E",
+        "year": 2020,
+        "mileage": 77000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Penang"
+      },
+      "mileageRangeKm": [
+        75000,
+        79000
+      ]
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2023-toyota-yaris-1-5-g-a-facelift-115827134.htm",
+      "askingPriceRM": 56800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Yaris",
+        "variant": "1.5 G",
+        "year": 2023,
+        "mileage": 62000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        60000,
+        64000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Carlist.my",
+      "url": "https://www.carlist.my/used-cars/2022-toyota-vios-1-5-g-f-service-1owner-like-new/19634341",
+      "askingPriceRM": 56800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Vios",
+        "variant": "1.5 G",
+        "year": 2022,
+        "mileage": 77500,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Perak"
+      },
+      "mileageRangeKm": [
+        75000,
+        80000
+      ],
+      "notes": "Advertised as a 1.5 L variant with 1,496 cc displacement. Manufacture year stated."
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2021-toyota-yaris-1-5-g-facelift-a-tip-top-116319836.htm",
+      "askingPriceRM": 52800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Yaris",
+        "variant": "1.5 G",
+        "year": 2021,
+        "mileage": 104500,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        100000,
+        109000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2023-toyota-yaris-1-5-e-facelift-a-under-warranty-116300185.htm",
+      "askingPriceRM": 59800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Yaris",
+        "variant": "1.5 E",
+        "year": 2023,
+        "mileage": 37000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Sarawak"
+      },
+      "mileageRangeKm": [
+        35000,
+        39000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2022-toyota-corolla-cross-1-8-v-a-116376177.htm",
+      "askingPriceRM": 78000,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Corolla Cross",
+        "variant": "1.8 V",
+        "year": 2022,
+        "mileage": 47000,
+        "engineLitres": 1.8,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Melaka"
+      },
+      "mileageRangeKm": [
+        45000,
+        49000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2022-toyota-corolla-cross-1-8-hybrid-31k-km-xg10-v-116427400.htm",
+      "askingPriceRM": 77800,
+      "vehicle": {
+        "brand": "Toyota",
+        "model": "Corolla Cross",
+        "variant": "1.8 Hybrid",
+        "year": 2022,
+        "mileage": 32000,
+        "engineLitres": 1.8,
+        "transmission": "Auto",
+        "fuel": "Hybrid",
+        "state": "Melaka"
+      },
+      "mileageRangeKm": [
+        30000,
+        34000
+      ]
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2021-honda-city-1-5-e-a-60k-mileage-acc-free-115352088.htm",
+      "askingPriceRM": 47800,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "City",
+        "variant": "1.5 E",
+        "year": 2021,
+        "mileage": 57000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Kuala Lumpur"
+      },
+      "mileageRangeKm": [
+        55000,
+        59000
+      ]
+    },
+    {
+      "partition": "diagnostic",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2022-honda-civic-1-5-v-a-116061021.htm",
+      "askingPriceRM": 90800,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "Civic",
+        "variant": "1.5 V",
+        "year": 2022,
+        "mileage": 37000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        35000,
+        39000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2021-honda-city-1-5-v-a-111844304.htm",
+      "askingPriceRM": 56888,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "City",
+        "variant": "1.5 V",
+        "year": 2021,
+        "mileage": 27000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        25000,
+        29000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2023-honda-city-1-5-v-a-full-spec-one-owner-115032706.htm",
+      "askingPriceRM": 57800,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "City",
+        "variant": "1.5 V",
+        "year": 2023,
+        "mileage": 47000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        45000,
+        49000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Carro",
+      "url": "https://carro.co/my/en/buy/honda/civic/2022-honda-civic-v-vtec-1-5-at/R9O6VRW041",
+      "askingPriceRM": 90800,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "Civic",
+        "variant": "V VTEC",
+        "year": 2022,
+        "mileage": 95513,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Perak"
+      },
+      "notes": "Discounted asking price."
+    },
+    {
+      "partition": "holdout",
+      "source": "Mudah.my",
+      "url": "https://www.mudah.my/2023-hr-v-1-5-turbo-v-a-98-like-new-116251322.htm",
+      "askingPriceRM": 88800,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "HR-V",
+        "variant": "1.5 Turbo V",
+        "year": 2023,
+        "mileage": 37000,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Petrol",
+        "state": "Melaka"
+      },
+      "mileageRangeKm": [
+        35000,
+        39000
+      ]
+    },
+    {
+      "partition": "holdout",
+      "source": "Carlist.my",
+      "url": "https://www.carlist.my/used-cars/honda-hr-v-1-5-ehev-rs-hrv-full-service-under-warranty/19587864",
+      "askingPriceRM": 82200,
+      "vehicle": {
+        "brand": "Honda",
+        "model": "HR-V",
+        "variant": "1.5 e:HEV RS",
+        "year": 2023,
+        "mileage": 42500,
+        "engineLitres": 1.5,
+        "transmission": "Auto",
+        "fuel": "Hybrid",
+        "state": "Selangor"
+      },
+      "mileageRangeKm": [
+        40000,
+        45000
+      ]
+    }
+  ]
+}

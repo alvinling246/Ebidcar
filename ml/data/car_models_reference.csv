@@ -1,0 +1,355 @@
+﻿Make,Model,Body Type
+Perodua,Axia,Hatchback
+Perodua,Myvi,Hatchback
+Perodua,Viva,Hatchback
+Perodua,Kelisa,Hatchback
+Perodua,Kancil,Hatchback
+Perodua,Kenari,Hatchback
+Perodua,Bezza,Sedan
+Perodua,Aruz,SUV
+Perodua,Ativa,SUV
+Perodua,Kembara,SUV
+Perodua,Nautica,SUV
+Perodua,Traz,SUV
+Perodua,QV-E,SUV
+Perodua,Alza,MPV
+Perodua,Rusa,Van
+Proton,Saga,Sedan
+Proton,Wira,Sedan
+Proton,Waja,Sedan
+Proton,Persona,Sedan
+Proton,Gen-2 Persona,Sedan
+Proton,Preve,Sedan
+Proton,Inspira,Sedan
+Proton,Perdana,Sedan
+Proton,S70,Sedan
+Proton,Iriz,Hatchback
+Proton,Satria,Hatchback
+Proton,Satria Neo,Hatchback
+Proton,Savvy,Hatchback
+Proton,Gen-2,Hatchback
+Proton,Suprima S,Hatchback
+Proton,Tiara,Hatchback
+Proton,Wira Aeroback,Hatchback
+Proton,e.MAS 5,Hatchback
+Proton,X50,SUV
+Proton,X70,SUV
+Proton,X90,SUV
+Proton,e.MAS 7,SUV
+Proton,Exora,MPV
+Proton,Juara,MPV
+Proton,Ertiga,MPV
+Proton,Putra,Coupe
+Proton,Arena,Pickup
+Toyota,Vios,Sedan
+Toyota,Camry,Sedan
+Toyota,Corolla,Sedan
+Toyota,Corolla Altis,Sedan
+Toyota,Corolla Axio,Sedan
+Toyota,Crown,Sedan
+Toyota,Mark X,Sedan
+Toyota,Belta,Sedan
+Toyota,Premio,Sedan
+Toyota,Allion,Sedan
+Toyota,Corona,Sedan
+Toyota,Carina,Sedan
+Toyota,Cressida,Sedan
+Toyota,Platz,Sedan
+Toyota,Yaris,Hatchback
+Toyota,GR Yaris,Hatchback
+Toyota,GR Corolla,Hatchback
+Toyota,Vitz,Hatchback
+Toyota,Passo,Hatchback
+Toyota,Prius C,Hatchback
+Toyota,Aqua,Hatchback
+Toyota,Starlet,Hatchback
+Toyota,Auris,Hatchback
+Toyota,Corolla Sport,Hatchback
+Toyota,Corolla Cross,SUV
+Toyota,Yaris Cross,SUV
+Toyota,Harrier,SUV
+Toyota,Fortuner,SUV
+Toyota,Rush,SUV
+Toyota,RAV4,SUV
+Toyota,C-HR,SUV
+Toyota,Land Cruiser,SUV
+Toyota,Land Cruiser Prado,SUV
+Toyota,FJ Cruiser,SUV
+Toyota,Raize,SUV
+Toyota,Vanguard,SUV
+Toyota,bZ4X,SUV
+Toyota,Alphard,MPV
+Toyota,Vellfire,MPV
+Toyota,Estima,MPV
+Toyota,Innova,MPV
+Toyota,Innova Zenix,MPV
+Toyota,Avanza,MPV
+Toyota,Veloz,MPV
+Toyota,Wish,MPV
+Toyota,Sienta,MPV
+Toyota,Noah,MPV
+Toyota,Voxy,MPV
+Toyota,Esquire,MPV
+Toyota,Roomy,MPV
+Toyota,Tank,MPV
+Toyota,Isis,MPV
+Toyota,Passo Sette,MPV
+Toyota,Ipsum,MPV
+Toyota,Granvia,MPV
+Toyota,GR86,Sports car / Coupe
+Toyota,86,Sports car / Coupe
+Toyota,Supra,Sports car / Coupe
+Toyota,GR Supra,Sports car / Coupe
+Toyota,Celica,Sports car / Coupe
+Toyota,MR2,Sports car / Coupe
+Toyota,Soarer,Sports car / Coupe
+Toyota,Hilux,Pickup
+Toyota,Tacoma,Pickup
+Toyota,Tundra,Pickup
+Toyota,Corolla Fielder,Wagon
+Toyota,Caldina,Wagon
+Toyota,Probox,Wagon
+Toyota,Succeed,Wagon
+Toyota,Prius,Liftback
+Toyota,Hiace,Van
+Toyota,LiteAce,Van
+Toyota,TownAce,Van
+Honda,City,Sedan
+Honda,Civic,Sedan
+Honda,Accord,Sedan
+Honda,Civic Ferio,Sedan
+Honda,Accord Euro R,Sedan
+Honda,Grace,Sedan
+Honda,Inspire,Sedan
+Honda,Legend,Sedan
+Honda,Jazz,Hatchback
+Honda,Fit,Hatchback
+Honda,City Hatchback,Hatchback
+Honda,Civic Hatchback,Hatchback
+Honda,Civic Type R,Hatchback
+Honda,Brio,Hatchback
+Honda,Logo,Hatchback
+Honda,Life,Hatchback
+Honda,N-One,Hatchback
+Honda,HR-V,SUV
+Honda,CR-V,SUV
+Honda,BR-V,SUV
+Honda,WR-V,SUV
+Honda,ZR-V,SUV
+Honda,Vezel,SUV
+Honda,e:N1,SUV
+Honda,Crossroad,SUV
+Honda,Odyssey,MPV
+Honda,Freed,MPV
+Honda,Stream,MPV
+Honda,Stepwgn,MPV
+Honda,Elysion,MPV
+Honda,Mobilio,MPV
+Honda,N-Box,MPV
+Honda,CR-Z,Sports car / Coupe
+Honda,CR-X,Sports car / Coupe
+Honda,Integra,Sports car / Coupe
+Honda,Prelude,Sports car / Coupe
+Honda,S2000,Sports car / Coupe
+Honda,NSX,Sports car / Coupe
+Honda,S660,Sports car / Coupe
+Honda,Insight,Liftback
+Honda,Airwave,Wagon
+Honda,Shuttle,Wagon
+Honda,Fit Shuttle,Wagon
+Honda,Accord Wagon,Wagon
+Honda,Orthia,Wagon
+Nissan,Almera,Sedan
+Nissan,Sylphy,Sedan
+Nissan,Teana,Sedan
+Nissan,Sentra,Sedan
+Nissan,Sunny,Sedan
+Nissan,Cefiro,Sedan
+Nissan,Bluebird,Sedan
+Nissan,Latio,Sedan
+Nissan,Pulsar,Sedan
+Nissan,Laurel,Sedan
+Nissan,Cima,Sedan
+Nissan,Fuga,Sedan
+Nissan,Skyline,Sedan
+Nissan,Primera,Sedan
+Nissan,March,Hatchback
+Nissan,Micra,Hatchback
+Nissan,Note,Hatchback
+Nissan,Tiida,Hatchback
+Nissan,Leaf,Hatchback
+Nissan,Latio Sport,Hatchback
+Nissan,Cube,Hatchback
+Nissan,X-Trail,SUV
+Nissan,Kicks,SUV
+Nissan,Juke,SUV
+Nissan,Murano,SUV
+Nissan,Patrol,SUV
+Nissan,Terra,SUV
+Nissan,Qashqai,SUV
+Nissan,Dualis,SUV
+Nissan,Ariya,SUV
+Nissan,Serena,MPV
+Nissan,Grand Livina,MPV
+Nissan,Livina X-Gear,MPV
+Nissan,Elgrand,MPV
+Nissan,Lafesta,MPV
+Nissan,Presage,MPV
+Nissan,Prairie,MPV
+Nissan,GT-R,Sports car / Coupe
+Nissan,350Z,Sports car / Coupe
+Nissan,370Z,Sports car / Coupe
+Nissan,Fairlady Z,Sports car / Coupe
+Nissan,Silvia,Sports car / Coupe
+Nissan,180SX,Sports car / Coupe
+Nissan,200SX,Sports car / Coupe
+Nissan,Navara,Pickup
+Nissan,Frontier,Pickup
+Nissan,Datsun Pickup,Pickup
+Nissan,Wingroad,Wagon
+Nissan,Stagea,Wagon
+Nissan,AD,Wagon
+Nissan,Urvan,Van
+Nissan,NV200,Van
+Nissan,Caravan,Van
+Nissan,Vanette,Van
+Nissan,NV350,Van
+Hyundai,Accent,Sedan
+Hyundai,Elantra,Sedan
+Hyundai,Sonata,Sedan
+Hyundai,Grandeur,Sedan
+Hyundai,Azera,Sedan
+Hyundai,Genesis,Sedan
+Hyundai,Verna,Sedan
+Hyundai,Avante,Sedan
+Hyundai,XG,Sedan
+Hyundai,Getz,Hatchback
+Hyundai,i10,Hatchback
+Hyundai,Grand i10,Hatchback
+Hyundai,i20,Hatchback
+Hyundai,i30,Hatchback
+Hyundai,Atos,Hatchback
+Hyundai,Matrix,Hatchback
+Hyundai,Veloster,Hatchback
+Hyundai,Tucson,SUV
+Hyundai,Santa Fe,SUV
+Hyundai,Kona,SUV
+Hyundai,Palisade,SUV
+Hyundai,Creta,SUV
+Hyundai,Venue,SUV
+Hyundai,Terracan,SUV
+Hyundai,ix35,SUV
+Hyundai,Bayon,SUV
+Hyundai,Starex,MPV
+Hyundai,Grand Starex,MPV
+Hyundai,Staria,MPV
+Hyundai,Trajet,MPV
+Hyundai,Custo,MPV
+Hyundai,Hyundai Coupe,Sports car / Coupe
+Hyundai,Tiburon,Sports car / Coupe
+Hyundai,Genesis Coupe,Sports car / Coupe
+Hyundai,Ioniq,Electric / Hybrid
+Hyundai,Ioniq 5,Electric / Hybrid
+Hyundai,Ioniq 5 N,Electric / Hybrid
+Hyundai,Ioniq 6,Electric / Hybrid
+Hyundai,Ioniq 9,Electric / Hybrid
+Hyundai,Santa Cruz,Pickup
+Hyundai,H-1,Van
+Hyundai,H100,Van
+Hyundai,Porter,Van
+Mazda,Mazda2,Sedan
+Mazda,Mazda3,Sedan
+Mazda,Mazda6,Sedan
+Mazda,323,Sedan
+Mazda,626,Sedan
+Mazda,929,Sedan
+Mazda,Lantis,Sedan
+Mazda,Familia,Sedan
+Mazda,Capella,Sedan
+Mazda,Axela,Sedan
+Mazda,Atenza,Sedan
+Mazda,Xedos 6,Sedan
+Mazda,Mazda2 Hatchback,Hatchback
+Mazda,Mazda3 Hatchback,Hatchback
+Mazda,Demio,Hatchback
+Mazda,323 Hatchback,Hatchback
+Mazda,CX-3,SUV
+Mazda,CX-4,SUV
+Mazda,CX-5,SUV
+Mazda,CX-7,SUV
+Mazda,CX-8,SUV
+Mazda,CX-9,SUV
+Mazda,CX-30,SUV
+Mazda,CX-50,SUV
+Mazda,CX-60,SUV
+Mazda,CX-80,SUV
+Mazda,CX-90,SUV
+Mazda,MX-30,SUV
+Mazda,Tribute,SUV
+Mazda,Mazda5,MPV
+Mazda,Mazda8,MPV
+Mazda,Premacy,MPV
+Mazda,Biante,MPV
+Mazda,MPV,MPV
+Mazda,RX-7,Sports car / Coupe
+Mazda,RX-8,Sports car / Coupe
+Mazda,MX-5,Sports car / Coupe
+Mazda,MX-3,Sports car / Coupe
+Mazda,MX-6,Sports car / Coupe
+Mazda,Eunos Cosmo,Sports car / Coupe
+Mazda,BT-50,Pickup
+Mazda,B-Series,Pickup
+Mazda,Fighter,Pickup
+Mazda,Mazda6 Wagon,Wagon
+Mazda,Atenza Wagon,Wagon
+Mazda,Capella Wagon,Wagon
+Mazda,Bongo,Van
+Mazda,Bongo Friendee,Van
+Mazda,E-Series,Van
+Mitsubishi,Lancer,Sedan
+Mitsubishi,Lancer Evolution,Sedan
+Mitsubishi,Galant,Sedan
+Mitsubishi,Attrage,Sedan
+Mitsubishi,Mirage Sedan,Sedan
+Mitsubishi,Carisma,Sedan
+Mitsubishi,Diamante,Sedan
+Mitsubishi,Debonair,Sedan
+Mitsubishi,Mirage,Hatchback
+Mitsubishi,Colt,Hatchback
+Mitsubishi,Colt Plus,Hatchback
+Mitsubishi,Lancer Sportback,Hatchback
+Mitsubishi,ASX,SUV
+Mitsubishi,Outlander,SUV
+Mitsubishi,Outlander Sport,SUV
+Mitsubishi,Pajero,SUV
+Mitsubishi,Pajero Sport,SUV
+Mitsubishi,Pajero Mini,SUV
+Mitsubishi,Pajero iO,SUV
+Mitsubishi,Eclipse Cross,SUV
+Mitsubishi,Xforce,SUV
+Mitsubishi,Airtrek,SUV
+Mitsubishi,RVR,SUV
+Mitsubishi,Challenger,SUV
+Mitsubishi,Xpander,MPV
+Mitsubishi,Xpander Cross,MPV
+Mitsubishi,Grandis,MPV
+Mitsubishi,Space Wagon,MPV
+Mitsubishi,Space Star,MPV
+Mitsubishi,Delica D:5,MPV
+Mitsubishi,Delica Space Gear,MPV
+Mitsubishi,Chariot,MPV
+Mitsubishi,Dion,MPV
+Mitsubishi,Eclipse,Sports car / Coupe
+Mitsubishi,FTO,Sports car / Coupe
+Mitsubishi,GTO,Sports car / Coupe
+Mitsubishi,3000GT,Sports car / Coupe
+Mitsubishi,Starion,Sports car / Coupe
+Mitsubishi,Triton,Pickup
+Mitsubishi,Storm,Pickup
+Mitsubishi,L200,Pickup
+Mitsubishi,Strada,Pickup
+Mitsubishi,i-MiEV,Electric
+Mitsubishi,Legnum,Wagon
+Mitsubishi,Libero,Wagon
+Mitsubishi,Delica,Van
+Mitsubishi,L300,Van

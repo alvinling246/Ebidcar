@@ -153,6 +153,12 @@ export async function applyMarketplaceMutation(current, operation) {
   return { next: changed ? next : null, value: structuredClone(value) }
 }
 
+function requireListing(listings, id) {
+  const listing = listings.find((row) => row.id === id)
+  if (!listing) throw new HttpError(404, "Listing not found.")
+  return listing
+}
+
 // The adapters own persistence and serialization. Business checks run inside mutate.
 export class MarketplaceRepository {
   constructor(directory) {
@@ -170,9 +176,7 @@ export class MarketplaceRepository {
     return (await this.snapshot()).listings
   }
   async getListing(id) {
-    const listing = (await this.listListings()).find((row) => row.id === id)
-    if (!listing) throw new HttpError(404, "Listing not found.")
-    return listing
+    return requireListing(await this.listListings(), id)
   }
   createListing(listing, user) {
     return this.mutate((state) => {
@@ -185,14 +189,19 @@ export class MarketplaceRepository {
       return listing
     })
   }
-  updateListing(id, patch, user) {
+  updateListing(id, patch, user, photoReview) {
     return this.mutate((state) => {
-      const listing = state.listings.find((row) => row.id === id)
-      if (!listing) throw new HttpError(404, "Listing not found.")
+      const listing = requireListing(state.listings, id)
       if (user) {
         requireOwner(listing, user)
         requireMarketplaceAccess(user, state)
       }
+      // The assessment was prepared outside the serialized write queue.
+      if (photoReview && photoReview.revision !== listing.moderation?.revision)
+        throw new HttpError(
+          409,
+          "This listing changed. Reload it before submitting your changes.",
+        )
       const changesReview =
         !!listing.moderation &&
         ["price", "photos", "reserve", "buyNowEnabled", "buyNowPrice"].some(
@@ -224,7 +233,11 @@ export class MarketplaceRepository {
         )
       const room = state.auctions[id]
       if (changesReview) {
-        queueListingReview(state, listing, Date.now())
+        const photoCheck =
+          "photos" in patch
+            ? photoReview?.photoCheck
+            : listing.moderation.photoCheck
+        queueListingReview(state, listing, Date.now(), photoCheck)
         return listing
       }
       if (room) {
@@ -241,8 +254,7 @@ export class MarketplaceRepository {
   }
   submitListingRevision(id, prepared, user, expectedRevision, now) {
     return this.mutate((state) => {
-      const listing = state.listings.find((row) => row.id === id)
-      if (!listing) throw new HttpError(404, "Listing not found.")
+      const listing = requireListing(state.listings, id)
       requireOwner(listing, user)
       requireMarketplaceAccess(user, state)
       if (
@@ -264,14 +276,13 @@ export class MarketplaceRepository {
       }
       Object.assign(listing, prepared, original, { updatedAt: now })
       assertPhotoReferences(state, listing)
-      queueListingReview(state, listing, now)
+      queueListingReview(state, listing, now, prepared.moderation?.photoCheck)
       return listing
     })
   }
   deleteListing(id, user) {
     return this.mutate((state) => {
-      const listing = state.listings.find((row) => row.id === id)
-      if (!listing) throw new HttpError(404, "Listing not found.")
+      const listing = requireListing(state.listings, id)
       if (user) {
         requireOwner(listing, user)
         requireMarketplaceAccess(user, state)

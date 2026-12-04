@@ -1,0 +1,656 @@
+{
+  "anchor_snapshot_date": "2026-11-29",
+  "seed": 42,
+  "rows_per_state_and_spec": 3,
+  "supplementary_sources": [
+    "https://paultan.org/research/proton/saga/p2-13a/",
+    "https://www.carvaly.com/blog/high-mileage-used-car-value-malaysia",
+    "https://www.carvaly.com/blog/malaysia-used-car-market-report-july-2026"
+  ],
+  "models": [
+    {
+      "brand": "Perodua",
+      "model": "Myvi",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/myvi/",
+      "price_anchors_rm": {
+        "2015": 20000,
+        "2017": 28000,
+        "2019": 36500,
+        "2021": 42500,
+        "2025": 50000
+      },
+      "powertrains": [
+        { "engine_litres": 1.3, "transmission": "automatic", "price_factor": 0.95 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1.04 },
+        { "engine_litres": 1.3, "transmission": "manual", "price_factor": 0.86, "year_min": 2015, "year_max": 2019 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Axia",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/axia/",
+      "price_anchors_rm": {
+        "2015": 15000,
+        "2018": 21000,
+        "2020": 29000,
+        "2023": 35000,
+        "2025": 35000
+      },
+      "powertrains": [
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1, "transmission": "manual", "price_factor": 0.88, "year_min": 2015, "year_max": 2022 },
+        { "engine_litres": 1, "transmission": "manual", "price_factor": 0.65, "year_min": 2023, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Bezza",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/bezza/",
+      "price_anchors_rm": {
+        "2016": 20500,
+        "2018": 24000,
+        "2020": 33000,
+        "2023": 36500,
+        "2025": 36000
+      },
+      "powertrains": [
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 0.91 },
+        { "engine_litres": 1, "transmission": "manual", "price_factor": 0.83 },
+        { "engine_litres": 1.3, "transmission": "automatic", "price_factor": 1.04 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "Saga",
+      "reference_url": "https://www.paultan.org/used-cars/proton/saga/",
+      "price_anchors_rm": {
+        "2016": 10500,
+        "2018": 16000,
+        "2020": 22000,
+        "2022": 26000,
+        "2024": 29000,
+        "2025": 30000
+      },
+      "powertrains": [
+        { "engine_litres": 1.3, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1.3, "transmission": "manual", "price_factor": 0.89 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "X50",
+      "reference_url": "https://www.paultan.org/used-cars/proton/x50/",
+      "price_anchors_rm": {
+        "2020": 54500,
+        "2022": 59000,
+        "2023": 62000,
+        "2025": 83000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "X70",
+      "reference_url": "https://www.paultan.org/used-cars/proton/x70/",
+      "price_anchors_rm": {
+        "2018": 39000,
+        "2020": 47000,
+        "2022": 58000,
+        "2023": 63000,
+        "2025": 83500
+      },
+      "powertrains": [
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1.01, "year_min": 2018, "year_max": 2024 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 0.98, "year_min": 2022, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "City",
+      "reference_url": "https://www.paultan.org/used-cars/honda/city/",
+      "price_anchors_rm": {
+        "2015": 27000,
+        "2017": 39000,
+        "2019": 50000,
+        "2021": 56000,
+        "2023": 67000,
+        "2025": 71000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "Civic",
+      "reference_url": "https://www.paultan.org/used-cars/honda/civic/",
+      "price_anchors_rm": {
+        "2016": 53000,
+        "2018": 64000,
+        "2020": 83000,
+        "2022": 95000,
+        "2025": 120000
+      },
+      "powertrains": [
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 0.92, "year_min": 2016, "year_max": 2021 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1.03 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Vios",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/vios/",
+      "price_anchors_rm": {
+        "2015": 32000,
+        "2018": 43000,
+        "2020": 52000,
+        "2023": 68000,
+        "2025": 76000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Yaris",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/yaris/",
+      "price_anchors_rm": {
+        "2019": 48000,
+        "2020": 50000,
+        "2022": 60000,
+        "2025": 71000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Alza",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/alza/",
+      "price_anchors_rm": {
+        "2015": 24000,
+        "2018": 35500,
+        "2021": 44000,
+        "2022": 58500,
+        "2025": 65500
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Aruz",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/aruz/",
+      "price_anchors_rm": {
+        "2019": 42000,
+        "2021": 49000,
+        "2023": 55000,
+        "2025": 61000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Ativa",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/ativa/",
+      "price_anchors_rm": {
+        "2021": 48000,
+        "2023": 53000,
+        "2025": 58000
+      },
+      "powertrains": [
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "Persona",
+      "reference_url": "https://www.paultan.org/used-cars/proton/persona/",
+      "price_anchors_rm": {
+        "2016": 15000,
+        "2018": 18000,
+        "2020": 27000,
+        "2022": 31000,
+        "2025": 40000
+      },
+      "powertrains": [
+        { "engine_litres": 1.6, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1.6, "transmission": "manual", "price_factor": 0.89, "year_min": 2016, "year_max": 2020 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "Iriz",
+      "reference_url": "https://www.paultan.org/used-cars/proton/iriz/",
+      "price_anchors_rm": {
+        "2015": 11000,
+        "2018": 19500,
+        "2020": 25000,
+        "2022": 30500,
+        "2025": 39000
+      },
+      "powertrains": [
+        { "engine_litres": 1.3, "transmission": "automatic", "price_factor": 0.93 },
+        { "engine_litres": 1.6, "transmission": "automatic", "price_factor": 1.04 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "Exora",
+      "reference_url": "https://www.paultan.org/used-cars/proton/exora/",
+      "price_anchors_rm": {
+        "2015": 15000,
+        "2018": 24000,
+        "2020": 31500,
+        "2023": 40000
+      },
+      "powertrains": [
+        { "engine_litres": 1.6, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla Altis",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/corolla-altis/",
+      "price_anchors_rm": {
+        "2013": 26000,
+        "2016": 43000,
+        "2019": 64500,
+        "2022": 89000,
+        "2024": 94000
+      },
+      "powertrains": [
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1.07, "year_min": 2014, "year_max": 2018 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Corolla Cross",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/corolla-cross/",
+      "price_anchors_rm": {
+        "2021": 80500,
+        "2023": 90000,
+        "2025": 112000
+      },
+      "powertrains": [
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Camry",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/camry/",
+      "price_anchors_rm": {
+        "2015": 40000,
+        "2017": 57000,
+        "2018": 68000,
+        "2020": 110000,
+        "2023": 149000,
+        "2025": 196000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.95, "year_min": 2015, "year_max": 2018 },
+        { "engine_litres": 2.5, "transmission": "automatic", "price_factor": 1, "year_min": 2018, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "HR-V",
+      "reference_url": "https://www.paultan.org/used-cars/honda/hr-v/",
+      "price_anchors_rm": {
+        "2015": 34000,
+        "2018": 43000,
+        "2021": 65000,
+        "2022": 86000,
+        "2025": 107000
+      },
+      "powertrains": [
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1, "year_min": 2015, "year_max": 2021 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1, "year_min": 2022, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "CR-V",
+      "reference_url": "https://www.paultan.org/used-cars/honda/cr-v/",
+      "price_anchors_rm": {
+        "2015": 37000,
+        "2016": 40000,
+        "2017": 61000,
+        "2020": 84000,
+        "2022": 97000,
+        "2025": 145000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.96, "year_min": 2015, "year_max": 2022 },
+        { "engine_litres": 2.4, "transmission": "automatic", "price_factor": 1.05, "year_min": 2015, "year_max": 2016 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1.03, "year_min": 2017, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "Jazz",
+      "reference_url": "https://www.paultan.org/used-cars/honda/jazz/",
+      "price_anchors_rm": {
+        "2013": 26000,
+        "2016": 39000,
+        "2019": 53000,
+        "2021": 64000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Viva",
+      "reference_url": "https://www.paultan.org/used-cars/perodua/viva/",
+      "price_anchors_rm": {
+        "2007": 5600,
+        "2009": 6000,
+        "2012": 7900,
+        "2014": 8800
+      },
+      "powertrains": [
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1, "transmission": "manual", "price_factor": 0.85 }
+      ]
+    },
+    {
+      "brand": "Perodua",
+      "model": "Kelisa",
+      "reference_url": "https://carma.sg/malaysia/model/perodua-kelisa",
+      "price_anchors_rm": {
+        "2001": 7800,
+        "2004": 10000,
+        "2007": 10500
+      },
+      "powertrains": [
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1, "transmission": "manual", "price_factor": 0.88 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "Wira",
+      "reference_url": "https://carma.sg/malaysia/model/proton-wira",
+      "price_anchors_rm": {
+        "2000": 4300,
+        "2003": 3900,
+        "2005": 4500,
+        "2008": 5300
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 },
+        { "engine_litres": 1.5, "transmission": "manual", "price_factor": 0.93 }
+      ]
+    },
+    {
+      "brand": "Proton",
+      "model": "S70",
+      "reference_url": "https://www.paultan.org/used-cars/proton/s70/",
+      "price_anchors_rm": {
+        "2023": 67000,
+        "2024": 65000,
+        "2025": 67000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Harrier",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/harrier/",
+      "price_anchors_rm": {
+        "2014": 60000,
+        "2017": 80000,
+        "2019": 96000,
+        "2021": 135000,
+        "2024": 195000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Toyota",
+      "model": "Avanza",
+      "reference_url": "https://www.paultan.org/used-cars/toyota/avanza/",
+      "price_anchors_rm": {
+        "2012": 22500,
+        "2015": 30000,
+        "2018": 39000,
+        "2021": 53000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "Accord",
+      "reference_url": "https://www.paultan.org/used-cars/honda/accord/",
+      "price_anchors_rm": {
+        "2013": 27000,
+        "2016": 41000,
+        "2019": 62000,
+        "2020": 92000,
+        "2022": 106000,
+        "2024": 126000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.95, "year_min": 2013, "year_max": 2019 },
+        { "engine_litres": 2.4, "transmission": "automatic", "price_factor": 1.07, "year_min": 2013, "year_max": 2019 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1, "year_min": 2020, "year_max": 2024 }
+      ]
+    },
+    {
+      "brand": "Honda",
+      "model": "BR-V",
+      "reference_url": "https://www.paultan.org/used-cars/honda/br-v/",
+      "price_anchors_rm": {
+        "2017": 33000,
+        "2019": 40000,
+        "2020": 45000,
+        "2022": 55000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Nissan",
+      "model": "Almera",
+      "reference_url": "https://www.paultan.org/used-cars/nissan/almera/",
+      "price_anchors_rm": {
+        "2015": 17000,
+        "2018": 24000,
+        "2019": 27000,
+        "2020": 41000,
+        "2022": 50000,
+        "2025": 59000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 0.86, "year_min": 2015, "year_max": 2020 },
+        { "engine_litres": 1, "transmission": "automatic", "price_factor": 1, "year_min": 2020, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Nissan",
+      "model": "X-Trail",
+      "reference_url": "https://www.paultan.org/used-cars/nissan/x-trail/",
+      "price_anchors_rm": {
+        "2015": 26000,
+        "2018": 38000,
+        "2020": 50000,
+        "2023": 69500
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.96 },
+        { "engine_litres": 2.5, "transmission": "automatic", "price_factor": 1.07 }
+      ]
+    },
+    {
+      "brand": "Nissan",
+      "model": "Grand Livina",
+      "reference_url": "https://www.paultan.org/used-cars/nissan/grand-livina/",
+      "price_anchors_rm": {
+        "2008": 10500,
+        "2011": 12500,
+        "2014": 19000,
+        "2016": 23000,
+        "2018": 29000
+      },
+      "powertrains": [
+        { "engine_litres": 1.6, "transmission": "automatic", "price_factor": 0.95 },
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1.05 }
+      ]
+    },
+    {
+      "brand": "Mazda",
+      "model": "Mazda2",
+      "reference_url": "https://www.paultan.org/used-cars/mazda/mazda-2/",
+      "price_anchors_rm": {
+        "2012": 13000,
+        "2014": 15000,
+        "2015": 25000,
+        "2018": 35000,
+        "2020": 38500,
+        "2022": 62000,
+        "2024": 71000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Mazda",
+      "model": "Mazda3",
+      "reference_url": "https://paultan.org/used-cars/mazda/mazda-3/",
+      "price_anchors_rm": {
+        "2015": 34000,
+        "2018": 51000,
+        "2020": 89000,
+        "2022": 102000,
+        "2025": 145000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1.04 },
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 0.91, "year_min": 2019, "year_max": 2025 }
+      ]
+    },
+    {
+      "brand": "Mazda",
+      "model": "CX-5",
+      "reference_url": "https://www.paultan.org/used-cars/mazda/cx-5/",
+      "price_anchors_rm": {
+        "2015": 32000,
+        "2017": 45000,
+        "2020": 73000,
+        "2022": 89000,
+        "2025": 131000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.95 },
+        { "engine_litres": 2.5, "transmission": "automatic", "price_factor": 1.06 }
+      ]
+    },
+    {
+      "brand": "Mitsubishi",
+      "model": "ASX",
+      "reference_url": "https://www.paultan.org/used-cars/mitsubishi/asx/",
+      "price_anchors_rm": {
+        "2010": 17500,
+        "2014": 25000,
+        "2017": 32000,
+        "2020": 41000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Mitsubishi",
+      "model": "Outlander",
+      "reference_url": "https://www.paultan.org/used-cars/mitsubishi/outlander/",
+      "price_anchors_rm": {
+        "2016": 40000,
+        "2018": 46500,
+        "2020": 54000,
+        "2021": 61500
+      },
+      "powertrains": [
+        { "engine_litres": 2.4, "transmission": "automatic", "price_factor": 1.04 },
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 0.93, "year_min": 2017, "year_max": 2021 }
+      ]
+    },
+    {
+      "brand": "Mitsubishi",
+      "model": "Xpander",
+      "reference_url": "https://www.paultan.org/used-cars/mitsubishi/xpander/",
+      "price_anchors_rm": {
+        "2020": 58000,
+        "2022": 62000,
+        "2024": 78000,
+        "2025": 83000
+      },
+      "powertrains": [
+        { "engine_litres": 1.5, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Hyundai",
+      "model": "Elantra",
+      "reference_url": "https://www.paultan.org/used-cars/hyundai/elantra/",
+      "price_anchors_rm": {
+        "2012": 16000,
+        "2015": 20000,
+        "2016": 21000,
+        "2017": 40500,
+        "2019": 42000
+      },
+      "powertrains": [
+        { "engine_litres": 1.6, "transmission": "automatic", "price_factor": 0.96, "year_min": 2012, "year_max": 2016 },
+        { "engine_litres": 1.8, "transmission": "automatic", "price_factor": 1.03, "year_min": 2012, "year_max": 2016 },
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1, "year_min": 2017, "year_max": 2019 }
+      ]
+    },
+    {
+      "brand": "Hyundai",
+      "model": "Tucson",
+      "reference_url": "https://www.paultan.org/used-cars/hyundai/tucson/",
+      "price_anchors_rm": {
+        "2013": 16500,
+        "2015": 22000,
+        "2017": 35500,
+        "2019": 50000
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1 }
+      ]
+    },
+    {
+      "brand": "Hyundai",
+      "model": "Sonata",
+      "reference_url": "https://carma.sg/malaysia/model/hyundai-sonata",
+      "price_anchors_rm": {
+        "2010": 11000,
+        "2012": 13700,
+        "2014": 23000,
+        "2017": 24500
+      },
+      "powertrains": [
+        { "engine_litres": 2, "transmission": "automatic", "price_factor": 1 }
+      ]
+    }
+  ]
+}

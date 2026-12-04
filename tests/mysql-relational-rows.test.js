@@ -29,6 +29,22 @@ function marketplace() {
     startBid: 40000,
     status: "reserved",
     photos: [photo.url, "d"],
+    moderation: {
+      status: "approved",
+      revision: 2,
+      photoDetailsConfirmed: true,
+      photoCheck: {
+        status: "possible_mismatch",
+        findings: [
+          {
+            photoIndex: 0,
+            field: "colour",
+            observed: "Black",
+            evidence: "vision",
+          },
+        ],
+      },
+    },
   }
   const activeOrder = {
     id: "active-order",
@@ -62,6 +78,7 @@ function marketplace() {
   return {
     version: 2,
     revision: 21,
+    archivedBidCounts: { "2023-11-14": 3 },
     listings: [listing],
     photos: [photo],
     accounts: [
@@ -110,7 +127,13 @@ function marketplace() {
         expiresAt: timestamp + 3600000,
       },
     ],
-    listingReviewHistory: [],
+    listingReviewHistory: [
+      {
+        id: "recorded-review",
+        listingId: listing.id,
+        photoDetailsConfirmed: true,
+      },
+    ],
   }
 }
 
@@ -121,6 +144,14 @@ test("relational rows preserve ordered photos and bids, legacy references, and p
   const { manifest, tables } = normalized
   assert.equal(manifest.state_version, 2)
   assert.equal(manifest.revision, state.revision)
+  assert.deepEqual(
+    tables.listings[0].payload.moderation,
+    state.listings[0].moderation,
+  )
+  assert.equal(
+    manifest.extras.fields.listingReviewHistory[0].photoDetailsConfirmed,
+    true,
+  )
   assert.deepEqual(tables.listing_photos, [
     {
       listing_id: state.listings[0].id,

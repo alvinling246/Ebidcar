@@ -4,7 +4,7 @@ export const DEPOSIT_WINDOW = 24 * 3600 * 1000
 export const INSPECTION_WINDOW = 72 * 3600 * 1000
 export const GRACE = 6 * 3600 * 1000
 export const RESTRICTION = 7 * 24 * 3600 * 1000
-export const MIN_BID_INCREMENT = 100
+const MIN_BID_INCREMENT = 100
 export const depositFor = (amount) =>
   Math.max(500, Math.round((amount * 0.05) / 100) * 100)
 
